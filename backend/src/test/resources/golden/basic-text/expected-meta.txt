@@ -1,0 +1,5 @@
+# images
+1 | 01_system_architecture.png | external=false | 시스템 구성도
+2 | 02_logo.svg | external=true | 
+# warnings
+지원하지 않는 블록을 건너뛰었습니다: child_database (b8)

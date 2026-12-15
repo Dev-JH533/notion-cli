@@ -1,0 +1,223 @@
+[
+  {
+    "id": "b1",
+    "type": "heading_1",
+    "has_children": false,
+    "heading_1": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "제목 <1>",
+          "href": null,
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          }
+        }
+      ],
+      "color": "default",
+      "is_toggleable": false
+    }
+  },
+  {
+    "id": "b2",
+    "type": "paragraph",
+    "has_children": false,
+    "paragraph": {
+      "color": "default",
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "굵게",
+          "href": null,
+          "annotations": {
+            "bold": true,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          }
+        },
+        {
+          "type": "text",
+          "plain_text": " 그리고 ",
+          "href": null,
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          }
+        },
+        {
+          "type": "text",
+          "plain_text": "code",
+          "href": null,
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": true,
+            "color": "default"
+          }
+        },
+        {
+          "type": "text",
+          "plain_text": " 빨간 링크",
+          "href": "https://example.com/?a=1&b=2",
+          "annotations": {
+            "bold": false,
+            "italic": true,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "red"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "b3",
+    "type": "paragraph",
+    "has_children": false,
+    "paragraph": {
+      "color": "blue_background",
+      "rich_text": []
+    }
+  },
+  {
+    "id": "b4",
+    "type": "heading_2",
+    "has_children": true,
+    "heading_2": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "토글 제목",
+          "href": null,
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          }
+        }
+      ],
+      "color": "default",
+      "is_toggleable": true
+    },
+    "children": [
+      {
+        "id": "b4-1",
+        "type": "paragraph",
+        "has_children": false,
+        "paragraph": {
+          "color": "default",
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "토글 안 문단\n줄바꿈",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "b4b",
+    "type": "heading_3",
+    "has_children": false,
+    "heading_3": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "소제목",
+          "href": null,
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          }
+        }
+      ],
+      "color": "purple",
+      "is_toggleable": false
+    }
+  },
+  {
+    "id": "b5",
+    "type": "divider",
+    "has_children": false,
+    "divider": {}
+  },
+  {
+    "id": "b6",
+    "type": "image",
+    "has_children": false,
+    "image": {
+      "type": "file",
+      "caption": [
+        {
+          "type": "text",
+          "plain_text": "시스템 구성도",
+          "href": null,
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          }
+        }
+      ],
+      "file": {
+        "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/ws/abc/system%20architecture.png?X-Amz-Expires=3600",
+        "expiry_time": "2026-12-15T10:00:00.000Z"
+      }
+    }
+  },
+  {
+    "id": "b7",
+    "type": "image",
+    "has_children": false,
+    "image": {
+      "type": "external",
+      "caption": [],
+      "external": {
+        "url": "https://example.com/img/logo.svg"
+      }
+    }
+  },
+  {
+    "id": "b8",
+    "type": "child_database",
+    "has_children": false,
+    "child_database": {
+      "title": "범위 밖 블록"
+    }
+  }
+]
