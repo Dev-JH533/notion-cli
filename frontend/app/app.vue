@@ -176,6 +176,48 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
             </div>
           </li>
         </ol>
+        <section class="url-guide card">
+          <div class="url-guide-text">
+            <h2>노션 페이지 URL 복사하기</h2>
+            <ol class="url-guide-steps">
+              <li>노션에서 변환할 페이지를 엽니다.</li>
+              <li>오른쪽 위 <kbd>···</kbd> 메뉴를 누릅니다.</li>
+              <li><strong>링크 복사</strong>를 누릅니다. 단축키 <kbd>Ctrl</kbd>+<kbd>L</kbd>, Mac <kbd>⌘</kbd>+<kbd>L</kbd></li>
+              <li>위 입력란에 붙여넣고 <strong>변환</strong>을 누릅니다.</li>
+            </ol>
+            <p class="url-guide-note">
+              노션 연결(integration)에 공유된 페이지만 변환됩니다. 같은 <kbd>···</kbd> 메뉴의 <strong>연결</strong>에서 추가할 수 있습니다.
+            </p>
+          </div>
+          <!-- 노션 메뉴 위치를 보여주는 단순화한 그림. 실제 화면 캡처는 쓰지 않는다. -->
+          <div
+            class="mock"
+            aria-hidden="true"
+          >
+            <div class="mock-bar">
+              <span class="mock-line mock-w40" />
+              <span class="mock-icons">
+                <span class="mock-chip">공유</span>
+                <span class="mock-dots">···</span>
+              </span>
+            </div>
+            <div class="mock-menu">
+              <div class="mock-item mock-item-active">
+                <span>🔗 링크 복사</span>
+                <span class="mock-key">Ctrl+L</span>
+              </div>
+              <div class="mock-item">
+                <span class="mock-line mock-w60" />
+              </div>
+              <div class="mock-item">
+                <span class="mock-line mock-w45" />
+              </div>
+              <div class="mock-item">
+                <span class="mock-line mock-w55" />
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
       <template v-else>
@@ -355,6 +397,33 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
   background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
 }
 
+/* 노션 URL 복사 안내 */
+.url-guide { display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: center; margin-top: 16px; padding: 20px 24px; text-align: left; }
+.url-guide h2 { margin: 0 0 10px; font-size: 15px; }
+.url-guide-steps { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.9; }
+.url-guide-note { margin: 10px 0 0; color: var(--text-sub); font-size: 12px; line-height: 1.6; }
+kbd {
+  display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid var(--border-strong); border-bottom-width: 2px;
+  border-radius: 4px; background: var(--surface-muted); font: inherit; font-size: 11px; line-height: 18px; text-align: center;
+}
+.mock { padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-muted); font-size: 12px; }
+.mock-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.mock-icons { display: flex; align-items: center; gap: 8px; color: var(--text-sub); }
+.mock-chip { font-size: 11px; }
+.mock-dots {
+  padding: 0 6px; border-radius: 4px; font-weight: 700; line-height: 20px;
+  background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 2px var(--accent-ring);
+}
+.mock-menu { margin-left: 40px; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+.mock-item { display: flex; align-items: center; justify-content: space-between; height: 26px; padding: 0 8px; border-radius: 5px; }
+.mock-item-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent-ring); }
+.mock-key { color: var(--text-sub); font-size: 11px; font-weight: 400; }
+.mock-line { display: block; height: 6px; border-radius: 3px; background: var(--border); }
+.mock-w40 { width: 40%; }
+.mock-w45 { width: 45%; }
+.mock-w55 { width: 55%; }
+.mock-w60 { width: 60%; }
+
 /* 변환 결과 */
 .docbar { display: flex; align-items: center; gap: 12px; flex: none; }
 .doc-heading { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
@@ -401,6 +470,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
   .url-form { flex-basis: 100%; }
   .content { padding: 12px 16px; }
   .steps { grid-template-columns: 1fr; }
+  .url-guide { grid-template-columns: 1fr; }
   .docbar { flex-wrap: wrap; }
   .workspace { grid-template-columns: 1fr; }
   .pane .html-editor, .preview { height: 60vh; flex: none; }
