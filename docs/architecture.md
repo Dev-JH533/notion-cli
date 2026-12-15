@@ -40,8 +40,10 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 | `components/HtmlEditor.vue` | CodeMirror 6 HTML 편집기 (v-model) |
 | `composables/useHtmlDraft.ts` | 변환 결과(original)와 수정본(draft), 수정 여부, 되돌리기 |
 | `composables/useDebounced.ts` | 입력이 멈춘 뒤 미리보기에 반영 (250ms) |
+| `utils/htmlSourceMap.ts` | HTML 소스에서 태그별 위치를 찾고, 미리보기용 HTML에 `data-src` 번호를 넣음. 커서 위치 → 미리보기 요소 강조에 사용 |
 | `types/convert.ts` | 백엔드 응답 타입 |
 
+`data-src` 번호는 미리보기에만 들어가고 복사하는 HTML(draft)에는 들어가지 않는다.
 수정본은 저장하지 않는다(사용자 결정, 2026-12-15). 수정한 상태에서 새로 변환하거나 창을 닫으면 확인 창을 띄운다.
 
 ## Notion API

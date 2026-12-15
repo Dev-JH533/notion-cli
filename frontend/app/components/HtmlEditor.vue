@@ -5,6 +5,9 @@ import { html } from '@codemirror/lang-html'
 /** CodeMirror 6 기반 HTML 편집기. v-model로 문자열을 주고받는다. */
 const model = defineModel<string>({ required: true })
 
+/** 커서나 선택 영역이 바뀔 때 소스 위치를 알린다. 미리보기에서 해당 요소를 강조하는 데 쓴다. */
+const emit = defineEmits<{ selection: [range: { from: number, to: number }] }>()
+
 const host = ref<HTMLElement | null>(null)
 let view: EditorView | undefined
 
@@ -18,6 +21,10 @@ onMounted(() => {
       EditorView.lineWrapping,
       EditorView.updateListener.of((update) => {
         if (update.docChanged) model.value = update.state.doc.toString()
+        if (update.docChanged || update.selectionSet) {
+          const { from, to } = update.state.selection.main
+          emit('selection', { from, to })
+        }
       }),
     ],
   })

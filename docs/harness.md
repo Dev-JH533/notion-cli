@@ -18,7 +18,7 @@
 | 문서 일치 테스트 | `backend/.../DocsConsistencyTest` | `block-mapping.md` ✅ 목록과 등록된 renderer가 같은지, 모든 renderer에 golden 케이스가 있는지 |
 | 조회 로직 테스트 | `backend/.../BlockTreeLoaderTest` | 페이지네이션, 하위 블록 재귀, 동기화 블록, 429 재시도, 오류 메시지 |
 | fixture 정리 테스트 | `backend/.../FixtureSanitizerTest` | 작성자, ID, 만료 URL이 지워지는지 |
-| 프런트 로직 테스트 | `frontend/tests/` (Vitest) | 편집 상태(수정됨, 되돌리기), 미리보기 지연 반영 |
+| 프런트 로직 테스트 | `frontend/tests/` (Vitest) | 편집 상태(수정됨, 되돌리기), 미리보기 지연 반영, 소스 위치 ↔ 미리보기 요소 연결 |
 | hook 판정 테스트 | `.claude/hooks/guard-secrets.test.js` | 차단 hook이 막을 것만 막는지 |
 | fixture 도구 | `./gradlew captureFixture` | 실제 노션 페이지를 정리된 golden 입력으로 저장 |
 | 포맷/린트 | spring-javaformat, ESLint | 코드 스타일을 도구가 강제. 경고도 실패로 처리 |
@@ -29,7 +29,7 @@
 2. `node --test .claude/hooks`: hook 판정 테스트
 3. `npm run lint`: ESLint (경고 0개)
 4. `npm run typecheck`: Vue/TypeScript 타입 검사
-5. `npm test`: 프런트 composable 테스트 (Vitest)
+5. `npm test`: 프런트 로직 테스트 (Vitest)
 6. `--full`을 주면 `nuxt build`까지
 
 ## Stop hook 동작

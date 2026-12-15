@@ -2,6 +2,7 @@
 import type { ConvertResponse } from '~/types/convert'
 import { useDebounced } from '~/composables/useDebounced'
 import { useHtmlDraft } from '~/composables/useHtmlDraft'
+import { findElementAt, indexHtml, SOURCE_ATTR } from '~/utils/htmlSourceMap'
 
 const pageUrl = ref('')
 const loading = ref(false)
@@ -12,6 +13,34 @@ const copied = ref(false)
 const { draft, isModified, load, reset } = useHtmlDraft()
 // 입력할 때마다 미리보기를 다시 그리지 않도록 잠깐 기다렸다 반영한다.
 const previewHtml = useDebounced(draft, 250)
+
+// 편집기 커서 위치 → 미리보기 요소 강조
+const selection = ref<{ from: number, to: number } | null>(null)
+const sourceIndex = computed(() => indexHtml(previewHtml.value))
+// 입력 중에는 소스와 미리보기가 잠시 다르므로, 미리보기가 따라잡은 뒤에만 위치를 계산한다.
+const activeId = computed(() => {
+  if (!selection.value || draft.value !== previewHtml.value) return null
+  return findElementAt(sourceIndex.value, selection.value.from, selection.value.to)?.id ?? null
+})
+const previewEl = ref<HTMLElement | null>(null)
+
+function highlight(id: number | null) {
+  const root = previewEl.value
+  if (!root) return
+  root.querySelector('.src-active')?.classList.remove('src-active')
+  if (id === null) return
+  const el = root.querySelector<HTMLElement>(`[${SOURCE_ATTR}="${id}"]`)
+  if (!el) return
+  el.classList.add('src-active')
+  // 미리보기 영역 밖에 있을 때만 스크롤한다. 요소가 위쪽 1/3 지점에 오게 한다.
+  const r = el.getBoundingClientRect()
+  const c = root.getBoundingClientRect()
+  if (r.top < c.top || r.bottom > c.bottom) {
+    root.scrollTo({ top: root.scrollTop + r.top - c.top - c.height / 3, behavior: 'smooth' })
+  }
+}
+// 미리보기를 다시 그리면 강조가 사라지므로 내용이 바뀔 때도 다시 적용한다.
+watch([activeId, sourceIndex], ([id]) => highlight(id), { flush: 'post' })
 
 async function convert() {
   // 수정 내용은 저장하지 않으므로 새 변환 전에 확인한다.
@@ -24,6 +53,7 @@ async function convert() {
       body: { pageUrl: pageUrl.value },
     })
     result.value = response
+    selection.value = null
     load(response.html)
     previewHtml.flush()
   }
@@ -124,7 +154,10 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
           <div class="pane-title">
             HTML 편집
           </div>
-          <HtmlEditor v-model="draft" />
+          <HtmlEditor
+            v-model="draft"
+            @selection="selection = $event"
+          />
         </div>
         <div class="pane">
           <div class="pane-title">
@@ -133,8 +166,9 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
           <!-- 본인 노션 페이지를 변환하고 본인이 고친 결과만 표시한다 -->
           <!-- eslint-disable vue/no-v-html -->
           <article
+            ref="previewEl"
             class="preview"
-            v-html="previewHtml"
+            v-html="sourceIndex.instrumented"
           />
           <!-- eslint-enable vue/no-v-html -->
         </div>
@@ -164,7 +198,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
 
 <style>
 body { margin: 0; font-family: system-ui, sans-serif; color: #37352f; }
-.page { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.page { padding: 20px 32px; }
 .input-row { display: flex; gap: 8px; }
 .input-row input { flex: 1; padding: 8px; }
 button { padding: 6px 12px; cursor: pointer; }
@@ -179,6 +213,7 @@ button.primary { margin-left: auto; }
 .pane-title { font-size: 0.85em; color: #787774; margin-bottom: 4px; }
 .pane .html-editor { flex: 1; min-height: 0; }
 .preview { flex: 1; border: 1px solid #ddd; padding: 16px; overflow: auto; }
+.preview .src-active { outline: 2px solid #2383e2; outline-offset: 2px; border-radius: 2px; background-color: rgba(35, 131, 226, 0.08); }
 .hint { color: #787774; font-size: 0.9em; }
 @media (max-width: 900px) {
   .workspace { grid-template-columns: 1fr; height: auto; }
