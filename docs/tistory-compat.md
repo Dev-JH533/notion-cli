@@ -23,7 +23,7 @@
 | `<s>`, `<u>` | 미확인 | | |
 | 글자색/배경색 `<span style>` | 미확인 | | 코드 블록 구문 색상도 이 방식 (code-post 케이스) |
 | 이모지 | 미확인 | | 이미지 자리표시 박스의 📷, 콜아웃 아이콘 |
-| `☑`/`☐` 문자 | 미확인 | | 할 일 목록. 스킨 글꼴에 따라 모양이 다를 수 있음 |
+| `display:inline-block` `<span>` 상자 | 미확인 | | 할 일 체크 상자. 빈 span을 지우지 않도록 `&nbsp;`를 넣음 |
 | 콜아웃 박스 `<div>` 배경색, `border-radius` | 미확인 | | |
 | `text-decoration:line-through` | 미확인 | | 체크한 할 일 |
 | 링크 카드 `<div>` 테두리, `word-break:break-all` | 미확인 | | 북마크, 링크 미리보기 |

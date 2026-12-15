@@ -10,8 +10,9 @@ import dev.notioncli.convert.style.StyleTheme;
 import dev.notioncli.notion.model.Block;
 
 /**
- * 할 일 블록을 ☑/☐ 문자로 시작하는 문단으로 바꾼다. {@code <input type="checkbox">}는 Tistory 에디터가 지울 수 있어 쓰지
- * 않는다. 체크한 항목은 노션처럼 취소선과 회색으로 표시한다.
+ * 할 일 블록을 체크 상자로 시작하는 문단으로 바꾼다. 상자는 인라인 스타일 span이다. {@code <input type="checkbox">}는
+ * Tistory 에디터가 지울 수 있고, ☑/☐ 문자는 글꼴에 따라 이모지로 그려져 크기가 달라지므로 쓰지 않는다. 체크한 항목은 노션처럼 취소선과 회색으로
+ * 표시한다.
  */
 public final class ToDoRenderer implements BlockRenderer {
 
@@ -28,7 +29,9 @@ public final class ToDoRenderer implements BlockRenderer {
 		if (checked && !text.isEmpty()) {
 			text = "<span" + Html.styleAttr(StyleTheme.TODO_CHECKED) + ">" + text + "</span>";
 		}
-		String html = "<p" + Html.styleAttr(style) + ">" + (checked ? "☑" : "☐") + " " + text + "</p>";
+		String box = checked ? "<span" + Html.styleAttr(StyleTheme.TODO_BOX_CHECKED) + ">✓</span>"
+				: "<span" + Html.styleAttr(StyleTheme.TODO_BOX) + ">&nbsp;</span>";
+		String html = "<p" + Html.styleAttr(style) + ">" + box + text + "</p>";
 		if (!block.children().isEmpty()) {
 			html += "\n<div" + Html.styleAttr(StyleTheme.INDENT) + ">\n" + ctx.renderChildren(block) + "</div>";
 		}

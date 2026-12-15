@@ -60,6 +60,15 @@ public final class StyleTheme {
 	/** 링크 카드의 캡션. */
 	public static final String LINK_CARD_CAPTION = "font-size:0.85em;color:#787774;margin-top:6px;";
 
+	/**
+	 * 할 일 체크 상자. ☑/☐ 문자는 글꼴에 따라 이모지로 그려져 크기가 달라지므로 px로 고정한 상자를 쓴다. 빈 span은 에디터가 지울 수 있어
+	 * 안에 글자(&amp;nbsp; 또는 ✓)를 넣는다.
+	 */
+	public static final String TODO_BOX = "display:inline-block;box-sizing:border-box;width:16px;height:16px;border:1.5px solid #37352F;border-radius:3px;vertical-align:-2px;margin-right:6px;font-size:12px;line-height:13px;text-align:center;";
+
+	/** 체크한 상자. 노션처럼 파란 배경에 흰 체크. */
+	public static final String TODO_BOX_CHECKED = TODO_BOX + "background:#2383E2;border-color:#2383E2;color:#FFFFFF;";
+
 	/** 체크한 할 일의 텍스트. 노션처럼 취소선과 회색. */
 	public static final String TODO_CHECKED = "text-decoration:line-through;color:#787774;";
 
