@@ -44,3 +44,20 @@ tasks.withType<Test> {
 		showCauses = false
 	}
 }
+
+// 실제 노션 페이지를 golden fixture로 저장한다. 사용법은 CLAUDE.md 참고.
+tasks.register<JavaExec>("captureFixture") {
+	group = "notion-cli"
+	description = "노션 페이지를 src/test/resources/golden/<name>/input.json으로 저장한다"
+	classpath = sourceSets["main"].runtimeClasspath
+	mainClass = "dev.notioncli.devtools.FixtureCapture"
+	workingDir = projectDir
+	doFirst {
+		val url = project.findProperty("url") ?: throw GradleException("-Purl=<노션 URL> 이 필요합니다")
+		val caseName = project.findProperty("case") ?: throw GradleException("-Pcase=<케이스 이름> 이 필요합니다")
+		args = listOfNotNull(
+			url.toString(), caseName.toString(),
+			"--mask-text".takeIf { project.findProperty("maskText") == "true" },
+			"--force".takeIf { project.findProperty("force") == "true" })
+	}
+}

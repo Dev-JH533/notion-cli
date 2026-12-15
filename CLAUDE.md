@@ -28,6 +28,7 @@ scripts/   verify.sh
 | Java 포맷 맞추기 | `cd backend && ./gradlew format` |
 | 프런트 린트 고치기 | `cd frontend && npm run lint:fix` |
 | golden 기대값 재생성 | `cd backend && ./gradlew test -Pgolden.update=true` |
+| 실제 페이지를 fixture로 저장 | `cd backend && ./gradlew captureFixture -Purl=<URL> -Pcase=<케이스> [-PmaskText=true]` |
 | 백엔드 실행 | `cd backend && ./gradlew bootRun` |
 | 프런트 실행 | `cd frontend && npm run dev` |
 
@@ -43,17 +44,19 @@ scripts/   verify.sh
 2. **새 블록 유형 추가 순서:** golden 케이스 추가 → `convert/renderer/`에 `BlockRenderer` 구현 →
    `HtmlConverter.withDefaultRenderers()`에 등록 → `docs/block-mapping.md` 상태를 ✅로.
    `DocsConsistencyTest`가 문서의 ✅ 목록, 등록된 renderer, golden 케이스가 서로 맞는지 검사한다.
-3. **`convert` 패키지는 순수 Java.** Spring, `NotionClient`, `api`/`app`을 참조하지 않는다.
+3. **`convert` 패키지는 순수 Java.** Spring, `NotionClient`, `api`/`app`/`devtools`를 참조하지 않는다.
    `ArchitectureTest`가 검사한다. 규칙 자체를 바꿔야 하면 테스트를 고치기 전에 사용자와 상의한다.
 4. **변환 출력은 결정적이어야 한다.** 같은 입력이면 같은 HTML. 시간, 랜덤, 해시 순서에 의존하지 않는다.
 5. **스타일은 인라인.** Tistory 스킨 CSS를 가정하지 않는다 (decisions/0002). 색상과 스타일 값은 `StyleTheme`에만 둔다.
 6. **이미지는 자리표시 박스 + 번호.** 본문에 `<img>`를 넣지 않는다 (decisions/0003).
 7. **Tistory 호환성을 모르는 태그나 속성**을 새로 쓰면 `docs/tistory-compat.md`에 "미확인"으로 추가한다.
 8. **비밀값.** `.env` 파일과 `NOTION_TOKEN` 값은 읽거나 출력하지 않는다. hook과 권한 설정이 막는다.
-   토큰이 필요한 명령(`bootRun`으로 실제 조회)은 사용자에게 실행을 요청한다.
-9. 백엔드 API 응답 형식을 바꾸면 `frontend/app/types/convert.ts`도 같이 바꾼다.
-10. 테스트를 `@Disabled`로 끄거나 검사를 약하게 바꿔서 통과시키지 않는다. 필요하면 이유를 들어 사용자와 상의한다.
-11. 하네스(hook, `verify.sh`, 이 파일, 아키텍처/문서 테스트)를 바꾸면 `docs/harness.md`도 갱신한다.
+   토큰이 필요한 명령(`bootRun`으로 실제 조회, `captureFixture`)은 사용자에게 실행을 요청한다.
+9. **실제 페이지 fixture**는 `captureFixture`로만 만든다. 이 도구가 ID, 작성자, 시각, 만료 URL을 지운다.
+   본문은 지우지 않으므로 저장된 `input.json`을 읽고 개인 정보가 보이면 사용자에게 알린다.
+10. 백엔드 API 응답 형식을 바꾸면 `frontend/app/types/convert.ts`도 같이 바꾼다.
+11. 테스트를 `@Disabled`로 끄거나 검사를 약하게 바꿔서 통과시키지 않는다. 필요하면 이유를 들어 사용자와 상의한다.
+12. 하네스(hook, `verify.sh`, 이 파일, 아키텍처/문서 테스트)를 바꾸면 `docs/harness.md`도 갱신한다.
 
 ## 코드 스타일
 

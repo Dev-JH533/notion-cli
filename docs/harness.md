@@ -17,7 +17,9 @@
 | 아키텍처 테스트 | `backend/.../ArchitectureTest` | 패키지 의존 방향 (`convert`는 순수 Java 등) |
 | 문서 일치 테스트 | `backend/.../DocsConsistencyTest` | `block-mapping.md` ✅ 목록과 등록된 renderer가 같은지, 모든 renderer에 golden 케이스가 있는지 |
 | 조회 로직 테스트 | `backend/.../BlockTreeLoaderTest` | 페이지네이션, 하위 블록 재귀, 동기화 블록, 429 재시도, 오류 메시지 |
+| fixture 정리 테스트 | `backend/.../FixtureSanitizerTest` | 작성자, ID, 만료 URL이 지워지는지 |
 | hook 판정 테스트 | `.claude/hooks/guard-secrets.test.js` | 차단 hook이 막을 것만 막는지 |
+| fixture 도구 | `./gradlew captureFixture` | 실제 노션 페이지를 정리된 golden 입력으로 저장 |
 | 포맷/린트 | spring-javaformat, ESLint | 코드 스타일을 도구가 강제. 경고도 실패로 처리 |
 
 ## verify.sh가 검사하는 것
@@ -48,3 +50,14 @@
 - hook을 잠시 끄고 싶으면 `.claude/settings.local.json`(git 제외)에 `"disableAllHooks": true`를 넣는다.
 - 검사 항목을 늘리려면 `scripts/verify.sh`에 단계를 추가한다. Stop hook은 이 스크립트만 부르므로 따로 고칠 필요가 없다.
 
+## 실제 노션 페이지로 테스트 케이스 만들기
+
+```
+cd backend
+./gradlew captureFixture -Purl=<노션 페이지 URL> -Pcase=<케이스 이름>   # 본문 가리기: -PmaskText=true
+./gradlew test        # 기대값 파일이 없으면 만들고 한 번 실패한다 (검토하라는 뜻)
+./gradlew test        # 검토 후 다시 실행하면 통과
+```
+
+저장할 때 블록 ID는 b1, b2…로 바뀌고 작성자, 시각, 부모 정보, 업로드 파일 URL의 서명값은 지워진다.
+본문 글자는 그대로 남으므로 공개 저장소에 올릴 페이지라면 `-PmaskText=true`를 쓴다.

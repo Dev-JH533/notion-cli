@@ -25,6 +25,7 @@
 | `convert.style` | 인라인 스타일, 노션 색상표 | 없음 |
 | `app` | 조회와 변환을 잇는 서비스 | `notion`, `convert` |
 | `api` | REST 컨트롤러, 예외 → HTTP 응답 | `app`, `convert`(DTO) |
+| `devtools` | 개발용 명령 (fixture 저장, 정리) | `notion`. 다른 패키지는 devtools를 참조하지 않는다 |
 
 경계는 `ArchitectureTest`가 검사한다.
 
@@ -48,5 +49,4 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 ## 아직 없는 것
 
 - 이미지 zip 다운로드 (`GET /api/convert/{id}/images.zip`) — 변환 시점에 이미지를 임시 폴더로 받아 두는 방식 예정
-- 실제 노션 페이지를 golden fixture로 저장하는 도구 (개인 정보 제거 포함)
 - 목록 묶기(`ListGrouper`) 등 `block-mapping.md`의 미구현 블록
