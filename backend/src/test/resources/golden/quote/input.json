@@ -1,0 +1,10 @@
+[
+  { "id": "q1", "type": "quote", "has_children": false,
+    "quote": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "인용문\n둘째 줄" } ] } },
+  { "id": "q2", "type": "quote", "has_children": true,
+    "quote": { "color": "gray_background", "rich_text": [ { "type": "text", "plain_text": "하위 블록이 있는 인용" } ] },
+    "children": [
+      { "id": "q2-1", "type": "bulleted_list_item", "has_children": false,
+        "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "인용 안 목록" } ] } }
+    ] }
+]

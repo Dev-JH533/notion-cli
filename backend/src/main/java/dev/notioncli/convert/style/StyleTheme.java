@@ -25,6 +25,17 @@ public final class StyleTheme {
 
 	public static final String IMAGE_PLACEHOLDER = "border:2px dashed #E03E3E;padding:12px;text-align:center;color:#E03E3E;margin:1em 0;";
 
+	public static final String QUOTE = "border-left:3px solid #37352F;padding:0.2em 0 0.2em 0.9em;margin:1em 0;";
+
+	/** 표가 화면보다 넓을 때 가로 스크롤이 생기도록 감싸는 div. */
+	public static final String TABLE_WRAPPER = "overflow-x:auto;margin:1em 0;";
+
+	public static final String TABLE = "border-collapse:collapse;width:100%;font-size:0.95em;";
+
+	public static final String TABLE_CELL = "border:1px solid #E9E9E7;padding:6px 10px;vertical-align:top;text-align:left;";
+
+	public static final String TABLE_HEADER_CELL = TABLE_CELL + "background:#F7F6F3;font-weight:600;";
+
 	/** 노션 색상 이름("red", "blue_background", "default")을 CSS 선언으로 바꾼다. default면 빈 문자열이다. */
 	public static String color(String notionColor) {
 		if (notionColor == null || notionColor.equals("default")) {

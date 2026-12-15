@@ -11,14 +11,14 @@
 | `heading_1`, `heading_2`, `heading_3` | `<h2>`~`<h4>` | ✅ | 글 제목이 h1 역할이라 한 단계 내림. 토글 제목은 `<details>` |
 | `divider` | `<hr>` | ✅ | |
 | `image` | 자리표시 박스 | ✅ | 번호, 파일명, 캡션 표기. decisions/0003 |
-| `bulleted_list_item` | `<ul><li>` | ⬜ | 연속 항목 묶기, 중첩 |
-| `numbered_list_item` | `<ol><li>` | ⬜ | 연속 항목 묶기, 중첩 |
+| `bulleted_list_item` | `<ul><li>` | ✅ | 연속 항목을 하나의 `<ul>`로 묶음. 하위 블록은 `<li>` 안 |
+| `numbered_list_item` | `<ol><li>` | ✅ | 다른 블록이 끼면 번호가 1부터 다시 시작 (노션과 같음). 중첩 단계별 번호 모양(1/a/i)은 미적용 |
 | `to_do` | `☑`/`☐` + 텍스트 | ⬜ | input checkbox는 에디터가 지울 가능성 |
 | `toggle` | `<details><summary>` | ⬜ | |
-| `quote` | `<blockquote>` | ⬜ | |
+| `quote` | `<blockquote>` | ✅ | 왼쪽 세로선 인라인 스타일. 하위 블록은 인용 안 |
 | `callout` | 아이콘 + 배경색 `<div>` | ⬜ | |
 | `code` | `<pre><code>` | ⬜ | 언어 표시. 하이라이트는 후순위 |
-| `table`, `table_row` | `<table>` | ⬜ | 헤더 행/열 옵션 |
+| `table` | `<table>` | ✅ | `table_row`는 표 안에서 함께 처리. 머리 행/열은 `<th>`. 가로 스크롤 div로 감쌈. 병합 셀은 경고 후 병합 없이 변환 |
 | `column_list`, `column` | flex `<div>` | ⬜ | 모바일 줄바꿈 |
 | `bookmark`, `link_preview` | 링크 카드 `<a>` | ⬜ | URL과 캡션만 |
 | `video`, `embed` | YouTube는 `<iframe>`, 나머지 링크 | ⬜ | |

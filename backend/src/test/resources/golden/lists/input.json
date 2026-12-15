@@ -1,0 +1,22 @@
+[
+  { "id": "l1", "type": "bulleted_list_item", "has_children": true,
+    "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "첫 항목" } ] },
+    "children": [
+      { "id": "l1-1", "type": "bulleted_list_item", "has_children": false,
+        "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "중첩 항목" } ] } },
+      { "id": "l1-2", "type": "numbered_list_item", "has_children": false,
+        "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "중첩 번호 항목" } ] } },
+      { "id": "l1-3", "type": "paragraph", "has_children": false,
+        "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "항목 안 문단" } ] } }
+    ] },
+  { "id": "l2", "type": "bulleted_list_item", "has_children": false,
+    "bulleted_list_item": { "color": "red", "rich_text": [ { "type": "text", "plain_text": "빨간 항목" } ] } },
+  { "id": "l3", "type": "numbered_list_item", "has_children": false,
+    "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "번호 1" } ] } },
+  { "id": "l4", "type": "numbered_list_item", "has_children": false,
+    "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "번호 2" } ] } },
+  { "id": "l5", "type": "paragraph", "has_children": false,
+    "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "목록을 끊는 문단" } ] } },
+  { "id": "l6", "type": "numbered_list_item", "has_children": false,
+    "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "새 번호 목록 1" } ] } }
+]
