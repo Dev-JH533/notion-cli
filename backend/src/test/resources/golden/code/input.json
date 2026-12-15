@@ -1,0 +1,19 @@
+[
+  { "id": "c1", "type": "code", "has_children": false,
+    "code": { "language": "bash", "caption": [],
+      "rich_text": [ { "type": "text", "plain_text": "claude -p \"이 diff 리뷰해줘\" && echo 'done'" } ] } },
+  { "id": "c2", "type": "code", "has_children": false,
+    "code": { "language": "html", "caption": [ { "type": "text", "plain_text": "꺾쇠와 & 기호는 이스케이프" } ],
+      "rich_text": [ { "type": "text", "plain_text": "<div class=\"a\">\n  <p>1 < 2 & 3 > 2</p>\n\n</div>" } ] } },
+  { "id": "c3", "type": "code", "has_children": false,
+    "code": { "language": "python", "caption": [],
+      "rich_text": [
+        { "type": "text", "plain_text": "def f(x):\n\treturn x  " },
+        { "type": "text", "plain_text": "# 긴 코드는 여러 rich_text로 나뉜다", "annotations": { "bold": true } }
+      ] } },
+  { "id": "c4", "type": "code", "has_children": false,
+    "code": { "language": "plain text", "caption": [],
+      "rich_text": [ { "type": "text", "plain_text": "언어 표시 없는 일반 텍스트" } ] } },
+  { "id": "c5", "type": "code", "has_children": false,
+    "code": { "language": "json", "caption": [], "rich_text": [] } }
+]

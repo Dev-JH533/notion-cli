@@ -1,0 +1,8 @@
+# images
+1 | 01_context-window.svg | external=false | 컨텍스트 창의 구성과 집중력
+2 | 02_lost-in-middle.svg | external=false | 컨텍스트 안의 위치별 기억 정도
+3 | 03_compaction-flow.svg | external=false | Auto-compaction 두 단계 흐름
+4 | 04_compaction-keep-drop.svg | external=false | 요약할 때 남는 것과 버려지는 것
+5 | 05_skill-budget.svg | external=false | 압축 뒤 스킬이 다시 들어가는 한도
+6 | 06_compact-or-not.svg | external=false | 압축할지 다른 방법을 쓸지 고르는 흐름
+# warnings

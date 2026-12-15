@@ -36,6 +36,18 @@ public final class StyleTheme {
 
 	public static final String TABLE_HEADER_CELL = TABLE_CELL + "background:#F7F6F3;font-weight:600;";
 
+	/** 코드 블록을 감싸는 회색 상자. */
+	public static final String CODE_BLOCK = "background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;";
+
+	public static final String CODE_LANGUAGE = "font-size:12px;color:#787774;margin-bottom:6px;";
+
+	/** 스킨의 pre 스타일(배경, 테두리, 여백)이 상자와 겹치지 않도록 직접 지정한다. */
+	public static final String CODE_PRE = "margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;";
+
+	public static final String CODE_TEXT = "background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;";
+
+	public static final String CODE_CAPTION = "font-size:12px;color:#787774;margin-top:8px;";
+
 	/** 노션 색상 이름("red", "blue_background", "default")을 CSS 선언으로 바꾼다. default면 빈 문자열이다. */
 	public static String color(String notionColor) {
 		if (notionColor == null || notionColor.equals("default")) {
