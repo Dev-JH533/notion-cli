@@ -48,6 +48,21 @@ public final class StyleTheme {
 
 	public static final String CODE_CAPTION = "font-size:12px;color:#787774;margin-top:8px;";
 
+	/** 코드 구문 색상. 노션 코드 블록(Prism 기본 테마)과 같은 색이다. */
+	public static final String SYNTAX_KEYWORD = "color:#0077AA;";
+
+	public static final String SYNTAX_STRING = "color:#669900;";
+
+	public static final String SYNTAX_COMMENT = "color:#708090;";
+
+	/** 숫자, true/false/null, JSON 속성 이름. */
+	public static final String SYNTAX_NUMBER = "color:#990055;";
+
+	public static final String SYNTAX_FUNCTION = "color:#DD4A68;";
+
+	/** 셸 변수($NAME). */
+	public static final String SYNTAX_VARIABLE = "color:#EE9900;";
+
 	/** 노션 색상 이름("red", "blue_background", "default")을 CSS 선언으로 바꾼다. default면 빈 문자열이다. */
 	public static String color(String notionColor) {
 		if (notionColor == null || notionColor.equals("default")) {

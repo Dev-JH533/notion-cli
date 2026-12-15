@@ -17,7 +17,7 @@
 | `toggle` | `<details><summary>` | ⬜ | |
 | `quote` | `<blockquote>` | ✅ | 왼쪽 세로선 인라인 스타일. 하위 블록은 인용 안 |
 | `callout` | 아이콘 + 배경색 `<div>` | ⬜ | |
-| `code` | 회색 상자 `<div>` + `<pre><code>` | ✅ | 언어 이름을 위에 표시(plain text는 생략). 캡션은 아래. 코드 안 글자 서식과 구문 색상 강조는 적용하지 않음 |
+| `code` | 회색 상자 `<div>` + `<pre><code>` | ✅ | 언어 이름을 위에 표시(plain text는 생략). 캡션은 아래. Java, JavaScript/TypeScript, JSON, Python, SQL, Bash는 구문 색상 강조(decisions/0004). 코드 안 글자 서식은 무시 |
 | `table` | `<table>` | ✅ | `table_row`는 표 안에서 함께 처리. 머리 행/열은 `<th>`. 가로 스크롤 div로 감쌈. 병합 셀은 경고 후 병합 없이 변환 |
 | `column_list`, `column` | flex `<div>` | ⬜ | 모바일 줄바꿈 |
 | `bookmark`, `link_preview` | 링크 카드 `<a>` | ⬜ | URL과 캡션만 |

@@ -1,19 +1,174 @@
 [
-  { "id": "c1", "type": "code", "has_children": false,
-    "code": { "language": "bash", "caption": [],
-      "rich_text": [ { "type": "text", "plain_text": "claude -p \"이 diff 리뷰해줘\" && echo 'done'" } ] } },
-  { "id": "c2", "type": "code", "has_children": false,
-    "code": { "language": "html", "caption": [ { "type": "text", "plain_text": "꺾쇠와 & 기호는 이스케이프" } ],
-      "rich_text": [ { "type": "text", "plain_text": "<div class=\"a\">\n  <p>1 < 2 & 3 > 2</p>\n\n</div>" } ] } },
-  { "id": "c3", "type": "code", "has_children": false,
-    "code": { "language": "python", "caption": [],
+  {
+    "id": "c1",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "bash",
+      "caption": [],
       "rich_text": [
-        { "type": "text", "plain_text": "def f(x):\n\treturn x  " },
-        { "type": "text", "plain_text": "# 긴 코드는 여러 rich_text로 나뉜다", "annotations": { "bold": true } }
-      ] } },
-  { "id": "c4", "type": "code", "has_children": false,
-    "code": { "language": "plain text", "caption": [],
-      "rich_text": [ { "type": "text", "plain_text": "언어 표시 없는 일반 텍스트" } ] } },
-  { "id": "c5", "type": "code", "has_children": false,
-    "code": { "language": "json", "caption": [], "rich_text": [] } }
+        {
+          "type": "text",
+          "plain_text": "claude -p \"이 diff 리뷰해줘\" && echo 'done'"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c2",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "html",
+      "caption": [
+        {
+          "type": "text",
+          "plain_text": "꺾쇠와 & 기호는 이스케이프"
+        }
+      ],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "<div class=\"a\">\n  <p>1 < 2 & 3 > 2</p>\n\n</div>"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c3",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "python",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "def f(x):\n\treturn x  "
+        },
+        {
+          "type": "text",
+          "plain_text": "# 긴 코드는 여러 rich_text로 나뉜다",
+          "annotations": {
+            "bold": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "c4",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "plain text",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "언어 표시 없는 일반 텍스트"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c5",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "json",
+      "caption": [],
+      "rich_text": []
+    }
+  },
+  {
+    "id": "c6",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "java",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "@Override\npublic String render(Block block) {\n    // 한 줄 주석\n    int n = 42; /* 블록\n주석 */\n    return \"값: \" + n + format(true, null);\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c7",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "javascript",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "const url = `${base}/api`; // 템플릿 문자열\nasync function load(id) {\n  return await fetch(url, { id: 0x1F, ok: false })\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c8",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "json",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "{\n  \"name\": \"notion-cli\",\n  \"count\": 3.5,\n  \"tags\": [\"a\", true, null]\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c9",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "sql",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "-- 최근 글\nselect id, COUNT(*) AS cnt\nFROM posts WHERE title LIKE '%노션%' AND deleted = false\nGROUP BY id;"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c10",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "shell",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "export NAME=\"값\" # 주석\nif [ -n \"$NAME\" ]; then echo ${NAME} a#b; fi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c11",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "python",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "@dataclass\ndef greet(name: str) -> None:\n    \"\"\"문서 문자열\"\"\"\n    print(f\"안녕 {name}\", 1e3)  # 주석\n    return None if not name else True"
+        }
+      ]
+    }
+  }
 ]

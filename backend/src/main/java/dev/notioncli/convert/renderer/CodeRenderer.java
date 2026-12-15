@@ -6,6 +6,7 @@ import dev.notioncli.convert.BlockRenderer;
 import dev.notioncli.convert.Html;
 import dev.notioncli.convert.RenderContext;
 import dev.notioncli.convert.RichTextRenderer;
+import dev.notioncli.convert.highlight.SyntaxHighlighter;
 import dev.notioncli.convert.style.StyleTheme;
 import dev.notioncli.notion.model.Block;
 
@@ -14,7 +15,8 @@ import dev.notioncli.notion.model.Block;
  *
  * <p>
  * 코드는 글자 서식 없이 텍스트로만 옮긴다. 줄바꿈과 공백은 {@code <pre>}가 그대로 보여 준다. 언어 이름은 상자 위쪽에 작게 표시하고,
- * "plain text"면 표시하지 않는다. 구문 색상 강조는 하지 않는다.
+ * "plain text"면 표시하지 않는다. Java, JavaScript/TypeScript, JSON, Python, SQL, Bash는
+ * {@link SyntaxHighlighter}로 색을 입힌다.
  */
 public final class CodeRenderer implements BlockRenderer {
 
@@ -41,7 +43,7 @@ public final class CodeRenderer implements BlockRenderer {
 			.append("><code")
 			.append(Html.styleAttr(StyleTheme.CODE_TEXT))
 			.append(">")
-			.append(Html.escape(RichTextRenderer.plain(block.richText())))
+			.append(SyntaxHighlighter.highlight(RichTextRenderer.plain(block.richText()), language))
 			.append("</code></pre>");
 		if (!block.caption().isEmpty()) {
 			sb.append("<div")

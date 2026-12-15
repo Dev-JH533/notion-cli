@@ -1,7 +1,7 @@
 <h3>Q. Claude Code의 --append-system-prompt 옵션이란?</h3>
 <blockquote style="border-left:3px solid #37352F;padding:0.2em 0 0.2em 0.9em;margin:1em 0;">--append-system-prompt 이거 무슨 옵션인지 설명해줄래?</blockquote>
 <p>Claude Code의 <strong>기본 시스템 프롬프트를 그대로 두고, 그 끝에 지시문을 덧붙이는</strong> CLI 옵션이다.</p>
-<div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">bash</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">claude --append-system-prompt &quot;모든 답변은 한국어로 하고, 코드에는 타입 힌트를 꼭 붙여줘&quot;</code></pre></div>
+<div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">bash</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">claude --append-system-prompt <span style="color:#669900;">&quot;모든 답변은 한국어로 하고, 코드에는 타입 힌트를 꼭 붙여줘&quot;</span></code></pre></div>
 <p><strong>특징</strong></p>
 <ul>
 <li>도구 사용법, 안전 규칙, 코딩 관련 동작 같은 Claude Code의 <strong>기본 동작은 그대로 유지</strong>된다.</li>
@@ -23,7 +23,7 @@
 <ul>
 <li>스크립트나 CI에서 한 번 실행할 때만 특정 규칙을 적용하고 싶을 때</li>
 </ul>
-<div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">bash</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">claude -p &quot;이 diff 리뷰해줘&quot; --append-system-prompt &quot;보안 이슈만 지적해줘&quot;</code></pre></div>
+<div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">bash</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">claude -p <span style="color:#669900;">&quot;이 diff 리뷰해줘&quot;</span> --append-system-prompt <span style="color:#669900;">&quot;보안 이슈만 지적해줘&quot;</span></code></pre></div>
 <ul>
 <li>같은 지시를 매번 쓴다면 이 옵션 대신 <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">CLAUDE.md</code>에 적어 두는 편이 편하다. <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">CLAUDE.md</code>는 프로젝트나 사용자 단위로 매 세션 자동으로 불러와진다.</li>
 </ul>
@@ -47,10 +47,10 @@
 <p>가능하다. 다만 사용자가 직접 넣는 게 아니라, <strong>앱을 만드는 개발자가 그걸 허용하도록 설계했을 때만</strong> 가능하다.</p>
 <p><strong>구조</strong></p>
 <p>LLM API(Claude API 등)를 호출할 때 시스템 프롬프트는 앱의 코드가 정해서 보낸다.</p>
-<div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">python</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">client.messages.create(
-    model=&quot;claude-sonnet-5-5&quot;,
-    system=&quot;너는 고객지원 상담원이다. ...&quot;,   # ← 개발자가 정함
-    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;환불하고 싶어요&quot;}]  # ← 사용자 입력
+<div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">python</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">client.messages.<span style="color:#DD4A68;">create</span>(
+    model=<span style="color:#669900;">&quot;claude-sonnet-5-5&quot;</span>,
+    system=<span style="color:#669900;">&quot;너는 고객지원 상담원이다. ...&quot;</span>,   <span style="color:#708090;"># ← 개발자가 정함</span>
+    messages=[{<span style="color:#669900;">&quot;role&quot;</span>: <span style="color:#669900;">&quot;user&quot;</span>, <span style="color:#669900;">&quot;content&quot;</span>: <span style="color:#669900;">&quot;환불하고 싶어요&quot;</span>}]  <span style="color:#708090;"># ← 사용자 입력</span>
 )</code></pre></div>
 <p>최종 사용자는 보통 <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">messages</code> 쪽만 채울 수 있고 <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">system</code>에는 손댈 수 없다. 사용자가 시스템 프롬프트에 무언가를 추가하게 하려면 개발자가 그런 기능을 따로 만들어야 한다.</p>
 <p><strong>실제 예시</strong></p>
@@ -139,9 +139,9 @@
 <li><strong>제외</strong>: 다른 팀의 <a href="http://claude.md/">CLAUDE.md</a>가 불필요하게 컨텍스트를 차지하면 <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">.claude/settings.local.json</code>에 glob 패턴으로 제외한다. 이 파일은 Git에 커밋되지 않는 개인 설정이라 팀원에게 영향이 없다.</li>
 </ul>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">json</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
-  &quot;claudeMdExcludes&quot;: [
-    &quot;**/services/auth/CLAUDE.md&quot;,
-    &quot;**/services/notification/CLAUDE.md&quot;
+  <span style="color:#990055;">&quot;claudeMdExcludes&quot;</span>: [
+    <span style="color:#669900;">&quot;**/services/auth/CLAUDE.md&quot;</span>,
+    <span style="color:#669900;">&quot;**/services/notification/CLAUDE.md&quot;</span>
   ]
 }</code></pre></div>
 <p><strong>예외와 주의점</strong></p>
@@ -287,25 +287,25 @@
 <h4>4. 프로젝트 settings.json 실전 예시</h4>
 <p>빌드와 테스트는 자동 허용, 비밀 파일과 네트워크 명령은 차단, 위험한 건 묻고 진행.</p>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">json</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
-  &quot;$schema&quot;: &quot;https://json.schemastore.org/claude-code-settings.json&quot;,
-  &quot;permissions&quot;: {
-    &quot;allow&quot;: [
-      &quot;Bash(npm run lint)&quot;,
-      &quot;Bash(npm run test *)&quot;,
-      &quot;Bash(git diff *)&quot;,
-      &quot;Bash(git status)&quot;,
-      &quot;Read(./docs/**)&quot;
+  <span style="color:#990055;">&quot;$schema&quot;</span>: <span style="color:#669900;">&quot;https://json.schemastore.org/claude-code-settings.json&quot;</span>,
+  <span style="color:#990055;">&quot;permissions&quot;</span>: {
+    <span style="color:#990055;">&quot;allow&quot;</span>: [
+      <span style="color:#669900;">&quot;Bash(npm run lint)&quot;</span>,
+      <span style="color:#669900;">&quot;Bash(npm run test *)&quot;</span>,
+      <span style="color:#669900;">&quot;Bash(git diff *)&quot;</span>,
+      <span style="color:#669900;">&quot;Bash(git status)&quot;</span>,
+      <span style="color:#669900;">&quot;Read(./docs/**)&quot;</span>
     ],
-    &quot;deny&quot;: [
-      &quot;Bash(curl *)&quot;,
-      &quot;Bash(wget *)&quot;,
-      &quot;Read(./.env)&quot;,
-      &quot;Read(./.env.*)&quot;,
-      &quot;Read(./secrets/**)&quot;
+    <span style="color:#990055;">&quot;deny&quot;</span>: [
+      <span style="color:#669900;">&quot;Bash(curl *)&quot;</span>,
+      <span style="color:#669900;">&quot;Bash(wget *)&quot;</span>,
+      <span style="color:#669900;">&quot;Read(./.env)&quot;</span>,
+      <span style="color:#669900;">&quot;Read(./.env.*)&quot;</span>,
+      <span style="color:#669900;">&quot;Read(./secrets/**)&quot;</span>
     ],
-    &quot;ask&quot;: [
-      &quot;Bash(git push *)&quot;,
-      &quot;Bash(npm publish *)&quot;
+    <span style="color:#990055;">&quot;ask&quot;</span>: [
+      <span style="color:#669900;">&quot;Bash(git push *)&quot;</span>,
+      <span style="color:#669900;">&quot;Bash(npm publish *)&quot;</span>
     ]
   }
 }</code></pre></div>
@@ -328,18 +328,18 @@
 <p><strong>주의</strong>: 규칙을 만든 뒤에는 원하는 명령만 걸리는지, 예상 못 한 명령이 같이 걸리지 않는지 꼭 확인한다. <strong>별 앞 공백 한 칸이 보안 경계가 된다.</strong></p>
 <h4>6. User settings: 어디서든 따라오는 개인 설정</h4>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;"><div style="font-size:12px;color:#787774;margin-bottom:6px;">json</div><pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
-  &quot;$schema&quot;: &quot;https://json.schemastore.org/claude-code-settings.json&quot;,
-  &quot;permissions&quot;: {
-    &quot;defaultMode&quot;: &quot;acceptEdits&quot;,
-    &quot;allow&quot;: [
-      &quot;Bash(ls *)&quot;,
-      &quot;Bash(pwd)&quot;,
-      &quot;Bash(git log *)&quot;,
-      &quot;Read(~/dotfiles/**)&quot;
+  <span style="color:#990055;">&quot;$schema&quot;</span>: <span style="color:#669900;">&quot;https://json.schemastore.org/claude-code-settings.json&quot;</span>,
+  <span style="color:#990055;">&quot;permissions&quot;</span>: {
+    <span style="color:#990055;">&quot;defaultMode&quot;</span>: <span style="color:#669900;">&quot;acceptEdits&quot;</span>,
+    <span style="color:#990055;">&quot;allow&quot;</span>: [
+      <span style="color:#669900;">&quot;Bash(ls *)&quot;</span>,
+      <span style="color:#669900;">&quot;Bash(pwd)&quot;</span>,
+      <span style="color:#669900;">&quot;Bash(git log *)&quot;</span>,
+      <span style="color:#669900;">&quot;Read(~/dotfiles/**)&quot;</span>
     ],
-    &quot;additionalDirectories&quot;: [
-      &quot;~/notes/&quot;,
-      &quot;~/scratch/&quot;
+    <span style="color:#990055;">&quot;additionalDirectories&quot;</span>: [
+      <span style="color:#669900;">&quot;~/notes/&quot;</span>,
+      <span style="color:#669900;">&quot;~/scratch/&quot;</span>
     ]
   }
 }</code></pre></div>

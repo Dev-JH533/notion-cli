@@ -23,6 +23,7 @@
 | `convert` | 블록 → HTML 변환 (순수 Java) | `notion.model`만 |
 | `convert.renderer` | 블록 유형별 `BlockRenderer` 구현 | `convert`, `notion.model` |
 | `convert.style` | 인라인 스타일, 노션 색상표 | 없음 |
+| `convert.highlight` | 코드 블록 구문 색상 (decisions/0004) | `convert`(Html), `convert.style` |
 | `app` | 조회와 변환을 잇는 서비스 | `notion`, `convert` |
 | `api` | REST 컨트롤러, 예외 → HTTP 응답 | `app`, `convert`(DTO) |
 | `devtools` | 개발용 명령 (fixture 저장, 정리) | `notion`. 다른 패키지는 devtools를 참조하지 않는다 |
@@ -63,4 +64,4 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 ## 아직 없는 것
 
 - 이미지 zip 다운로드 (`GET /api/convert/{id}/images.zip`) — 변환 시점에 이미지를 임시 폴더로 받아 두는 방식 예정
-- 목록 묶기(`ListGrouper`) 등 `block-mapping.md`의 미구현 블록
+- `block-mapping.md`의 미구현 블록
