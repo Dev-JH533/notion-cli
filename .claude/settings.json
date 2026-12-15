@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(scripts/verify.sh)",
+      "Bash(scripts/verify.sh *)",
+      "Bash(./gradlew *)",
+      "Bash(cd backend && ./gradlew *)",
+      "Bash(npm run *)",
+      "Bash(cd frontend && npm run *)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Edit(**/.env)",
+      "Edit(**/.env.local)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-secrets.js\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify-on-stop.sh\"", "timeout": 300 }
+        ]
+      }
+    ]
+  }
+}

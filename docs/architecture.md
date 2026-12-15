@@ -35,6 +35,7 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 
 - 인증: Internal Integration 토큰 (`NOTION_TOKEN`). 페이지를 integration에 공유해야 읽을 수 있다.
 - `Notion-Version` 헤더는 `application.properties`에 고정한다.
+- `BlockTreeLoader.loadRaw`는 응답 JSON에 하위 블록을 "children"으로 끼워 넣은 원본 트리를 만든다. 실제 변환과 golden fixture가 같은 형식을 쓴다.
 - 하위 블록은 블록마다 `GET /blocks/{id}/children`으로 따로 조회한다. 한 번에 최대 100개, `next_cursor`로 이어 읽는다.
 - 요청 제한은 초당 약 3회. 429 응답이면 `Retry-After`만큼 기다렸다가 최대 3번 재시도한다.
 - 동기화 블록 사본(`synced_block.synced_from`)은 원본 블록 ID로 하위 블록을 읽는다.
@@ -42,12 +43,7 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 
 ## 테스트 구성
 
-| 종류 | 위치 | 확인하는 것 |
-|---|---|---|
-| golden | `convert/GoldenFileTest` + `resources/golden/*` | 블록 JSON → HTML/이미지/경고 출력 |
-| 아키텍처 | `ArchitectureTest` | 패키지 의존 방향 |
-| 단위 | `notion/PageIdParserTest` 등 | 개별 로직 |
-| 컨텍스트 | `BackendApplicationTests` | Spring 설정이 뜨는지 |
+테스트 종류와 검증 장치 전체는 `docs/harness.md`에 정리했다.
 
 ## 아직 없는 것
 

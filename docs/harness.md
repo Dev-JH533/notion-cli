@@ -1,0 +1,50 @@
+# 하네스 구성
+
+이 프로젝트는 Claude Code가 주로 작업한다. 규칙을 문서에만 적으면 지켜지지 않을 수 있다.
+그래서 중요한 규칙은 자동으로 검사하거나 막는 장치로 만들어 두었다.
+이 문서는 각 장치가 무엇을 하는지와 바꾸는 방법을 설명한다.
+
+## 한눈에 보기
+
+| 장치 | 위치 | 하는 일 |
+|---|---|---|
+| CLAUDE.md | 루트 | Claude가 세션 시작 때 읽는 작업 안내서. 명령, 규칙, 문서 위치 |
+| 전체 검증 | `scripts/verify.sh` | 아래 검사를 한 번에 실행. 하나라도 실패하면 실패 |
+| Stop hook | `.claude/hooks/verify-on-stop.sh` | Claude가 작업을 끝내려 할 때 verify 실행. 실패하면 종료를 막고 실패 내용을 돌려줌 |
+| 비밀값 차단 hook | `.claude/hooks/guard-secrets.js` | 셸 명령으로 `.env` 파일이나 `NOTION_TOKEN` 값을 읽으려 하면 거부 |
+| 권한 설정 | `.claude/settings.json` | `.env` 읽기/수정 금지, 자주 쓰는 검증 명령은 승인 없이 허용 |
+| golden 테스트 | `backend/.../GoldenFileTest` | 블록 JSON → HTML 출력이 기대값과 같은지 |
+| 아키텍처 테스트 | `backend/.../ArchitectureTest` | 패키지 의존 방향 (`convert`는 순수 Java 등) |
+| 문서 일치 테스트 | `backend/.../DocsConsistencyTest` | `block-mapping.md` ✅ 목록과 등록된 renderer가 같은지, 모든 renderer에 golden 케이스가 있는지 |
+| 조회 로직 테스트 | `backend/.../BlockTreeLoaderTest` | 페이지네이션, 하위 블록 재귀, 동기화 블록, 429 재시도, 오류 메시지 |
+| hook 판정 테스트 | `.claude/hooks/guard-secrets.test.js` | 차단 hook이 막을 것만 막는지 |
+| 포맷/린트 | spring-javaformat, ESLint | 코드 스타일을 도구가 강제. 경고도 실패로 처리 |
+
+## verify.sh가 검사하는 것
+
+1. `./gradlew check`: Java 포맷 검사, 컴파일, 백엔드 전체 테스트
+2. `node --test .claude/hooks`: hook 판정 테스트
+3. `npm run lint`: ESLint (경고 0개)
+4. `npm run typecheck`: Vue/TypeScript 타입 검사
+5. `--full`을 주면 `nuxt build`까지
+
+## Stop hook 동작
+
+- 마지막으로 통과한 뒤 파일이 바뀌지 않았으면 바로 통과한다. 질문에 답만 한 경우에는 기다리지 않는다.
+- 파일이 바뀌었으면 verify를 실행한다. 보통 10~20초 걸린다.
+- 실패하면 Claude가 멈추지 못하고 실패 내용(마지막 120줄)을 받아 고친다.
+  Claude Code가 연속 차단 횟수를 제한하므로 무한 반복되지 않는다.
+- 통과 기록은 `.claude/hooks/.state/`에 있다(git 제외). 지우면 다음 종료 때 다시 검사한다.
+
+## 비밀값 차단 hook 동작
+
+- 셸 명령에 `.env` 파일 이름(`.env.example`은 제외)이나 `$NOTION_TOKEN` 같은 값 참조가 있으면 거부한다.
+- heredoc 본문(`<<'EOF'` … `EOF`)은 파일에 쓰는 글이라 검사하지 않는다. 문서에 이 이름을 적는 작업은 막히지 않는다.
+- `.env.example`을 `.env`로 복사하는 일도 막힌다. 이 작업은 사용자가 직접 한다.
+
+## 직접 확인하거나 바꾸는 법
+
+- Claude Code에서 `/hooks`를 입력하면 등록된 hook을 볼 수 있다.
+- hook을 잠시 끄고 싶으면 `.claude/settings.local.json`(git 제외)에 `"disableAllHooks": true`를 넣는다.
+- 검사 항목을 늘리려면 `scripts/verify.sh`에 단계를 추가한다. Stop hook은 이 스크립트만 부르므로 따로 고칠 필요가 없다.
+

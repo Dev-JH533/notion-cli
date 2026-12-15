@@ -2,6 +2,8 @@ plugins {
 	java
 	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
+	// Spring 코드 스타일(탭 들여쓰기). check에 checkFormat이 포함된다. 고치기: ./gradlew format
+	id("io.spring.javaformat") version "0.0.48"
 }
 
 group = "dev.notioncli"
@@ -38,5 +40,7 @@ tasks.withType<Test> {
 	testLogging {
 		events("failed")
 		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+		showStackTraces = false
+		showCauses = false
 	}
 }

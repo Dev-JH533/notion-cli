@@ -8,3 +8,7 @@
 .idea/
 .vscode/
 *.iml
+
+# Claude Code 개인 설정과 hook 상태
+.claude/settings.local.json
+.claude/hooks/.state/
