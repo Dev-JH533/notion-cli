@@ -1,12 +1,90 @@
 # notion-cli
 
-노션 페이지를 Tistory HTML 모드용 HTML로 변환하는 개인용 도구.
+노션 페이지 주소를 넣으면 Tistory 글쓰기 **HTML 모드**에 붙여넣을 HTML을 만들어 주는 개인용 도구입니다.
 
-## 실행
+> **AI 학습용 개발 프로젝트입니다.**
+> 설계, 코드, 테스트, 문서를 [Claude Code](https://claude.com/claude-code)(Anthropic)와 대화하며 만들었습니다.
+> 사람은 요구사항과 결정을 정하고 결과를 확인했습니다. AI가 규칙을 지키도록 하는 장치(CLAUDE.md, hook, 자동 검증)는 [`docs/harness.md`](docs/harness.md)에 정리했습니다.
 
-1. `.env.example`을 `.env`로 복사하고 `NOTION_TOKEN`을 채운다.
-2. 변환할 노션 페이지를 integration에 공유한다 (페이지 `…` 메뉴 → 연결).
-3. `cd backend && ./gradlew bootRun`
-4. `cd frontend && npm run dev` → http://localhost:3000
+![HTML 편집기와 미리보기](docs/images/editor-preview.png)
 
-개발 규칙과 명령은 `CLAUDE.md`를 본다.
+## 만든 이유
+
+- Tistory 글쓰기 Open API는 2024년 2월에 종료되어 자동 게시가 되지 않습니다. 그래서 변환한 HTML을 사람이 복사해 붙여넣는 방식을 씁니다.
+- Tistory 스킨 CSS에 기대지 않도록 스타일은 모두 인라인으로 넣습니다.
+- 노션 이미지 주소는 1시간 뒤 만료됩니다. 그래서 본문에는 이미지 번호가 적힌 자리표시 박스만 넣고, 이미지는 직접 업로드합니다.
+
+## 기술 스택
+
+| 구분 | 사용 기술 |
+|---|---|
+| 백엔드 | Java 21, Spring Boot 4.2, Gradle(Kotlin DSL), RestClient, Jackson 3 |
+| 프런트엔드 | Nuxt 4(SPA), Vue 3.5, TypeScript, CodeMirror 6 |
+| 외부 API | Notion API (`Notion-Version: 2025-09-03`) |
+| 테스트 | JUnit 5, ArchUnit, Golden 파일 테스트, Vitest |
+| 코드 품질 | spring-javaformat, ESLint(@nuxt/eslint), vue-tsc |
+| AI 개발 도구 | Claude Code (CLAUDE.md, hook으로 자동 검증) |
+
+## 지원하는 노션 블록
+
+문단, 제목(h1~h3), 구분선, 글머리 기호 목록, 번호 목록, 표, 인용, 이미지(자리표시)를 변환합니다.
+지원하지 않는 블록은 화면에 경고로 표시합니다. 블록별 상태는 [`docs/block-mapping.md`](docs/block-mapping.md)에 있습니다.
+
+## 시작하기
+
+필요한 것: JDK 21, Node.js 20 이상.
+
+### 1. Notion 토큰 발급
+
+1. https://www.notion.so/profile/integrations 에 접속합니다. 노션 화면에서는 **개발자 도구** 메뉴로 들어가도 같은 화면이 열립니다.
+2. **신규 연결**(New integration)을 누릅니다. 이름을 정하고, 페이지가 있는 워크스페이스를 고른 뒤 유형은 **내부(Internal)** 로 둡니다.
+3. 만든 연결의 **API 토큰**(`ntn_`으로 시작)을 복사합니다. 이 값은 다른 사람에게 보여 주지 않습니다.
+4. 같은 화면의 **콘텐츠 사용 권한** 탭에서 변환할 페이지를 추가합니다.
+   - 노션 페이지 오른쪽 위 `…` 메뉴 → **연결**에서 만든 연결을 추가해도 됩니다.
+   - 권한을 준 페이지의 하위 페이지에도 접근할 수 있습니다.
+   - 권한이 없는 페이지를 변환하면 "페이지를 찾지 못했습니다" 오류가 납니다.
+
+### 2. 토큰 등록
+
+저장소 루트에서 `.env.example`을 `.env`로 복사하고 토큰을 넣습니다.
+
+```bash
+cp .env.example .env
+```
+
+```properties
+NOTION_TOKEN=ntn_여기에_복사한_토큰
+```
+
+`.env`는 `.gitignore`에 들어 있어 커밋되지 않습니다. 백엔드는 실행할 때 이 파일을 읽습니다.
+
+### 3. 실행
+
+터미널 두 개에서 각각 실행합니다.
+
+```bash
+cd backend && ./gradlew bootRun     # http://localhost:8080
+cd frontend && npm install && npm run dev   # http://localhost:3000
+```
+
+## 사용법
+
+1. 브라우저에서 http://localhost:3000 을 엽니다.
+2. 노션 페이지 주소(`https://app.notion.com/p/...` 또는 `https://www.notion.so/...`)를 넣고 **변환**을 누릅니다.
+3. 왼쪽 **HTML 편집**과 오른쪽 **미리보기**가 나타납니다.
+   - 왼쪽에서 HTML을 고치면 잠시 뒤 미리보기에 반영됩니다.
+   - 편집기에서 커서를 두거나 드래그하면 그 위치에 해당하는 요소가 미리보기에서 파란 테두리로 강조됩니다. 위 화면은 `<blockquote>` 줄에 커서를 둔 모습입니다.
+   - 고친 내용을 버리려면 **변환 결과로 되돌리기**를 누릅니다. 편집 내용은 브라우저에 저장되지 않습니다.
+4. 지원하지 않는 블록이 있으면 경고 목록이 표시됩니다.
+5. **HTML 복사**를 누릅니다.
+6. Tistory 글쓰기 화면 오른쪽 위의 **기본모드**를 **HTML**로 바꾸고 붙여넣습니다.
+7. 본문의 `📷 [이미지 01] 01_파일명` 박스 위치에 이미지를 직접 업로드하고, 박스는 지웁니다. 화면 아래 이미지 목록에서 번호와 파일 이름을 확인할 수 있습니다. 이미지 파일은 노션에서 직접 내려받습니다(zip 다운로드는 아직 구현하지 않았습니다).
+
+## 개발
+
+- 개발 규칙과 명령: [`CLAUDE.md`](CLAUDE.md)
+- 전체 검증: `scripts/verify.sh` (백엔드 테스트, 포맷 검사, hook 테스트, 프런트 린트·타입 검사·테스트)
+- 구조와 의존 방향: [`docs/architecture.md`](docs/architecture.md)
+- 설계 결정: [`docs/decisions/`](docs/decisions/)
+- Tistory에서 확인한 HTML 요소: [`docs/tistory-compat.md`](docs/tistory-compat.md)
+- 커밋 메시지 규칙: [`docs/commit-convention.md`](docs/commit-convention.md)
