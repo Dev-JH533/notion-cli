@@ -1,0 +1,22 @@
+[
+  { "id": "t1", "type": "toggle", "has_children": false,
+    "toggle": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "빈 토글" } ] } },
+  { "id": "t2", "type": "toggle", "has_children": true,
+    "toggle": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "펼치면 보이는 내용" } ] },
+    "children": [
+      { "id": "t2-1", "type": "paragraph", "has_children": false,
+        "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "토글 안 문단" } ] } },
+      { "id": "t2-2", "type": "bulleted_list_item", "has_children": false,
+        "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "토글 안 목록" } ] } }
+    ] },
+  { "id": "t3", "type": "toggle", "has_children": true,
+    "toggle": { "color": "blue", "rich_text": [ { "type": "text", "plain_text": "색이 있는 토글" } ] },
+    "children": [
+      { "id": "t3-1", "type": "toggle", "has_children": true,
+        "toggle": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "토글 안 토글" } ] },
+        "children": [
+          { "id": "t3-1-1", "type": "paragraph", "has_children": false,
+            "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "가장 안쪽 문단" } ] } }
+        ] }
+    ] }
+]

@@ -23,7 +23,7 @@ public final class ParagraphRenderer implements BlockRenderer {
 		String html = "<p" + Html.styleAttr(style) + ">" + (text.isEmpty() ? "&nbsp;" : text) + "</p>";
 		if (!block.children().isEmpty()) {
 			// 노션의 들여쓴 하위 블록
-			html += "\n<div style=\"margin-left:1.5em;\">\n" + ctx.renderChildren(block) + "</div>";
+			html += "\n<div" + Html.styleAttr(StyleTheme.INDENT) + ">\n" + ctx.renderChildren(block) + "</div>";
 		}
 		return html;
 	}

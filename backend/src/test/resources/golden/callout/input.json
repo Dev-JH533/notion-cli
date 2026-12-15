@@ -1,0 +1,27 @@
+[
+  { "id": "c1", "type": "callout", "has_children": false,
+    "callout": { "color": "gray_background", "icon": { "type": "emoji", "emoji": "💡" },
+      "rich_text": [ { "type": "text", "plain_text": "기본 콜아웃\n둘째 줄" } ] } },
+  { "id": "c2", "type": "callout", "has_children": false,
+    "callout": { "color": "default", "icon": null,
+      "rich_text": [ { "type": "text", "plain_text": "아이콘 없음, 기본 색" } ] } },
+  { "id": "c3", "type": "callout", "has_children": false,
+    "callout": { "color": "blue_background",
+      "icon": { "type": "external", "external": { "url": "https://example.com/icon.png" } },
+      "rich_text": [
+        { "type": "text", "plain_text": "파일 아이콘은 생략하고 " },
+        { "type": "text", "plain_text": "굵게", "annotations": { "bold": true, "italic": false, "strikethrough": false, "underline": false, "code": false, "color": "default" } }
+      ] } },
+  { "id": "c4", "type": "callout", "has_children": false,
+    "callout": { "color": "red", "icon": { "type": "emoji", "emoji": "⚠️" },
+      "rich_text": [ { "type": "text", "plain_text": "글자색 콜아웃" } ] } },
+  { "id": "c5", "type": "callout", "has_children": true,
+    "callout": { "color": "yellow_background", "icon": { "type": "emoji", "emoji": "📌" },
+      "rich_text": [ { "type": "text", "plain_text": "하위 블록이 있는 콜아웃" } ] },
+    "children": [
+      { "id": "c5-1", "type": "bulleted_list_item", "has_children": false,
+        "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "콜아웃 안 목록" } ] } },
+      { "id": "c5-2", "type": "paragraph", "has_children": false,
+        "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "콜아웃 안 문단" } ] } }
+    ] }
+]

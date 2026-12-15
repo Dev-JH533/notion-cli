@@ -33,6 +33,27 @@ public final class StyleTheme {
 
 	public static final String QUOTE = "border-left:3px solid #37352F;padding:0.2em 0 0.2em 0.9em;margin:1em 0;";
 
+	/** 노션의 들여쓴 하위 블록(문단, 할 일 아래). */
+	public static final String INDENT = "margin-left:1.5em;";
+
+	/** 콜아웃 박스. 배경색은 블록 색에 따라 뒤에 붙인다. */
+	public static final String CALLOUT = "border-radius:4px;padding:12px 16px;margin:1em 0;";
+
+	/** 색이 default인 콜아웃의 배경. 노션 기본 콜아웃과 같은 회색이다. */
+	public static final String CALLOUT_DEFAULT_BACKGROUND = "background:#F1F1EF;";
+
+	/** 글자색만 지정된 콜아웃. 노션처럼 배경 없이 테두리를 그린다. */
+	public static final String CALLOUT_BORDER = "border:1px solid #E9E9E7;";
+
+	/** 콜아웃 아이콘(이모지)과 본문 사이 간격. */
+	public static final String CALLOUT_ICON = "margin-right:8px;";
+
+	/** 콜아웃 안 하위 블록. */
+	public static final String CALLOUT_CHILDREN = "margin-top:8px;";
+
+	/** 체크한 할 일의 텍스트. 노션처럼 취소선과 회색. */
+	public static final String TODO_CHECKED = "text-decoration:line-through;color:#787774;";
+
 	/** 표가 화면보다 넓을 때 가로 스크롤이 생기도록 감싸는 div. */
 	public static final String TABLE_WRAPPER = "overflow-x:auto;margin:1em 0;";
 

@@ -1,0 +1,18 @@
+[
+  { "id": "d1", "type": "to_do", "has_children": false,
+    "to_do": { "checked": false, "color": "default", "rich_text": [ { "type": "text", "plain_text": "아직 안 한 일" } ] } },
+  { "id": "d2", "type": "to_do", "has_children": false,
+    "to_do": { "checked": true, "color": "default", "rich_text": [ { "type": "text", "plain_text": "끝낸 일" } ] } },
+  { "id": "d3", "type": "to_do", "has_children": false,
+    "to_do": { "checked": false, "color": "red",
+      "rich_text": [
+        { "type": "text", "plain_text": "서식 있는 " },
+        { "type": "text", "plain_text": "코드", "annotations": { "bold": false, "italic": false, "strikethrough": false, "underline": false, "code": true, "color": "default" } }
+      ] } },
+  { "id": "d4", "type": "to_do", "has_children": true,
+    "to_do": { "checked": false, "color": "default", "rich_text": [ { "type": "text", "plain_text": "하위 할 일이 있는 항목" } ] },
+    "children": [
+      { "id": "d4-1", "type": "to_do", "has_children": false,
+        "to_do": { "checked": true, "color": "default", "rich_text": [ { "type": "text", "plain_text": "하위 할 일" } ] } }
+    ] }
+]

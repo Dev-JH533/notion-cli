@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import dev.notioncli.convert.renderer.CalloutRenderer;
 import dev.notioncli.convert.renderer.CodeRenderer;
 import dev.notioncli.convert.renderer.DividerRenderer;
 import dev.notioncli.convert.renderer.HeadingRenderer;
@@ -13,6 +14,8 @@ import dev.notioncli.convert.renderer.ListItemRenderer;
 import dev.notioncli.convert.renderer.ParagraphRenderer;
 import dev.notioncli.convert.renderer.QuoteRenderer;
 import dev.notioncli.convert.renderer.TableRenderer;
+import dev.notioncli.convert.renderer.ToDoRenderer;
+import dev.notioncli.convert.renderer.ToggleRenderer;
 import dev.notioncli.notion.model.Block;
 
 /**
@@ -40,9 +43,9 @@ public final class HtmlConverter {
 	}
 
 	public static HtmlConverter withDefaultRenderers() {
-		return new HtmlConverter(
-				List.of(new ParagraphRenderer(), new HeadingRenderer(), new DividerRenderer(), new ImageRenderer(),
-						new ListItemRenderer(), new QuoteRenderer(), new TableRenderer(), new CodeRenderer()));
+		return new HtmlConverter(List.of(new ParagraphRenderer(), new HeadingRenderer(), new DividerRenderer(),
+				new ImageRenderer(), new ListItemRenderer(), new QuoteRenderer(), new TableRenderer(),
+				new CodeRenderer(), new CalloutRenderer(), new ToggleRenderer(), new ToDoRenderer()));
 	}
 
 	/** 등록된 블록 type 이름. docs/block-mapping.md의 ✅ 목록과 같아야 한다. */
