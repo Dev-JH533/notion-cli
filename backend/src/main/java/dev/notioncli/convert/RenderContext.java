@@ -18,8 +18,26 @@ public final class RenderContext {
 		this.converter = converter;
 	}
 
+	/** 지금 그리는 목록 항목의 중첩 단계. 목록 밖이면 0이다. */
+	private int listDepth;
+
 	public String renderChildren(Block block) {
 		return converter.renderBlocks(block.children(), this);
+	}
+
+	/** 목록 항목의 하위 블록을 그린다. 그 안의 목록은 한 단계 깊은 모양(○, a …)이 된다. */
+	public String renderListItemChildren(Block block) {
+		listDepth++;
+		try {
+			return renderChildren(block);
+		}
+		finally {
+			listDepth--;
+		}
+	}
+
+	int listDepth() {
+		return listDepth;
 	}
 
 	public ImageRef addImage(String originalName, String url, boolean external, String caption) {

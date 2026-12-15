@@ -10,22 +10,23 @@
 | `style` 인라인 속성 | 확인됨(화면) | 2026-12-15 | first-post 케이스. 코드, 표 칸, 인용에서 유지 |
 | `<h3>`, `<h4>` | 확인됨(화면) | 2026-12-15 | first-post 케이스. 제목 안 `style`(색상)은 미확인 |
 | `<table>`, `<th>` 인라인 스타일 | 확인됨(화면) | 2026-12-15 | first-post 케이스. 표 11개 |
-| `<ul>`/`<ol>` 한 단계 | 확인됨(화면) | 2026-12-15 | first-post 케이스 |
+| `<ul>`/`<ol>` 한 단계 (스타일 없음) | 깨짐 | 2026-12-15 | 스킨에 따라 다름. Tailwind 기반 스킨은 `ol, ul { list-style:none; margin:0; padding:0 }`로 점과 번호를 지움. 이전 기록(first-post)에는 확인됨(화면)으로 적혀 있었음 |
+| `<ul>`/`<ol>` 인라인 `list-style-type`, `padding-left` | 미확인 | | 위 문제를 고친 출력. 중첩 단계별 모양 포함 |
 | `<ul>`/`<ol>` 중첩 | 미확인 | | first-post에는 중첩 목록이 없음 |
 | `<blockquote>` 인라인 스타일 | 확인됨(화면) | 2026-12-15 | first-post 케이스. 인용 11개 |
 | `overflow-x:auto` div | 확인됨(화면) | 2026-12-15 | 표를 감싼 div. 좁은 화면 가로 스크롤은 미확인 |
 | `<code>` 인라인 스타일 | 확인됨(화면) | 2026-12-15 | first-post 케이스 |
 | `<pre>` 줄바꿈·공백·탭 유지 | 미확인 | | 코드 블록. 스킨의 pre/code 스타일과 겹치는지도 확인 |
 | `<hr>` | 확인됨(화면) | 2026-12-15 | first-post 케이스 |
-| `<details>` / `<summary>` | 미확인 | | 토글, 토글 제목 |
+| `<details>` / `<summary>` | 확인됨(화면) | 2026-12-15 | 토글. ▶ 표시 유지. 펼치기 동작과 토글 제목은 미확인 |
 | `display:flex` | 미확인 | | 컬럼 |
 | `<iframe>` (YouTube) | 미확인 | | |
 | `<s>`, `<u>` | 미확인 | | |
 | 글자색/배경색 `<span style>` | 미확인 | | 코드 블록 구문 색상도 이 방식 (code-post 케이스) |
 | 이모지 | 미확인 | | 이미지 자리표시 박스의 📷, 콜아웃 아이콘 |
-| `display:inline-block` `<span>` 상자 | 미확인 | | 할 일 체크 상자. 빈 span을 지우지 않도록 `&nbsp;`를 넣음 |
+| `display:inline-block` `<span>` 상자 | 확인됨(화면) | 2026-12-15 | 할 일 체크 상자. 빈 span을 지우지 않도록 `&nbsp;`를 넣음 |
 | 콜아웃 박스 `<div>` 배경색, `border-radius` | 미확인 | | |
-| `text-decoration:line-through` | 미확인 | | 체크한 할 일 |
+| `text-decoration:line-through` | 확인됨(화면) | 2026-12-15 | 체크한 할 일 |
 | 링크 카드 `<div>` 테두리, `word-break:break-all` | 미확인 | | 북마크, 링크 미리보기 |
 
 ## 이미지 업로드

@@ -36,7 +36,7 @@ public final class ListItemRenderer implements BlockRenderer {
 			.append(">")
 			.append(RichTextRenderer.render(block.richText()));
 		if (!block.children().isEmpty()) {
-			sb.append('\n').append(ctx.renderChildren(block));
+			sb.append('\n').append(ctx.renderListItemChildren(block));
 		}
 		return sb.append("</li>").toString();
 	}

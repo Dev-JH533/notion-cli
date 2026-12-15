@@ -18,6 +18,7 @@ import dev.notioncli.convert.renderer.SyncedBlockRenderer;
 import dev.notioncli.convert.renderer.TableRenderer;
 import dev.notioncli.convert.renderer.ToDoRenderer;
 import dev.notioncli.convert.renderer.ToggleRenderer;
+import dev.notioncli.convert.style.StyleTheme;
 import dev.notioncli.notion.model.Block;
 
 /**
@@ -78,7 +79,10 @@ public final class HtmlConverter {
 				continue;
 			}
 			if (listTag != null && openList == null) {
-				sb.append("<").append(listTag).append(">\n");
+				sb.append("<")
+					.append(listTag)
+					.append(Html.styleAttr(StyleTheme.list(listTag, ctx.listDepth())))
+					.append(">\n");
 				openList = listTag;
 			}
 			String html = renderer.render(block, ctx);

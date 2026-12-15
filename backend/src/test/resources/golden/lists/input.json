@@ -18,5 +18,33 @@
   { "id": "l5", "type": "paragraph", "has_children": false,
     "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "목록을 끊는 문단" } ] } },
   { "id": "l6", "type": "numbered_list_item", "has_children": false,
-    "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "새 번호 목록 1" } ] } }
+    "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "새 번호 목록 1" } ] } },
+  { "id": "l7", "type": "bulleted_list_item", "has_children": true,
+    "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "중첩 1단계" } ] },
+    "children": [
+      { "id": "l7-1", "type": "bulleted_list_item", "has_children": true,
+        "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "중첩 2단계" } ] },
+        "children": [
+          { "id": "l7-1-1", "type": "bulleted_list_item", "has_children": true,
+            "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "중첩 3단계" } ] },
+            "children": [
+              { "id": "l7-1-1-1", "type": "bulleted_list_item", "has_children": false,
+                "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "중첩 4단계 (1단계 모양으로 돌아감)" } ] } }
+            ] }
+        ] }
+    ] },
+  { "id": "l8", "type": "numbered_list_item", "has_children": true,
+    "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "번호 1단계" } ] },
+    "children": [
+      { "id": "l8-1", "type": "numbered_list_item", "has_children": true,
+        "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "번호 2단계" } ] },
+        "children": [
+          { "id": "l8-1-1", "type": "numbered_list_item", "has_children": true,
+            "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "번호 3단계" } ] },
+            "children": [
+              { "id": "l8-1-1-1", "type": "numbered_list_item", "has_children": false,
+                "numbered_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "번호 4단계 (1단계 모양으로 돌아감)" } ] } }
+            ] }
+        ] }
+    ] }
 ]

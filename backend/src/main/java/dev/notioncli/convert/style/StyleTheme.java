@@ -1,5 +1,6 @@
 package dev.notioncli.convert.style;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -32,6 +33,24 @@ public final class StyleTheme {
 	public static final String IMAGE_PLACEHOLDER_GUIDE = "margin:8px 0 0;font-size:0.85em;color:#787774;";
 
 	public static final String QUOTE = "border-left:3px solid #37352F;padding:0.2em 0 0.2em 0.9em;margin:1em 0;";
+
+	/** 중첩 단계별 글머리 기호 모양. 노션과 같이 3단계마다 처음으로 돌아간다. */
+	private static final List<String> BULLET_TYPES = List.of("disc", "circle", "square");
+
+	/** 중첩 단계별 번호 모양. */
+	private static final List<String> NUMBER_TYPES = List.of("decimal", "lower-alpha", "lower-roman");
+
+	/**
+	 * ul/ol 태그 스타일. Tistory 스킨이 "ol, ul { list-style:none; margin:0; padding:0 }"으로 목록
+	 * 기호를 지우는 경우가 있어(docs/tistory-compat.md) 모양과 들여쓰기를 인라인으로 넣는다.
+	 * @param tag ul 또는 ol
+	 * @param depth 목록 중첩 단계. 가장 바깥이 0
+	 */
+	public static String list(String tag, int depth) {
+		List<String> types = "ol".equals(tag) ? NUMBER_TYPES : BULLET_TYPES;
+		return "list-style-type:" + types.get(depth % types.size()) + ";padding-left:1.7em;margin:"
+				+ (depth == 0 ? "0.5em 0" : "0") + ";";
+	}
 
 	/** 노션의 들여쓴 하위 블록(문단, 할 일 아래). */
 	public static final String INDENT = "margin-left:1.5em;";

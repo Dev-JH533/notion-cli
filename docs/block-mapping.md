@@ -11,8 +11,8 @@
 | `heading_1`, `heading_2`, `heading_3` | `<h2>`~`<h4>` | ✅ | 글 제목이 h1 역할이라 한 단계 내림. 토글 제목은 `<details>` |
 | `divider` | `<hr>` | ✅ | |
 | `image` | 자리표시 박스 | ✅ | 번호, 파일명, 캡션, 업로드 안내 문구 표기. `.svg` 이름은 `.png`로. decisions/0003, 0005 |
-| `bulleted_list_item` | `<ul><li>` | ✅ | 연속 항목을 하나의 `<ul>`로 묶음. 하위 블록은 `<li>` 안 |
-| `numbered_list_item` | `<ol><li>` | ✅ | 다른 블록이 끼면 번호가 1부터 다시 시작 (노션과 같음). 중첩 단계별 번호 모양(1/a/i)은 미적용 |
+| `bulleted_list_item` | `<ul><li>` | ✅ | 연속 항목을 하나의 `<ul>`로 묶음. 하위 블록은 `<li>` 안. 스킨이 목록 기호를 지우므로 `list-style-type`과 들여쓰기를 인라인으로 넣음. 중첩 단계별 모양 disc → circle → square |
+| `numbered_list_item` | `<ol><li>` | ✅ | 다른 블록이 끼면 번호가 1부터 다시 시작 (노션과 같음). 중첩 단계별 번호 모양 1 → a → i (인라인 `list-style-type`) |
 | `to_do` | 체크 상자 `<span>` + 텍스트 `<p>` | ✅ | input checkbox는 에디터가 지울 가능성이 있어 인라인 스타일 상자로 표시. ☑/☐ 문자는 글꼴에 따라 이모지로 그려져 크기가 달라서 쓰지 않음. 체크한 항목은 파란 상자 + ✓, 텍스트는 취소선 + 회색. 하위 블록은 들여쓴 `<div>` |
 | `toggle` | `<details><summary>` | ✅ | 토글 제목과 같은 형식. 글자색은 `<summary>`에. 하위 블록은 `<details>` 안 |
 | `quote` | `<blockquote>` | ✅ | 왼쪽 세로선 인라인 스타일. 하위 블록은 인용 안 |
