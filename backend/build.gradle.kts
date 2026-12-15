@@ -22,6 +22,8 @@ repositories {
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	// SVG → PNG 변환. Tistory가 SVG 업로드를 받지 않는다 (decisions/0005)
+	implementation("com.github.weisj:jsvg:2.0.0")
 	testImplementation("org.springframework.boot:spring-boot-starter-validation-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testImplementation("com.tngtech.archunit:archunit-junit5:1.5.1")

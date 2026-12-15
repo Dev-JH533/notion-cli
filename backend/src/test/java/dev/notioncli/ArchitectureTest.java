@@ -7,6 +7,7 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.lang.ArchRule;
 
+import dev.notioncli.image.ImageDownloader;
 import dev.notioncli.notion.BlockTreeLoader;
 import dev.notioncli.notion.NotionClient;
 
@@ -42,8 +43,17 @@ class ArchitectureTest {
 		.resideInAPackage("..api..")
 		.should()
 		.dependOnClassesThat()
-		.belongToAnyOf(NotionClient.class, BlockTreeLoader.class)
-		.because("컨트롤러는 ConvertService를 거쳐야 한다");
+		.belongToAnyOf(NotionClient.class, BlockTreeLoader.class, ImageDownloader.class)
+		.because("컨트롤러는 app 서비스를 거쳐야 한다");
+
+	@ArchTest
+	static final ArchRule imageKnowsNoOtherPackage = noClasses().that()
+		.resideInAPackage("..image..")
+		.should()
+		.dependOnClassesThat()
+		.resideInAnyPackage("dev.notioncli.convert..", "dev.notioncli.notion..", "dev.notioncli.api..",
+				"dev.notioncli.app..")
+		.because("이미지 다운로드와 zip 작성은 URL과 바이트만 다루고, 조회와 변환을 잇는 일은 app이 한다");
 
 	@ArchTest
 	static final ArchRule devtoolsIsNotUsedByApp = noClasses().that()

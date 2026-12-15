@@ -213,6 +213,19 @@
     }
   },
   {
+    "id": "b9",
+    "type": "image",
+    "has_children": false,
+    "image": {
+      "type": "file",
+      "caption": [],
+      "file": {
+        "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/ws/abc/flow%20chart.SVG?X-Amz-Expires=3600",
+        "expiry_time": "2026-12-15T10:00:00.000Z"
+      }
+    }
+  },
+  {
     "id": "b8",
     "type": "child_database",
     "has_children": false,

@@ -14,11 +14,12 @@
 | 비밀값 차단 hook | `.claude/hooks/guard-secrets.js` | 셸 명령으로 `.env` 파일이나 `NOTION_TOKEN` 값을 읽으려 하면 거부 |
 | 권한 설정 | `.claude/settings.json` | `.env` 읽기/수정 금지, 자주 쓰는 검증 명령은 승인 없이 허용 |
 | golden 테스트 | `backend/.../GoldenFileTest` | 블록 JSON → HTML 출력이 기대값과 같은지 |
-| 아키텍처 테스트 | `backend/.../ArchitectureTest` | 패키지 의존 방향 (`convert`는 순수 Java 등) |
+| 아키텍처 테스트 | `backend/.../ArchitectureTest` | 패키지 의존 방향 (`convert`는 순수 Java, `image`는 다른 프로젝트 패키지를 모름, `api`는 `app`을 거침 등) |
 | 문서 일치 테스트 | `backend/.../DocsConsistencyTest` | `block-mapping.md` ✅ 목록과 등록된 renderer가 같은지, 모든 renderer에 golden 케이스가 있는지 |
 | 조회 로직 테스트 | `backend/.../BlockTreeLoaderTest` | 페이지네이션, 하위 블록 재귀, 동기화 블록, 429 재시도, 오류 메시지 |
+| 이미지 zip 테스트 | `backend/.../image/*Test`, `ImageZipServiceTest`, `ConvertControllerTest` | 토큰 없이 다운로드, 만료·오류 처리, zip 항목 순서와 누락 목록, 같은 입력 → 같은 zip, SVG → PNG 변환과 한글 글꼴, 응답 헤더와 404/400 |
 | fixture 정리 테스트 | `backend/.../FixtureSanitizerTest` | 작성자, ID, 만료 URL이 지워지는지 |
-| 프런트 로직 테스트 | `frontend/tests/` (Vitest) | 편집 상태(수정됨, 되돌리기), 미리보기 지연 반영, 소스 위치 ↔ 미리보기 요소 연결 |
+| 프런트 로직 테스트 | `frontend/tests/` (Vitest) | 편집 상태(수정됨, 되돌리기), 미리보기 지연 반영, 소스 위치 ↔ 미리보기 요소 연결, 이미지 zip 받기(파일 이름, 오류 메시지, 중복 요청) |
 | hook 판정 테스트 | `.claude/hooks/guard-secrets.test.js` | 차단 hook이 막을 것만 막는지 |
 | fixture 도구 | `./gradlew captureFixture` | 실제 노션 페이지를 정리된 golden 입력으로 저장 |
 | 포맷/린트 | spring-javaformat, ESLint | 코드 스타일을 도구가 강제. 경고도 실패로 처리 |

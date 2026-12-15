@@ -4,6 +4,7 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import dev.notioncli.convert.BlockRenderer;
 import dev.notioncli.convert.Html;
@@ -18,6 +19,8 @@ import dev.notioncli.notion.model.Block;
  * 올린다.
  */
 public final class ImageRenderer implements BlockRenderer {
+
+	private static final Pattern SVG_EXTENSION = Pattern.compile("\\.svg$", Pattern.CASE_INSENSITIVE);
 
 	@Override
 	public Set<String> types() {
@@ -43,6 +46,8 @@ public final class ImageRenderer implements BlockRenderer {
 			String path = URI.create(url).getPath();
 			String name = URLDecoder.decode(path.substring(path.lastIndexOf('/') + 1), StandardCharsets.UTF_8);
 			name = name.replaceAll("[\\\\/:*?\"<>|\\s]+", "_");
+			// Tistory는 SVG 업로드를 받지 않는다. zip을 만들 때 PNG로 바꾸므로 본문 이름도 맞춘다 (decisions/0005).
+			name = SVG_EXTENSION.matcher(name).replaceFirst(".png");
 			return name.isBlank() ? "image.png" : name;
 		}
 		catch (IllegalArgumentException | NullPointerException e) {

@@ -2,6 +2,7 @@
 import type { ConvertResponse } from '~/types/convert'
 import { useDebounced } from '~/composables/useDebounced'
 import { useHtmlDraft } from '~/composables/useHtmlDraft'
+import { useImageZip } from '~/composables/useImageZip'
 import { findElementAt, indexHtml, SOURCE_ATTR } from '~/utils/htmlSourceMap'
 
 const pageUrl = ref('')
@@ -11,6 +12,7 @@ const result = ref<ConvertResponse | null>(null)
 const copied = ref(false)
 
 const { draft, isModified, load, reset } = useHtmlDraft()
+const imageZip = useImageZip()
 // 입력할 때마다 미리보기를 다시 그리지 않도록 잠깐 기다렸다 반영한다.
 const previewHtml = useDebounced(draft, 250)
 
@@ -53,6 +55,7 @@ async function convert() {
       body: { pageUrl: pageUrl.value },
     })
     result.value = response
+    imageZip.clear()
     selection.value = null
     load(response.html)
     previewHtml.flush()
@@ -179,8 +182,29 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
         class="images"
       >
         <h3>이미지 {{ result.images.length }}개</h3>
+        <div class="toolbar">
+          <button
+            :disabled="imageZip.downloading.value"
+            @click="imageZip.download(result.pageId, result.title)"
+          >
+            {{ imageZip.downloading.value ? '이미지 받는 중…' : '이미지 zip 받기' }}
+          </button>
+        </div>
         <p class="hint">
-          zip 다운로드는 다음 단계에서 구현합니다. 본문의 번호 위치에 직접 업로드하세요.
+          zip 안의 파일은 본문 박스와 같은 번호가 붙어 있습니다. Tistory에서 박스를 지우고 같은 번호 파일을 올리세요.
+          zip은 노션 원본 페이지를 다시 조회해 만들므로, 편집기에서 박스를 고쳐도 번호는 바뀌지 않습니다.
+        </p>
+        <p
+          v-if="imageZip.error.value"
+          class="error"
+        >
+          {{ imageZip.error.value }}
+        </p>
+        <p
+          v-if="imageZip.notice.value"
+          class="notice"
+        >
+          ⚠ {{ imageZip.notice.value }}
         </p>
         <ol>
           <li
@@ -208,6 +232,7 @@ button.primary { margin-left: auto; }
 .badge { background: #fbecdd; color: #d9730d; border-radius: 4px; padding: 2px 8px; font-size: 0.85em; }
 .error { color: #d44c47; }
 .warnings { background: #fbf3db; padding: 8px 8px 8px 28px; }
+.notice { background: #fbf3db; padding: 8px; }
 .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 75vh; }
 .pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .pane-title { font-size: 0.85em; color: #787774; margin-bottom: 4px; }

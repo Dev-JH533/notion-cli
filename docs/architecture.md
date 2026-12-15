@@ -12,7 +12,18 @@
         → convert.HtmlConverter    블록 트리 → HTML + 이미지 목록 + 경고
   ← { pageId, title, html, images[], warnings[] }
 [frontend] HTML 편집(CodeMirror) ↔ 미리보기 / 복사
+
+[frontend] 이미지 zip 받기 → GET /api/pages/{pageId}/images.zip
+[backend]
+  api.ConvertController
+    → app.ImageZipService
+        → app.ConvertService.images   페이지를 다시 조회·변환해 새 이미지 URL을 얻음
+        → image.ImageDownloader       이미지마다 다운로드 (Notion 토큰을 보내지 않음)
+        → image.ImageZipWriter        zip 작성, 실패한 이미지는 누락된_이미지.txt
+  ← application/zip, X-Missing-Images: 누락 수
 ```
+
+zip을 요청할 때마다 다시 조회하는 이유는 `decisions/0005`에 있다.
 
 ## 백엔드 패키지 (`dev.notioncli`)
 
@@ -24,8 +35,9 @@
 | `convert.renderer` | 블록 유형별 `BlockRenderer` 구현 | `convert`, `notion.model` |
 | `convert.style` | 인라인 스타일, 노션 색상표 | 없음 |
 | `convert.highlight` | 코드 블록 구문 색상 (decisions/0004) | `convert`(Html), `convert.style` |
-| `app` | 조회와 변환을 잇는 서비스 | `notion`, `convert` |
-| `api` | REST 컨트롤러, 예외 → HTTP 응답 | `app`, `convert`(DTO) |
+| `image` | 이미지 URL 다운로드, SVG → PNG 변환, zip 작성 (decisions/0005) | Spring, JSVG. 다른 프로젝트 패키지는 참조하지 않는다 |
+| `app` | 조회, 변환, 이미지 zip을 잇는 서비스 | `notion`, `convert`, `image` |
+| `api` | REST 컨트롤러, 예외 → HTTP 응답 | `app`, `convert`(DTO). `NotionClient`, `BlockTreeLoader`, `ImageDownloader`는 직접 쓰지 않는다 |
 | `devtools` | 개발용 명령 (fixture 저장, 정리) | `notion`. 다른 패키지는 devtools를 참조하지 않는다 |
 
 경계는 `ArchitectureTest`가 검사한다.
@@ -41,6 +53,8 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 | `components/HtmlEditor.vue` | CodeMirror 6 HTML 편집기 (v-model) |
 | `composables/useHtmlDraft.ts` | 변환 결과(original)와 수정본(draft), 수정 여부, 되돌리기 |
 | `composables/useDebounced.ts` | 입력이 멈춘 뒤 미리보기에 반영 (250ms) |
+| `composables/useImageZip.ts` | 이미지 zip 다운로드 상태(받는 중, 오류, 누락 안내) |
+| `utils/imageZip.ts` | zip 경로와 파일 이름 만들기, zip 요청과 오류 메시지 해석, 브라우저 저장 |
 | `utils/htmlSourceMap.ts` | HTML 소스에서 태그별 위치를 찾고, 미리보기용 HTML에 `data-src` 번호를 넣음. 커서 위치 → 미리보기 요소 강조에 사용 |
 | `types/convert.ts` | 백엔드 응답 타입 |
 
@@ -63,5 +77,4 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 
 ## 아직 없는 것
 
-- 이미지 zip 다운로드 (`GET /api/convert/{id}/images.zip`) — 변환 시점에 이미지를 임시 폴더로 받아 두는 방식 예정
 - `block-mapping.md`의 미구현 블록
