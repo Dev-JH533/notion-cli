@@ -27,6 +27,7 @@ scripts/   verify.sh
 | 백엔드 테스트 | `cd backend && ./gradlew test` |
 | Java 포맷 맞추기 | `cd backend && ./gradlew format` |
 | 프런트 린트 고치기 | `cd frontend && npm run lint:fix` |
+| 프런트 테스트 | `cd frontend && npm test` |
 | golden 기대값 재생성 | `cd backend && ./gradlew test -Pgolden.update=true` |
 | 실제 페이지를 fixture로 저장 | `cd backend && ./gradlew captureFixture -Purl=<URL> -Pcase=<케이스> [-PmaskText=true]` |
 | 백엔드 실행 | `cd backend && ./gradlew bootRun` |
@@ -54,7 +55,8 @@ scripts/   verify.sh
    토큰이 필요한 명령(`bootRun`으로 실제 조회, `captureFixture`)은 사용자에게 실행을 요청한다.
 9. **실제 페이지 fixture**는 `captureFixture`로만 만든다. 이 도구가 ID, 작성자, 시각, 만료 URL을 지운다.
    본문은 지우지 않으므로 저장된 `input.json`을 읽고 개인 정보가 보이면 사용자에게 알린다.
-10. 백엔드 API 응답 형식을 바꾸면 `frontend/app/types/convert.ts`도 같이 바꾼다.
+10. **프런트 로직은 `app/composables/`에 두고 `frontend/tests/`에 Vitest 테스트를 쓴다.** 컴포넌트에는 화면 연결만 남긴다.
+    백엔드 API 응답 형식을 바꾸면 `frontend/app/types/convert.ts`도 같이 바꾼다.
 11. 테스트를 `@Disabled`로 끄거나 검사를 약하게 바꿔서 통과시키지 않는다. 필요하면 이유를 들어 사용자와 상의한다.
 12. 하네스(hook, `verify.sh`, 이 파일, 아키텍처/문서 테스트)를 바꾸면 `docs/harness.md`도 갱신한다.
 

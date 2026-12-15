@@ -21,6 +21,9 @@ echo "== frontend: eslint (경고 0개)"
 echo "== frontend: nuxt typecheck"
 (cd "$ROOT/frontend" && npm run --silent typecheck)
 
+echo "== frontend: vitest (프런트 로직)"
+(cd "$ROOT/frontend" && npm run --silent test 2>&1 | grep -E "Test Files|Tests|FAIL|AssertionError|Expected|Received|✗|×" ; exit "${PIPESTATUS[0]}")
+
 if [[ "${1:-}" == "--full" ]]; then
   echo "== frontend: nuxt build"
   (cd "$ROOT/frontend" && npm run --silent build >/dev/null)

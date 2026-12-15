@@ -11,6 +11,10 @@ export default defineNuxtConfig({
       '/api': { target: 'http://localhost:8080/api', changeOrigin: true },
     },
   },
+  vite: {
+    // 개발 서버가 처음 열릴 때 편집기 라이브러리 때문에 페이지가 다시 로드되지 않도록 미리 번들링한다.
+    optimizeDeps: { include: ['codemirror', '@codemirror/lang-html'] },
+  },
   typescript: { strict: true },
   // 코드 스타일도 ESLint가 맞춘다. 고치기: npm run lint:fix
   eslint: { config: { stylistic: true } },

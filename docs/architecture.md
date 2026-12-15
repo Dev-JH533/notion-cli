@@ -11,7 +11,7 @@
         → notion.BlockTreeLoader   블록 트리 재귀 조회 (NotionClient 사용)
         → convert.HtmlConverter    블록 트리 → HTML + 이미지 목록 + 경고
   ← { pageId, title, html, images[], warnings[] }
-[frontend] 미리보기 / HTML 소스 / 복사
+[frontend] HTML 편집(CodeMirror) ↔ 미리보기 / 복사
 ```
 
 ## 백엔드 패키지 (`dev.notioncli`)
@@ -31,6 +31,18 @@
 
 `convert`를 순수하게 두는 이유: 변환 규칙이 이 프로젝트에서 가장 많이 바뀌는 부분이다.
 Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어야 한다.
+
+## 프런트엔드 (`frontend/app`)
+
+| 위치 | 역할 |
+|---|---|
+| `app.vue` | 화면 전체: URL 입력, 경고, 편집기와 미리보기, 복사 |
+| `components/HtmlEditor.vue` | CodeMirror 6 HTML 편집기 (v-model) |
+| `composables/useHtmlDraft.ts` | 변환 결과(original)와 수정본(draft), 수정 여부, 되돌리기 |
+| `composables/useDebounced.ts` | 입력이 멈춘 뒤 미리보기에 반영 (250ms) |
+| `types/convert.ts` | 백엔드 응답 타입 |
+
+수정본은 저장하지 않는다(사용자 결정, 2026-12-15). 수정한 상태에서 새로 변환하거나 창을 닫으면 확인 창을 띄운다.
 
 ## Notion API
 
