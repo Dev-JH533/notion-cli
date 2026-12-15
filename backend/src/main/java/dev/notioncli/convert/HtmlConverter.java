@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import dev.notioncli.convert.renderer.BookmarkRenderer;
 import dev.notioncli.convert.renderer.CalloutRenderer;
 import dev.notioncli.convert.renderer.CodeRenderer;
 import dev.notioncli.convert.renderer.DividerRenderer;
@@ -13,6 +14,7 @@ import dev.notioncli.convert.renderer.ImageRenderer;
 import dev.notioncli.convert.renderer.ListItemRenderer;
 import dev.notioncli.convert.renderer.ParagraphRenderer;
 import dev.notioncli.convert.renderer.QuoteRenderer;
+import dev.notioncli.convert.renderer.SyncedBlockRenderer;
 import dev.notioncli.convert.renderer.TableRenderer;
 import dev.notioncli.convert.renderer.ToDoRenderer;
 import dev.notioncli.convert.renderer.ToggleRenderer;
@@ -45,7 +47,8 @@ public final class HtmlConverter {
 	public static HtmlConverter withDefaultRenderers() {
 		return new HtmlConverter(List.of(new ParagraphRenderer(), new HeadingRenderer(), new DividerRenderer(),
 				new ImageRenderer(), new ListItemRenderer(), new QuoteRenderer(), new TableRenderer(),
-				new CodeRenderer(), new CalloutRenderer(), new ToggleRenderer(), new ToDoRenderer()));
+				new CodeRenderer(), new CalloutRenderer(), new ToggleRenderer(), new ToDoRenderer(),
+				new BookmarkRenderer(), new SyncedBlockRenderer()));
 	}
 
 	/** 등록된 블록 type 이름. docs/block-mapping.md의 ✅ 목록과 같아야 한다. */
@@ -78,7 +81,11 @@ public final class HtmlConverter {
 				sb.append("<").append(listTag).append(">\n");
 				openList = listTag;
 			}
-			sb.append(renderer.render(block, ctx)).append('\n');
+			String html = renderer.render(block, ctx);
+			// 경고를 남기고 건너뛴 블록(빈 문자열)은 빈 줄도 남기지 않는다.
+			if (!html.isEmpty()) {
+				sb.append(html).append('\n');
+			}
 		}
 		if (openList != null) {
 			sb.append("</").append(openList).append(">\n");

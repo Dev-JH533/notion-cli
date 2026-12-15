@@ -1,0 +1,20 @@
+[
+  { "id": "p1", "type": "paragraph", "has_children": false,
+    "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "동기화 블록 앞 문단" } ] } },
+  { "id": "s1", "type": "synced_block", "has_children": true,
+    "synced_block": { "synced_from": null },
+    "children": [
+      { "id": "s1-1", "type": "paragraph", "has_children": false,
+        "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "원본 동기화 블록 안 문단" } ] } },
+      { "id": "s1-2", "type": "bulleted_list_item", "has_children": false,
+        "bulleted_list_item": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "원본 안 목록" } ] } }
+    ] },
+  { "id": "s2", "type": "synced_block", "has_children": true,
+    "synced_block": { "synced_from": { "type": "block_id", "block_id": "s1" } },
+    "children": [
+      { "id": "s1-1", "type": "paragraph", "has_children": false,
+        "paragraph": { "color": "default", "rich_text": [ { "type": "text", "plain_text": "사본에서 읽은 원본 문단" } ] } }
+    ] },
+  { "id": "s3", "type": "synced_block", "has_children": false,
+    "synced_block": { "synced_from": { "type": "block_id", "block_id": "gone" } } }
+]

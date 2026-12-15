@@ -26,6 +26,7 @@
 | `☑`/`☐` 문자 | 미확인 | | 할 일 목록. 스킨 글꼴에 따라 모양이 다를 수 있음 |
 | 콜아웃 박스 `<div>` 배경색, `border-radius` | 미확인 | | |
 | `text-decoration:line-through` | 미확인 | | 체크한 할 일 |
+| 링크 카드 `<div>` 테두리, `word-break:break-all` | 미확인 | | 북마크, 링크 미리보기 |
 
 ## 이미지 업로드
 

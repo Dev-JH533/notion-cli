@@ -51,6 +51,15 @@ public final class StyleTheme {
 	/** 콜아웃 안 하위 블록. */
 	public static final String CALLOUT_CHILDREN = "margin-top:8px;";
 
+	/** 북마크·링크 미리보기 카드. */
+	public static final String LINK_CARD = "border:1px solid #E9E9E7;border-radius:4px;padding:12px 16px;margin:1em 0;";
+
+	/** 링크 카드의 URL 줄. 긴 URL이 박스를 넘지 않게 줄을 바꾼다. */
+	public static final String LINK_CARD_URL = "word-break:break-all;";
+
+	/** 링크 카드의 캡션. */
+	public static final String LINK_CARD_CAPTION = "font-size:0.85em;color:#787774;margin-top:6px;";
+
 	/** 체크한 할 일의 텍스트. 노션처럼 취소선과 회색. */
 	public static final String TODO_CHECKED = "text-decoration:line-through;color:#787774;";
 

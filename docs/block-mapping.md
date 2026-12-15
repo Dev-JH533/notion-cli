@@ -20,10 +20,10 @@
 | `code` | 회색 상자 `<div>` + `<pre><code>` | ✅ | 언어 이름을 위에 표시(plain text는 생략). 캡션은 아래. Java, JavaScript/TypeScript, JSON, Python, SQL, Bash는 구문 색상 강조(decisions/0004). 코드 안 글자 서식은 무시 |
 | `table` | `<table>` | ✅ | `table_row`는 표 안에서 함께 처리. 머리 행/열은 `<th>`. 가로 스크롤 div로 감쌈. 병합 셀은 경고 후 병합 없이 변환 |
 | `column_list`, `column` | flex `<div>` | ⬜ | 모바일 줄바꿈 |
-| `bookmark`, `link_preview` | 링크 카드 `<a>` | ⬜ | URL과 캡션만 |
+| `bookmark`, `link_preview` | 링크 카드 `<a>` | ✅ | 테두리 박스에 🔗 + URL 링크 + 캡션. API가 주는 URL과 캡션만 쓰고 사이트 제목은 가져오지 않음. URL이 없으면 경고 후 건너뜀 |
 | `video`, `embed` | YouTube는 `<iframe>`, 나머지 링크 | ⬜ | |
 | `equation` | `<code>` 텍스트 | ⬜ | 수식 렌더링 방식 미정 |
-| `synced_block` | 원본 children 렌더링 | ⬜ | 조회는 `BlockTreeLoader`가 처리함 |
+| `synced_block` | 원본 children 렌더링 | ✅ | 감싸는 태그 없이 하위 블록만 출력. 사본의 원본 조회는 `BlockTreeLoader`가 처리함. 내용이 비면 경고 |
 | `child_page`, `child_database` | 제목 텍스트 + 경고 | ⛔ | |
 
 미구현 블록은 지금 `HtmlConverter`가 건너뛰고 경고를 남긴다.
@@ -37,5 +37,5 @@
 | color, 배경색 | `<span style>` (`StyleTheme`) | ✅ |
 | 링크 | `<a href>` | ✅ |
 | 줄바꿈 | `<br>` | ✅ |
-| mention (페이지/날짜/사용자) | 텍스트 | ⬜ |
+| mention (페이지/날짜/사용자/링크) | 텍스트. 페이지·데이터베이스 mention은 notion.so 링크를 빼고 제목만. 링크 mention은 `<a href>` 유지 | ✅ |
 | inline equation | `<code>` 텍스트 | ⬜ |

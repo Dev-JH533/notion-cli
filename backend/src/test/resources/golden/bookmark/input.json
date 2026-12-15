@@ -1,0 +1,14 @@
+[
+  { "id": "b1", "type": "bookmark", "has_children": false,
+    "bookmark": { "url": "https://docs.spring.io/spring-boot/index.html", "caption": [] } },
+  { "id": "b2", "type": "bookmark", "has_children": false,
+    "bookmark": { "url": "https://example.com/a?x=1&y=2",
+      "caption": [
+        { "type": "text", "plain_text": "캡션에 " },
+        { "type": "text", "plain_text": "굵은 글자", "annotations": { "bold": true, "italic": false, "strikethrough": false, "underline": false, "code": false, "color": "default" } }
+      ] } },
+  { "id": "b3", "type": "bookmark", "has_children": false,
+    "bookmark": { "url": "", "caption": [] } },
+  { "id": "b4", "type": "link_preview", "has_children": false,
+    "link_preview": { "url": "https://github.com/Dev-JH533/notion-cli/pull/1" } }
+]

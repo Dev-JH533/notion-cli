@@ -51,10 +51,18 @@ public final class RichTextRenderer {
 		if (!color.isEmpty()) {
 			html = "<span" + Html.styleAttr(color) + ">" + html + "</span>";
 		}
-		if (t.href() != null) {
+		if (t.href() != null && !isNotionPageMention(t)) {
 			html = "<a href=\"" + Html.escape(t.href()) + "\">" + html + "</a>";
 		}
 		return html;
+	}
+
+	/**
+	 * 노션 페이지·데이터베이스 mention의 링크는 notion.so 주소다. 비공개 페이지면 블로그 독자가 열 수 없으므로 링크를 빼고 제목 글자만
+	 * 남긴다.
+	 */
+	private static boolean isNotionPageMention(RichText t) {
+		return "mention".equals(t.type()) && ("page".equals(t.mentionType()) || "database".equals(t.mentionType()));
 	}
 
 }
