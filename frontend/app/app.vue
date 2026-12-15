@@ -90,158 +90,320 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
 </script>
 
 <template>
-  <main class="page">
-    <h1>Notion → Tistory</h1>
-
-    <form
-      class="input-row"
-      @submit.prevent="convert"
-    >
-      <input
-        v-model="pageUrl"
-        type="text"
-        placeholder="노션 페이지 URL"
-        required
-      >
-      <button
-        type="submit"
-        :disabled="loading"
-      >
-        {{ loading ? '변환 중…' : '변환' }}
-      </button>
-    </form>
-
-    <p
-      v-if="error"
-      class="error"
-    >
-      {{ error }}
-    </p>
-
-    <section v-if="result">
-      <h2>{{ result.title || '(제목 없음)' }}</h2>
-
-      <ul
-        v-if="result.warnings.length"
-        class="warnings"
-      >
-        <li
-          v-for="w in result.warnings"
-          :key="w"
-        >
-          ⚠ {{ w }}
-        </li>
-      </ul>
-
-      <div class="toolbar">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
         <span
-          v-if="isModified"
-          class="badge"
-        >수정됨</span>
-        <button
-          :disabled="!isModified"
-          @click="resetDraft"
-        >
-          변환 결과로 되돌리기
-        </button>
-        <button
-          class="primary"
-          @click="copyHtml"
-        >
-          {{ copied ? '복사됨' : 'HTML 복사' }}
-        </button>
-      </div>
-
-      <div class="workspace">
-        <div class="pane">
-          <div class="pane-title">
-            HTML 편집
-          </div>
-          <HtmlEditor
-            v-model="draft"
-            @selection="selection = $event"
-          />
-        </div>
-        <div class="pane">
-          <div class="pane-title">
-            미리보기
-          </div>
-          <!-- 본인 노션 페이지를 변환하고 본인이 고친 결과만 표시한다 -->
-          <!-- eslint-disable vue/no-v-html -->
-          <article
-            ref="previewEl"
-            class="preview"
-            v-html="sourceIndex.instrumented"
-          />
-          <!-- eslint-enable vue/no-v-html -->
+          class="brand-mark"
+          aria-hidden="true"
+        >NC</span>
+        <div class="brand-text">
+          <span class="brand-name">Notion CLI</span>
+          <span class="brand-desc">Notion 발행글 HTML 변환기</span>
         </div>
       </div>
 
-      <div
-        v-if="result.images.length"
-        class="images"
+      <form
+        class="url-form"
+        @submit.prevent="convert"
       >
-        <h3>이미지 {{ result.images.length }}개</h3>
-        <div class="toolbar">
-          <button
-            :disabled="imageZip.downloading.value"
-            @click="imageZip.download(result.pageId, result.title)"
-          >
-            {{ imageZip.downloading.value ? '이미지 받는 중…' : '이미지 zip 받기' }}
-          </button>
-        </div>
-        <p class="hint">
-          zip 안의 파일은 본문 박스와 같은 번호가 붙어 있습니다. Tistory에서 박스를 지우고 같은 번호 파일을 올리세요.
-          zip은 노션 원본 페이지를 다시 조회해 만들므로, 편집기에서 박스를 고쳐도 번호는 바뀌지 않습니다.
-        </p>
-        <p
-          v-if="imageZip.error.value"
-          class="error"
+        <svg
+          class="url-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
         >
-          {{ imageZip.error.value }}
-        </p>
-        <p
-          v-if="imageZip.notice.value"
-          class="notice"
+          <path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" />
+        </svg>
+        <input
+          v-model="pageUrl"
+          type="text"
+          placeholder="노션 페이지 URL을 붙여넣으세요"
+          aria-label="노션 페이지 URL"
+          required
         >
-          ⚠ {{ imageZip.notice.value }}
+        <button
+          type="submit"
+          class="btn btn-primary"
+          :disabled="loading"
+        >
+          <span
+            v-if="loading"
+            class="spinner"
+            aria-hidden="true"
+          />
+          {{ loading ? '변환 중…' : '변환' }}
+        </button>
+      </form>
+    </header>
+
+    <main class="content">
+      <div
+        v-if="error"
+        class="banner banner-error"
+        role="alert"
+      >
+        {{ error }}
+      </div>
+
+      <section
+        v-if="!result"
+        class="empty"
+      >
+        <h1>노션 페이지를 Tistory HTML로 바꿉니다</h1>
+        <p class="empty-sub">
+          위 입력란에 페이지 URL을 넣고 변환을 누르세요.
         </p>
-        <ol>
-          <li
-            v-for="img in result.images"
-            :key="img.index"
-          >
-            {{ img.fileName }}<span v-if="img.caption"> — {{ img.caption }}</span>
-            <small v-if="img.external"> (외부 링크)</small>
+        <ol class="steps">
+          <li class="card">
+            <span class="step-no">1</span>
+            <div>
+              <strong>변환</strong>
+              <p>노션 페이지를 불러와 Tistory에 붙여넣을 HTML을 만듭니다.</p>
+            </div>
+          </li>
+          <li class="card">
+            <span class="step-no">2</span>
+            <div>
+              <strong>편집 후 복사</strong>
+              <p>필요하면 HTML을 고치고, Tistory 글쓰기의 HTML 모드에 붙여넣습니다.</p>
+            </div>
+          </li>
+          <li class="card">
+            <span class="step-no">3</span>
+            <div>
+              <strong>이미지 올리기</strong>
+              <p>이미지 zip을 받아 본문 박스와 같은 번호의 파일을 올립니다.</p>
+            </div>
           </li>
         </ol>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <template v-else>
+        <div class="docbar">
+          <div class="doc-heading">
+            <h1 class="doc-title">
+              {{ result.title || '(제목 없음)' }}
+            </h1>
+            <span
+              v-if="isModified"
+              class="badge badge-orange"
+            >수정됨</span>
+            <span
+              v-if="result.warnings.length"
+              class="badge badge-yellow"
+            >경고 {{ result.warnings.length }}</span>
+          </div>
+          <div class="doc-actions">
+            <button
+              class="btn"
+              :disabled="!isModified"
+              @click="resetDraft"
+            >
+              되돌리기
+            </button>
+            <button
+              class="btn btn-primary"
+              :class="{ 'btn-done': copied }"
+              @click="copyHtml"
+            >
+              {{ copied ? '✓ 복사됨' : 'HTML 복사' }}
+            </button>
+          </div>
+        </div>
+
+        <ul
+          v-if="result.warnings.length"
+          class="banner banner-warn warnings"
+        >
+          <li
+            v-for="w in result.warnings"
+            :key="w"
+          >
+            {{ w }}
+          </li>
+        </ul>
+
+        <div class="workspace">
+          <div class="pane card">
+            <div class="pane-head">
+              <span class="pane-title">HTML 편집</span>
+            </div>
+            <HtmlEditor
+              v-model="draft"
+              @selection="selection = $event"
+            />
+          </div>
+          <div class="pane card">
+            <div class="pane-head">
+              <span class="pane-title">미리보기</span>
+            </div>
+            <!-- 본인 노션 페이지를 변환하고 본인이 고친 결과만 표시한다 -->
+            <!-- eslint-disable vue/no-v-html -->
+            <article
+              ref="previewEl"
+              class="preview"
+              v-html="sourceIndex.instrumented"
+            />
+            <!-- eslint-enable vue/no-v-html -->
+          </div>
+        </div>
+
+        <section
+          v-if="result.images.length"
+          class="images card"
+        >
+          <div class="images-head">
+            <span class="pane-title">이미지 {{ result.images.length }}개</span>
+            <span
+              class="images-hint"
+              title="zip 안의 파일은 본문 박스와 같은 번호가 붙어 있습니다. zip은 노션 원본 페이지를 다시 조회해 만들므로, 편집기에서 박스를 고쳐도 번호는 바뀌지 않습니다."
+            >본문 박스를 지우고 같은 번호 파일을 올리세요. 편집기에서 박스를 고쳐도 zip 번호는 그대로입니다.</span>
+            <button
+              class="btn btn-primary btn-sm"
+              :disabled="imageZip.downloading.value"
+              @click="imageZip.download(result.pageId, result.title)"
+            >
+              {{ imageZip.downloading.value ? '받는 중…' : '이미지 zip 받기' }}
+            </button>
+          </div>
+          <p
+            v-if="imageZip.error.value"
+            class="banner banner-error"
+          >
+            {{ imageZip.error.value }}
+          </p>
+          <p
+            v-if="imageZip.notice.value"
+            class="banner banner-warn"
+          >
+            {{ imageZip.notice.value }}
+          </p>
+          <ol class="image-grid">
+            <li
+              v-for="img in result.images"
+              :key="img.index"
+              class="image-chip"
+              :title="img.caption ? `${img.fileName} — ${img.caption}` : img.fileName"
+            >
+              <span class="image-no">{{ img.index }}</span>
+              <span class="image-name">{{ img.fileName }}</span>
+              <span
+                v-if="img.external"
+                class="image-ext"
+              >외부</span>
+            </li>
+          </ol>
+        </section>
+      </template>
+    </main>
+  </div>
 </template>
 
 <style>
-body { margin: 0; font-family: system-ui, sans-serif; color: #37352f; }
-.page { padding: 20px 32px; }
-.input-row { display: flex; gap: 8px; }
-.input-row input { flex: 1; padding: 8px; }
-button { padding: 6px 12px; cursor: pointer; }
-button:disabled { cursor: default; }
-button.primary { margin-left: auto; }
-.toolbar { display: flex; gap: 6px; align-items: center; margin: 12px 0; }
-.badge { background: #fbecdd; color: #d9730d; border-radius: 4px; padding: 2px 8px; font-size: 0.85em; }
-.error { color: #d44c47; }
-.warnings { background: #fbf3db; padding: 8px 8px 8px 28px; }
-.notice { background: #fbf3db; padding: 8px; }
-.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 75vh; }
-.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.pane-title { font-size: 0.85em; color: #787774; margin-bottom: 4px; }
-.pane .html-editor { flex: 1; min-height: 0; }
-.preview { flex: 1; border: 1px solid #ddd; padding: 16px; overflow: auto; }
-.preview .src-active { outline: 2px solid #2383e2; outline-offset: 2px; border-radius: 2px; background-color: rgba(35, 131, 226, 0.08); }
-.hint { color: #787774; font-size: 0.9em; }
+/* 화면 높이 안에 편집기, 미리보기, 이미지 목록이 모두 들어오도록 세로 flex로 배치한다. */
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+/* 상단 바 */
+.topbar {
+  display: flex; align-items: center; gap: 24px;
+  height: 60px; padding: 0 24px; flex: none;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.brand-mark {
+  display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 8px; background: var(--accent); color: #fff;
+  font-weight: 800; font-size: 12px; letter-spacing: -0.02em;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+.brand-desc { font-size: 11px; color: var(--text-sub); }
+
+.url-form {
+  position: relative; display: flex; gap: 8px; flex: 1; max-width: 760px;
+}
+.url-icon {
+  position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%);
+  fill: none; stroke: var(--text-sub); stroke-width: 2; stroke-linecap: round; pointer-events: none;
+}
+.url-form input {
+  flex: 1; height: 38px; padding: 0 12px 0 36px;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--bg); font: inherit; color: inherit; outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.url-form input:focus { background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.url-form .btn { height: 38px; padding: 0 20px; }
+
+/* 본문 */
+.content {
+  display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0;
+  padding: 16px 24px 20px;
+}
+
+.warnings { padding-left: 32px; max-height: 84px; overflow: auto; flex: none; }
+
+/* 빈 화면 안내 */
+.empty { margin: auto; max-width: 720px; text-align: center; padding: 24px 0 64px; }
+.empty h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; }
+.empty-sub { margin: 0 0 32px; color: var(--text-sub); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.steps li { display: flex; gap: 12px; padding: 16px; }
+.steps p { margin: 4px 0 0; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
+.step-no {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
+}
+
+/* 변환 결과 */
+.docbar { display: flex; align-items: center; gap: 12px; flex: none; }
+.doc-heading { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.doc-title { margin: 0; font-size: 20px; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-actions { display: flex; gap: 8px; flex: none; }
+
+.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; min-height: 320px; }
+.pane {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+}
+.pane-head {
+  display: flex; align-items: center; height: 38px; padding: 0 14px; flex: none;
+  border-bottom: 1px solid var(--border); background: var(--surface-muted);
+}
+.pane-title { font-size: 12px; font-weight: 600; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
+.pane .html-editor { flex: 1; min-height: 0; border: none; }
+.preview { flex: 1; padding: 20px 24px; overflow: auto; }
+.preview .src-active { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; background-color: var(--accent-soft); }
+
+/* 이미지 목록: 하단에 두되 높이를 제한해 스크롤 없이 보이게 한다. */
+.images {
+  display: flex; flex-direction: column; gap: 8px; flex: none; padding: 10px 14px 12px;
+}
+.images-head { display: flex; align-items: center; gap: 12px; }
+.images-hint { flex: 1; min-width: 0; color: var(--text-sub); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.image-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px;
+  max-height: 68px; overflow: auto; margin: 0; padding: 0; list-style: none;
+}
+.image-chip {
+  display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px 0 4px; min-width: 0;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface-muted); font-size: 12px;
+}
+.image-no {
+  display: grid; place-items: center; flex: none; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 4px;
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+}
+.image-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.image-ext { flex: none; color: var(--text-sub); font-size: 11px; }
+
 @media (max-width: 900px) {
-  .workspace { grid-template-columns: 1fr; height: auto; }
+  .app { height: auto; min-height: 100vh; }
+  .topbar { flex-wrap: wrap; height: auto; padding: 12px 16px; gap: 12px; }
+  .url-form { flex-basis: 100%; }
+  .content { padding: 12px 16px; }
+  .steps { grid-template-columns: 1fr; }
+  .docbar { flex-wrap: wrap; }
+  .workspace { grid-template-columns: 1fr; }
   .pane .html-editor, .preview { height: 60vh; flex: none; }
+  .images-hint { white-space: normal; }
 }
 </style>

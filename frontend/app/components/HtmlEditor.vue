@@ -48,7 +48,7 @@ onBeforeUnmount(() => view?.destroy())
 </template>
 
 <style>
-.html-editor { border: 1px solid #ddd; height: 100%; min-height: 400px; overflow: hidden; }
+.html-editor { border: 1px solid var(--border); height: 100%; min-height: 400px; overflow: hidden; }
 .html-editor .cm-editor { height: 100%; font-size: 13px; }
 .html-editor .cm-scroller { overflow: auto; }
 </style>

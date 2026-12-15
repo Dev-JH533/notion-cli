@@ -3,7 +3,9 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   ssr: false,
   devtools: { enabled: true },
-  app: { head: { title: 'Notion → Tistory' } },
+  app: { head: { title: 'Notion CLI' } },
+  // 색 변수와 버튼, 배지, 배너, 카드 같은 공통 스타일
+  css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-07-15',
   nitro: {
     // 개발 중 /api 요청을 Spring(8080)으로 넘긴다.

@@ -49,7 +49,8 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 
 | 위치 | 역할 |
 |---|---|
-| `app.vue` | 화면 전체: URL 입력, 경고, 편집기와 미리보기, 복사 |
+| `app.vue` | 화면 전체: 상단 바(URL 입력), 첫 화면 안내(사용 순서), 경고, 편집기와 미리보기, 복사, 이미지 목록. 화면 배치 스타일만 가진다 |
+| `assets/css/main.css` | 공통 스타일: 색·모서리·그림자 변수(`:root`), 기본 글꼴, `.card`, `.btn`, `.badge`, `.banner`, `.spinner`. `nuxt.config.ts`의 `css`로 전역 등록 |
 | `components/HtmlEditor.vue` | CodeMirror 6 HTML 편집기 (v-model) |
 | `composables/useHtmlDraft.ts` | 변환 결과(original)와 수정본(draft), 수정 여부, 되돌리기 |
 | `composables/useDebounced.ts` | 입력이 멈춘 뒤 미리보기에 반영 (250ms) |
@@ -59,6 +60,8 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 | `types/convert.ts` | 백엔드 응답 타입 |
 
 `data-src` 번호는 미리보기에만 들어가고 복사하는 HTML(draft)에는 들어가지 않는다.
+화면은 한 화면 높이(100vh) 안에 상단 바, 편집기와 미리보기, 이미지 목록이 모두 보이도록 세로 flex로 배치한다. 이미지 목록은 두 줄까지만 보이고 나머지는 목록 안에서 스크롤한다. 폭 900px 이하에서는 세로 한 줄 배치로 바뀌고 페이지가 스크롤된다.
+
 수정본은 저장하지 않는다(사용자 결정, 2026-12-15). 수정한 상태에서 새로 변환하거나 창을 닫으면 확인 창을 띄운다.
 
 ## Notion API
