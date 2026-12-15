@@ -60,7 +60,9 @@ scripts/   verify.sh
     백엔드 API 응답 형식을 바꾸면 `frontend/app/types/convert.ts`도 같이 바꾼다.
 11. 테스트를 `@Disabled`로 끄거나 검사를 약하게 바꿔서 통과시키지 않는다. 필요하면 이유를 들어 사용자와 상의한다.
 12. 하네스(hook, `verify.sh`, 이 파일, 아키텍처/문서 테스트)를 바꾸면 `docs/harness.md`도 갱신한다.
-13. **커밋과 push는 사용자가 요청할 때만 한다.** 메시지는 `docs/commit-convention.md` 형식(`<type>(<scope>): <제목>`)을 따른다.
+13. **사용자가 보는 기능, 설정, 실행 방법, 의존성을 바꾸면 `README.md`도 같이 고친다.** 지원 블록 목록, 사용법 단계,
+    기술 스택, 토큰·실행 방법이 실제와 맞는지 확인한다. 내부 리팩터링이나 테스트만 바꾼 경우는 제외한다.
+14. **커밋과 push는 사용자가 요청할 때만 한다.** 메시지는 `docs/commit-convention.md` 형식(`<type>(<scope>): <제목>`)을 따른다.
 
 ## 코드 스타일
 

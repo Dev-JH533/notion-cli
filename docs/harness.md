@@ -8,7 +8,7 @@
 
 | 장치 | 위치 | 하는 일 |
 |---|---|---|
-| CLAUDE.md | 루트 | Claude가 세션 시작 때 읽는 작업 안내서. 명령, 규칙, 문서 위치 |
+| CLAUDE.md | 루트 | Claude가 세션 시작 때 읽는 작업 안내서. 명령, 규칙, 문서 위치. 기능·설정을 바꾸면 README도 고치는 규칙 포함(자동 검사는 없음) |
 | 전체 검증 | `scripts/verify.sh` | 아래 검사를 한 번에 실행. 하나라도 실패하면 실패 |
 | Stop hook | `.claude/hooks/verify-on-stop.sh` | Claude가 작업을 끝내려 할 때 verify 실행. 실패하면 종료를 막고 실패 내용을 돌려줌 |
 | 비밀값 차단 hook | `.claude/hooks/guard-secrets.js` | 셸 명령으로 `.env` 파일이나 `NOTION_TOKEN` 값을 읽으려 하면 거부 |
