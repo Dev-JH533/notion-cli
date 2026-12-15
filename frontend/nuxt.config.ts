@@ -3,7 +3,16 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   ssr: false,
   devtools: { enabled: true },
-  app: { head: { title: 'Notion CLI' } },
+  app: {
+    head: {
+      title: 'Notion CLI',
+      // 헤더 로고와 같은 파란 NC 아이콘. SVG를 못 쓰는 환경은 favicon.ico를 쓴다.
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      ],
+    },
+  },
   // 색 변수와 버튼, 배지, 배너, 카드 같은 공통 스타일
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-07-15',

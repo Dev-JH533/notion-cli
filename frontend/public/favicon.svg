@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 헤더 로고(.brand-mark)와 같은 모양. 색은 main.css의 --accent와 같다. -->
+  <rect width="32" height="32" rx="8" fill="#2383e2"/>
+  <text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="-0.3">NC</text>
+</svg>
