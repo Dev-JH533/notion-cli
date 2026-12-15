@@ -18,6 +18,7 @@ scripts/   verify.sh
 - 설계 결정 기록: `docs/decisions/`
 - Tistory에서 유지되는 HTML 확인 결과: `docs/tistory-compat.md`
 - 하네스(검증 장치) 설명: `docs/harness.md`
+- 커밋 메시지 규칙(Conventional Commits): [`docs/commit-convention.md`](docs/commit-convention.md)
 
 ## 명령
 
@@ -59,6 +60,7 @@ scripts/   verify.sh
     백엔드 API 응답 형식을 바꾸면 `frontend/app/types/convert.ts`도 같이 바꾼다.
 11. 테스트를 `@Disabled`로 끄거나 검사를 약하게 바꿔서 통과시키지 않는다. 필요하면 이유를 들어 사용자와 상의한다.
 12. 하네스(hook, `verify.sh`, 이 파일, 아키텍처/문서 테스트)를 바꾸면 `docs/harness.md`도 갱신한다.
+13. **커밋과 push는 사용자가 요청할 때만 한다.** 메시지는 `docs/commit-convention.md` 형식(`<type>(<scope>): <제목>`)을 따른다.
 
 ## 코드 스타일
 

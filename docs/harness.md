@@ -22,6 +22,7 @@
 | hook 판정 테스트 | `.claude/hooks/guard-secrets.test.js` | 차단 hook이 막을 것만 막는지 |
 | fixture 도구 | `./gradlew captureFixture` | 실제 노션 페이지를 정리된 golden 입력으로 저장 |
 | 포맷/린트 | spring-javaformat, ESLint | 코드 스타일을 도구가 강제. 경고도 실패로 처리 |
+| 커밋 메시지 규칙 | `docs/commit-convention.md` | Conventional Commits 형식. 지금은 문서 규칙이며 자동 검사는 없음 |
 
 ## verify.sh가 검사하는 것
 
