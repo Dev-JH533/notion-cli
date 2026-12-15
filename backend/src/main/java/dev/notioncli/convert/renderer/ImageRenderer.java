@@ -38,7 +38,22 @@ public final class ImageRenderer implements BlockRenderer {
 		if (!caption.isEmpty()) {
 			label += " — 캡션: " + caption;
 		}
-		return "<div" + Html.styleAttr(StyleTheme.IMAGE_PLACEHOLDER) + ">" + Html.escape(label) + "</div>";
+		return "<div" + Html.styleAttr(StyleTheme.IMAGE_PLACEHOLDER) + ">"
+				+ paragraph(StyleTheme.IMAGE_PLACEHOLDER_LABEL, label)
+				+ paragraph(StyleTheme.IMAGE_PLACEHOLDER_GUIDE, guide(ref.fileName())) + "</div>";
+	}
+
+	/**
+	 * Tistory 이미지 치환자를 넣는 방법. 치환자 문법 자체(대괄호와 ##)는 쓰지 않는다. Tistory가 안내 문구를 치환자로 읽을 수 있기
+	 * 때문이다. width="100%"이면 이미지가 보이지 않는 이유는 docs/tistory-compat.md에 있다.
+	 */
+	static String guide(String fileName) {
+		return fileName + "을(를) 사진 버튼으로 올리세요. 이 문구를 지우고, 생긴 이미지 코드 줄을 <p>와 </p>로 감싸 그 자리에 넣으세요. "
+				+ "코드 끝의 크기는 width=\"700\"|height=\"400\"처럼 픽셀 값으로 적으세요. width=\"100%\"이면 이미지가 보이지 않습니다.";
+	}
+
+	private static String paragraph(String style, String text) {
+		return "<p" + Html.styleAttr(style) + ">" + Html.escape(text) + "</p>";
 	}
 
 	static String fileNameOf(String url) {

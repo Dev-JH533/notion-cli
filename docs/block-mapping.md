@@ -10,7 +10,7 @@
 | `paragraph` | `<p>` | ✅ | 빈 문단은 `&nbsp;`. 하위 블록은 들여쓴 `<div>` |
 | `heading_1`, `heading_2`, `heading_3` | `<h2>`~`<h4>` | ✅ | 글 제목이 h1 역할이라 한 단계 내림. 토글 제목은 `<details>` |
 | `divider` | `<hr>` | ✅ | |
-| `image` | 자리표시 박스 | ✅ | 번호, 파일명, 캡션 표기. `.svg` 이름은 `.png`로. decisions/0003, 0005 |
+| `image` | 자리표시 박스 | ✅ | 번호, 파일명, 캡션, 업로드 안내 문구 표기. `.svg` 이름은 `.png`로. decisions/0003, 0005 |
 | `bulleted_list_item` | `<ul><li>` | ✅ | 연속 항목을 하나의 `<ul>`로 묶음. 하위 블록은 `<li>` 안 |
 | `numbered_list_item` | `<ol><li>` | ✅ | 다른 블록이 끼면 번호가 1부터 다시 시작 (노션과 같음). 중첩 단계별 번호 모양(1/a/i)은 미적용 |
 | `to_do` | `☑`/`☐` + 텍스트 | ⬜ | input checkbox는 에디터가 지울 가능성 |

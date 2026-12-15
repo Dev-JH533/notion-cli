@@ -25,6 +25,12 @@ public final class StyleTheme {
 
 	public static final String IMAGE_PLACEHOLDER = "border:2px dashed #E03E3E;padding:12px;text-align:center;color:#E03E3E;margin:1em 0;";
 
+	/** 자리표시 박스의 첫 줄: 번호, 파일 이름, 캡션. */
+	public static final String IMAGE_PLACEHOLDER_LABEL = "margin:0;";
+
+	/** 자리표시 박스의 업로드 안내 문구. */
+	public static final String IMAGE_PLACEHOLDER_GUIDE = "margin:8px 0 0;font-size:0.85em;color:#787774;";
+
 	public static final String QUOTE = "border-left:3px solid #37352F;padding:0.2em 0 0.2em 0.9em;margin:1em 0;";
 
 	/** 표가 화면보다 넓을 때 가로 스크롤이 생기도록 감싸는 div. */
