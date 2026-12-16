@@ -59,7 +59,8 @@ public final class HtmlConverter {
 
 	public ConversionResult convert(List<Block> blocks) {
 		RenderContext ctx = new RenderContext(this);
-		String html = renderBlocks(blocks, ctx);
+		// 편집기에서 읽기 쉽게 블록마다 줄을 나누고 들여쓴다. 화면 모양은 바뀌지 않는다.
+		String html = HtmlFormatter.format(renderBlocks(blocks, ctx));
 		return new ConversionResult(html, ctx.images(), ctx.warnings());
 	}
 

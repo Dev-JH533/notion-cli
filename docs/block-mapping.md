@@ -28,6 +28,9 @@
 
 미구현 블록은 지금 `HtmlConverter`가 건너뛰고 경고를 남긴다.
 
+renderer는 줄바꿈과 들여쓰기를 신경 쓰지 않고 HTML을 만든다. 변환 마지막에 `HtmlFormatter`가 블록 요소를 품은 요소를 여러 줄로 나누고 2칸씩 들여쓴다.
+글자와 인라인 요소가 이어진 부분과 `<pre>` 안은 그대로 둔다. `HtmlFormatterTest`가 모든 golden 케이스에서 공백 말고 바뀐 것이 없는지 검사한다.
+
 ## rich text (블록이 아닌 인라인 서식)
 
 | 요소 | HTML | 상태 |

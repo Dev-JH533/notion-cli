@@ -10,6 +10,7 @@
         → notion.PageIdParser      URL → 페이지 ID
         → notion.BlockTreeLoader   블록 트리 재귀 조회 (NotionClient 사용)
         → convert.HtmlConverter    블록 트리 → HTML + 이미지 목록 + 경고
+          → convert.HtmlFormatter  블록마다 줄을 나누고 들여쓰기 (화면 모양은 그대로)
   ← { pageId, title, html, images[], warnings[] }
 [frontend] HTML 편집(CodeMirror) ↔ 미리보기 / 복사
 

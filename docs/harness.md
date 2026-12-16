@@ -14,6 +14,7 @@
 | 비밀값 차단 hook | `.claude/hooks/guard-secrets.js` | 셸 명령으로 `.env` 파일이나 `NOTION_TOKEN` 값을 읽으려 하면 거부 |
 | 권한 설정 | `.claude/settings.json` | `.env` 읽기/수정 금지, 자주 쓰는 검증 명령은 승인 없이 허용 |
 | golden 테스트 | `backend/.../GoldenFileTest` | 블록 JSON → HTML 출력이 기대값과 같은지 |
+| HTML 정리 테스트 | `backend/.../HtmlFormatterTest` | 줄 나누기와 들여쓰기가 모든 golden 케이스에서 블록 경계의 공백만 바꾸는지, `<pre>` 안을 건드리지 않는지, 두 번 정리해도 같은지 |
 | 아키텍처 테스트 | `backend/.../ArchitectureTest` | 패키지 의존 방향 (`convert`는 순수 Java, `image`는 다른 프로젝트 패키지를 모름, `api`는 `app`을 거침 등)과 백엔드 작성 관례 (컨트롤러·advice 위치, `@ExceptionHandler`는 advice에만, `ResponseStatusException` 금지, 예외는 unchecked, `@Service`는 `app`에만, 필드 주입·`Impl` 금지, renderer 위치와 이름). 규칙 목록은 `docs/backend-conventions.md` 맨 아래 표 |
 | 프런트 작성 관례 | `docs/frontend-conventions.md` | 컴포넌트와 composable의 경계, 백엔드 호출(`requestApi`), import, 스타일, 이름, 테스트 방식 |
 | 화면 스타일 검사 | `frontend/tests/styleConventions.test.ts` | 컴포넌트와 `main.css` 클래스가 색, 모서리, 그림자 값을 직접 쓰지 않고 `:root` 변수를 쓰는지, 컴포넌트 `<style>`이 `scoped`인지 |
