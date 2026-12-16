@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findElementAt, indexHtml } from '../app/utils/htmlSourceMap'
+import { findElementAt, indexHtml, sourceStartOf } from '../app/utils/htmlSourceMap'
 
 /** 소스에서 needle이 처음 나오는 위치 (+ offset) */
 const at = (html: string, needle: string, offset = 0) => html.indexOf(needle) + offset
@@ -73,5 +73,31 @@ describe('findElementAt', () => {
   it('어떤 요소에도 속하지 않는 빈 줄이면 null', () => {
     const blank = '<p>a</p>\n\n<p>b</p>'
     expect(findElementAt(indexHtml(blank), at(blank, '\n', 1))).toBeNull()
+  })
+})
+
+describe('sourceStartOf', () => {
+  const html = '<h3>제목</h3>\n<table><tr><td>칸 <code>x</code></td></tr></table>'
+  const index = indexHtml(html)
+  /** 미리보기 HTML에서 tag 요소에 붙은 data-src 값 */
+  const idOf = (tag: string) => new RegExp(`<${tag} data-src="(\\d+)"`).exec(index.instrumented)?.[1]
+
+  it('미리보기 요소의 번호로 소스의 시작 태그 위치를 찾는다', () => {
+    expect(sourceStartOf(index, idOf('td'))).toBe(at(html, '<td'))
+    expect(sourceStartOf(index, idOf('code'))).toBe(at(html, '<code'))
+  })
+
+  it('찾은 위치에 커서를 두면 같은 요소가 강조된다', () => {
+    for (const tag of ['h3', 'table', 'tr', 'td', 'code']) {
+      expect(findElementAt(index, sourceStartOf(index, idOf(tag))!)?.tag).toBe(tag)
+    }
+  })
+
+  it('번호가 없거나 잘못되면 null', () => {
+    expect(sourceStartOf(index, null)).toBeNull()
+    expect(sourceStartOf(index, '')).toBeNull()
+    expect(sourceStartOf(index, 'abc')).toBeNull()
+    expect(sourceStartOf(index, '-1')).toBeNull()
+    expect(sourceStartOf(index, '999')).toBeNull()
   })
 })

@@ -54,8 +54,8 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 | `components/AppTopbar.vue` | 상단 바: 로고, 노션 URL 입력, 변환 버튼 |
 | `components/EmptyGuide.vue` | 변환 전 첫 화면: 사용 순서, 노션 링크 복사 방법 |
 | `components/DocBar.vue` | 결과 상단: 제목, 수정·경고 배지, 되돌리기, 복사 |
-| `components/EditorWorkspace.vue` | 편집기와 미리보기, 너비 조절 막대, 커서 위치 → 미리보기 요소 강조 |
-| `components/HtmlEditor.vue` | CodeMirror 6 HTML 편집기 (v-model) |
+| `components/EditorWorkspace.vue` | 편집기와 미리보기, 너비 조절 막대, 커서 위치 → 미리보기 요소 강조, 미리보기 클릭 → 편집기 커서 이동 |
+| `components/HtmlEditor.vue` | CodeMirror 6 HTML 편집기 (v-model). 커서 위치를 알리고(`selection`), `revealAt(pos)`로 커서를 옮김 |
 | `components/ImagePanel.vue` | 이미지 목록, zip 받기, Tistory 이미지 넣기. 자기 상태(`useImageZip`, `useImageInsert`)를 가진다 |
 | `assets/css/main.css` | 공통 스타일: 색·모서리·그림자 변수(`:root`), 기본 글꼴, `.card`, `.btn`, `.badge`, `.banner`, `.input`, `.spinner`, `kbd`. `nuxt.config.ts`의 `css`로 전역 등록 |
 | `composables/useConvert.ts` | 변환 요청 상태(요청 중, 오류, 결과) |
@@ -69,7 +69,7 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 | `utils/convert.ts` | 변환 요청(POST /api/convert) |
 | `utils/imageZip.ts` | zip 경로와 파일 이름 만들기, zip 요청, 브라우저 저장 |
 | `utils/imageInsert.ts` | Tistory 이미지 치환자 꺼내기, 크기 계산, 번호가 같은 박스 자리에 넣기 (decisions/0006) |
-| `utils/htmlSourceMap.ts` | HTML 소스에서 태그별 위치를 찾고, 미리보기용 HTML에 `data-src` 번호를 넣음. 커서 위치 → 미리보기 요소 강조에 사용 |
+| `utils/htmlSourceMap.ts` | HTML 소스에서 태그별 위치를 찾고, 미리보기용 HTML에 `data-src` 번호를 넣음. 커서 위치 → 미리보기 요소 강조와, 미리보기 클릭 → 소스 위치(`sourceStartOf`)에 사용 |
 | `utils/previewScroll.ts` | 강조한 요소가 미리보기 밖에 있을 때 스크롤할 위치 계산 |
 | `utils/splitRatio.ts` | 너비 비율 제한, 마우스 위치 → 비율, 저장값 읽기 |
 | `types/convert.ts` | 백엔드 응답 타입과 오류 타입(`ProblemDetail`) |

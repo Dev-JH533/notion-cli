@@ -37,6 +37,15 @@ watch(model, (next) => {
   }
 })
 
+/** 소스 위치 pos로 커서를 옮기고 그 줄이 보이게 스크롤한다. 미리보기를 클릭했을 때 쓴다. */
+function revealAt(pos: number) {
+  if (!view) return
+  const anchor = Math.min(Math.max(pos, 0), view.state.doc.length)
+  view.dispatch({ selection: { anchor }, effects: EditorView.scrollIntoView(anchor, { y: 'center' }) })
+  view.focus()
+}
+defineExpose({ revealAt })
+
 onBeforeUnmount(() => view?.destroy())
 </script>
 

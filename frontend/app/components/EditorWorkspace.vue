@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useSplitPane } from '~/composables/useSplitPane'
-import { findElementAt, indexHtml, SOURCE_ATTR } from '~/utils/htmlSourceMap'
+import { findElementAt, indexHtml, SOURCE_ATTR, sourceStartOf } from '~/utils/htmlSourceMap'
 import { scrollTopToReveal } from '~/utils/previewScroll'
 
-/** HTML 편집기와 미리보기. 편집기 커서가 있는 요소를 미리보기에서 강조한다. */
+/** HTML 편집기와 미리보기. 편집기 커서가 있는 요소를 미리보기에서 강조하고, 미리보기를 클릭하면 편집기의 해당 위치로 간다. */
 const draft = defineModel<string>({ required: true })
 const props = defineProps<{
   /** 입력이 멈춘 뒤 반영되는 미리보기용 HTML */
@@ -36,6 +36,20 @@ function highlight(id: number | null) {
 }
 // 미리보기를 다시 그리면 강조가 사라지므로 내용이 바뀔 때도 다시 적용한다.
 watch([activeId, sourceIndex], ([id]) => highlight(id), { flush: 'post' })
+
+// 미리보기 클릭 → 편집기 커서를 그 요소의 시작 태그로 옮긴다. 커서가 옮겨지면 위 강조도 같은 요소로 맞춰진다.
+const editor = ref<{ revealAt: (pos: number) => void } | null>(null)
+
+function onPreviewClick(event: MouseEvent) {
+  const target = (event.target as Element | null)?.closest(`[${SOURCE_ATTR}]`)
+  if (!target || !previewEl.value?.contains(target)) return
+  // 미리보기 안의 링크로 이동하지 않는다.
+  if (target.closest('a')) event.preventDefault()
+  // 글자를 드래그해 선택한 경우와, 입력 중이라 미리보기가 소스와 다른 경우는 위치가 맞지 않으므로 무시한다.
+  if (!window.getSelection()?.isCollapsed || draft.value !== props.previewHtml) return
+  const pos = sourceStartOf(sourceIndex.value, target.getAttribute(SOURCE_ATTR))
+  if (pos !== null) editor.value?.revealAt(pos)
+}
 </script>
 
 <template>
@@ -50,6 +64,7 @@ watch([activeId, sourceIndex], ([id]) => highlight(id), { flush: 'post' })
         <span class="pane-title">HTML 편집</span>
       </div>
       <HtmlEditor
+        ref="editor"
         v-model="draft"
         @selection="selection = $event"
       />
@@ -78,6 +93,7 @@ watch([activeId, sourceIndex], ([id]) => highlight(id), { flush: 'post' })
       <article
         ref="previewEl"
         class="preview"
+        @click="onPreviewClick"
         v-html="sourceIndex.instrumented"
       />
       <!-- eslint-enable vue/no-v-html -->

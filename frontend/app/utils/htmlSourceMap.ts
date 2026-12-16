@@ -118,3 +118,12 @@ export function findElementAt(index: SourceIndex, from: number, to: number = fro
   }
   return best
 }
+
+/**
+ * 미리보기 요소의 data-src 값으로 소스에서 시작 태그 위치를 찾는다. 미리보기를 클릭해 편집기 커서를 옮기는 데 쓴다.
+ * 값이 없거나 숫자가 아니거나 범위를 벗어나면 null
+ */
+export function sourceStartOf(index: SourceIndex, sourceId: string | null | undefined): number | null {
+  if (!sourceId || !/^\d+$/.test(sourceId)) return null
+  return index.elements[Number(sourceId)]?.start ?? null
+}
