@@ -4,6 +4,7 @@ import { useDebounced } from '~/composables/useDebounced'
 import { useHtmlDraft } from '~/composables/useHtmlDraft'
 import { useImageInsert } from '~/composables/useImageInsert'
 import { useImageZip } from '~/composables/useImageZip'
+import { useSplitPane } from '~/composables/useSplitPane'
 import { findElementAt, indexHtml, SOURCE_ATTR } from '~/utils/htmlSourceMap'
 
 const pageUrl = ref('')
@@ -15,6 +16,9 @@ const copied = ref(false)
 const { draft, isModified, load, reset } = useHtmlDraft()
 const imageZip = useImageZip()
 const imageInsert = useImageInsert()
+// 편집기와 미리보기 사이 막대를 끌어 너비를 조절한다.
+const split = useSplitPane()
+const splitContainer = split.container
 // 입력할 때마다 미리보기를 다시 그리지 않도록 잠깐 기다렸다 반영한다.
 const previewHtml = useDebounced(draft, 250)
 
@@ -278,7 +282,12 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
           </li>
         </ul>
 
-        <div class="workspace">
+        <div
+          ref="splitContainer"
+          class="workspace"
+          :class="{ 'is-resizing': split.dragging.value }"
+          :style="{ gridTemplateColumns: split.columns.value }"
+        >
           <div class="pane card">
             <div class="pane-head">
               <span class="pane-title">HTML 편집</span>
@@ -288,6 +297,21 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
               @selection="selection = $event"
             />
           </div>
+          <div
+            class="splitter"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="편집기와 미리보기 너비 조절"
+            :aria-valuenow="Math.round(split.ratio.value * 100)"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            tabindex="0"
+            title="끌어서 너비 조절, 두 번 클릭하면 반반으로"
+            @pointerdown="split.startDrag"
+            @dblclick="split.reset()"
+            @keydown.left.prevent="split.nudge(-1)"
+            @keydown.right.prevent="split.nudge(1)"
+          />
           <div class="pane card">
             <div class="pane-head">
               <span class="pane-title">미리보기</span>
@@ -488,7 +512,16 @@ kbd {
 .doc-title { margin: 0; font-size: 20px; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doc-actions { display: flex; gap: 8px; flex: none; }
 
-.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; min-height: 320px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr); flex: 1; min-height: 320px; }
+/* 끄는 동안 편집기 글자가 선택되지 않게 하고, 커서 모양을 화면 어디서나 유지한다. */
+.workspace.is-resizing { cursor: col-resize; user-select: none; }
+.workspace.is-resizing .pane { pointer-events: none; }
+.splitter { position: relative; cursor: col-resize; touch-action: none; outline: none; }
+.splitter::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 4px; height: 40px; transform: translate(-50%, -50%);
+  border-radius: 2px; background: var(--border-strong); transition: background 0.15s, height 0.15s;
+}
+.splitter:hover::after, .splitter:focus-visible::after, .is-resizing .splitter::after { height: 64px; background: var(--accent); }
 .pane {
   display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
 }
