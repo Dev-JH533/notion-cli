@@ -1,3 +1,5 @@
+import { requestApi } from './request'
+
 /** 백엔드 ConvertController.MISSING_HEADER와 맞춘다. */
 export const MISSING_HEADER = 'X-Missing-Images'
 
@@ -19,17 +21,7 @@ export function zipFileName(title: string): string {
 
 /** zip을 받는다. 실패하면 백엔드 ProblemDetail의 detail을 메시지로 던진다. */
 export async function fetchImageZip(url: string, fetchFn: typeof fetch = fetch): Promise<ImageZip> {
-  let res: Response
-  try {
-    res = await fetchFn(url)
-  }
-  catch {
-    throw new Error('zip을 받지 못했습니다. 백엔드가 실행 중인지 확인하세요.')
-  }
-  if (!res.ok) {
-    const body = await res.json().catch(() => null) as { detail?: string } | null
-    throw new Error(body?.detail ?? `zip을 받지 못했습니다 (HTTP ${res.status}).`)
-  }
+  const res = await requestApi(url, {}, 'zip을 받지 못했습니다', fetchFn)
   return { blob: await res.blob(), missing: Number(res.headers.get(MISSING_HEADER) ?? 0) || 0 }
 }
 

@@ -8,9 +8,11 @@ const token = '[##_Image|kage@a/img.png|alignCenter|width="100%"|_##]'
 
 describe('useImageInsert', () => {
   it('읽지 못한 크기는 빼고 저장한다', async () => {
-    const insert = useImageInsert(async (url) => {
-      if (url === 'u2') throw new Error('만료')
-      return { width: 800, height: 400 }
+    const insert = useImageInsert({
+      loadSize: async (url) => {
+        if (url === 'u2') throw new Error('만료')
+        return { width: 800, height: 400 }
+      },
     })
     await insert.measure([ref(1), ref(2)])
     expect([...insert.sizes.value.keys()]).toEqual([1])
@@ -18,9 +20,11 @@ describe('useImageInsert', () => {
 
   it('늦게 끝난 이전 측정 결과는 버린다', async () => {
     let release: () => void = () => {}
-    const insert = useImageInsert(url => url === 'u1'
-      ? new Promise(resolve => (release = () => resolve({ width: 1, height: 1 })))
-      : Promise.resolve({ width: 2, height: 2 }))
+    const insert = useImageInsert({
+      loadSize: url => url === 'u1'
+        ? new Promise(resolve => (release = () => resolve({ width: 1, height: 1 })))
+        : Promise.resolve({ width: 2, height: 2 }),
+    })
     const first = insert.measure([ref(1)])
     await insert.measure([ref(2)])
     release()
@@ -29,7 +33,7 @@ describe('useImageInsert', () => {
   })
 
   it('넣은 결과를 돌려주고 입력칸을 비운다', async () => {
-    const insert = useImageInsert(async () => ({ width: 1400, height: 700 }))
+    const insert = useImageInsert({ loadSize: async () => ({ width: 1400, height: 700 }) })
     await insert.measure([ref(1)])
     insert.source.value = token
     const html = insert.apply(box, [ref(1)])
@@ -39,7 +43,7 @@ describe('useImageInsert', () => {
   })
 
   it('최대 폭이 올바르지 않으면 기본값을 쓴다', async () => {
-    const insert = useImageInsert(async () => ({ width: 1400, height: 700 }))
+    const insert = useImageInsert({ loadSize: async () => ({ width: 1400, height: 700 }) })
     await insert.measure([ref(1)])
     insert.source.value = token
     insert.maxWidth.value = Number.NaN

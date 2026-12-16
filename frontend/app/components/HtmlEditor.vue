@@ -47,8 +47,9 @@ onBeforeUnmount(() => view?.destroy())
   />
 </template>
 
-<style>
+<style scoped>
 .html-editor { border: 1px solid var(--border); height: 100%; min-height: 400px; overflow: hidden; }
-.html-editor .cm-editor { height: 100%; font-size: 13px; }
-.html-editor .cm-scroller { overflow: auto; }
+/* CodeMirror가 템플릿 밖에서 만든 DOM이라서 :deep이 필요하다. */
+.html-editor :deep(.cm-editor) { height: 100%; font-size: 13px; }
+.html-editor :deep(.cm-scroller) { overflow: auto; }
 </style>

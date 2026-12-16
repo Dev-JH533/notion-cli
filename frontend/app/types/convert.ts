@@ -14,3 +14,9 @@ export interface ConvertResponse {
   images: ImageRef[]
   warnings: string[]
 }
+
+/** 백엔드 오류 응답(Spring ProblemDetail). detail은 사용자에게 보여 줄 한국어 문장이다. */
+export interface ProblemDetail {
+  status?: number
+  detail?: string
+}

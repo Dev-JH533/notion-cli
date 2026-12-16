@@ -15,12 +15,17 @@ export function loadImageSize(url: string): Promise<ImageSize> {
   })
 }
 
+interface Options {
+  /** 테스트용: 이미지 크기 읽기를 바꿔 넣는다. */
+  loadSize?: (url: string) => Promise<ImageSize>
+}
+
 /**
  * Tistory에 올린 이미지 코드를 자리표시 박스에 넣는 상태.
  * 노션 이미지 URL은 약 1시간 뒤 만료되므로 변환 직후 measure로 원본 크기를 미리 읽어 둔다.
- * 테스트에서는 loadSize를 바꿔 넣는다.
  */
-export function useImageInsert(loadSize: (url: string) => Promise<ImageSize> = loadImageSize) {
+export function useImageInsert(options: Options = {}) {
+  const { loadSize = loadImageSize } = options
   const sizes = ref(new Map<number, ImageSize>())
   const source = ref('')
   const maxWidth = ref(DEFAULT_MAX_WIDTH)

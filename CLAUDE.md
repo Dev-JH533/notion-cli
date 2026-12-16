@@ -15,6 +15,7 @@ scripts/   verify.sh
 
 - 패키지 구성과 의존 방향: `docs/architecture.md`
 - 백엔드 작성 관례(코드 위치, 예외, 주입, 추상화, 이름, 테스트 방식): `docs/backend-conventions.md`
+- 프런트 작성 관례(컴포넌트·composable 경계, 백엔드 호출, import, 스타일): `docs/frontend-conventions.md`
 - 블록별 변환 규칙과 진행 상태: `docs/block-mapping.md`
 - 설계 결정 기록: `docs/decisions/`
 - Tistory에서 유지되는 HTML 확인 결과: `docs/tistory-compat.md`
@@ -58,10 +59,11 @@ scripts/   verify.sh
 9. **실제 페이지 fixture**는 `captureFixture`로만 만든다. 이 도구가 ID, 작성자, 시각, 만료 URL을 지운다.
    본문은 지우지 않으므로 저장된 `input.json`을 읽고 개인 정보가 보이면 사용자에게 알린다.
 10. **프런트 로직은 `app/composables/`(상태)나 `app/utils/`(순수 함수)에 두고 `frontend/tests/`에 Vitest 테스트를 쓴다.** 컴포넌트에는 화면 연결만 남긴다.
-    백엔드 API 응답 형식을 바꾸면 `frontend/app/types/convert.ts`도 같이 바꾼다.
+    백엔드 API 응답 형식을 바꾸면 `frontend/app/types/convert.ts`도 같이 바꾼다. 백엔드 호출은 `utils/request.ts`의 `requestApi`를 거친다.
+    composable의 테스트 대역은 옵션 객체로 받고, 컴포넌트에서는 반환값을 구조 분해해 쓴다. 세부 규칙은 `docs/frontend-conventions.md`.
 11. **화면 스타일은 `frontend/app/assets/css/main.css`의 변수와 공통 클래스를 쓴다.** 색, 모서리, 그림자는 `:root` 변수로만 정하고
-    컴포넌트에 색 값을 직접 쓰지 않는다. 새 색이 필요하면 변수를 먼저 추가한다. 버튼, 배지, 배너, 카드는 `.btn`, `.badge`, `.banner`, `.card`를 쓴다.
-    컴포넌트의 `<style>`에는 화면 배치만 둔다. 변환 결과 HTML의 인라인 스타일(5번 규칙, `StyleTheme`)과는 별개다.
+    컴포넌트에 색, 모서리, 그림자 값을 직접 쓰지 않는다. 새 값이 필요하면 변수를 먼저 추가한다. 버튼, 배지, 배너, 카드, 입력창은 `.btn`, `.badge`, `.banner`, `.card`, `.input`을 쓴다.
+    컴포넌트의 `<style>`은 `scoped`로 쓰고 화면 배치만 둔다. `tests/styleConventions.test.ts`가 검사한다. 변환 결과 HTML의 인라인 스타일(5번 규칙, `StyleTheme`)과는 별개다.
 12. 테스트를 `@Disabled`로 끄거나 검사를 약하게 바꿔서 통과시키지 않는다. 필요하면 이유를 들어 사용자와 상의한다.
 13. 하네스(hook, `verify.sh`, 이 파일, 아키텍처/문서 테스트)를 바꾸면 `docs/harness.md`도 갱신한다.
 14. **사용자가 보는 기능, 설정, 실행 방법, 의존성을 바꾸면 `README.md`도 같이 고친다.** 지원 블록 목록, 사용법 단계,

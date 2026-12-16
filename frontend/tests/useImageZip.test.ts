@@ -7,7 +7,7 @@ describe('useImageZip', () => {
   it('받은 zip을 제목 기반 이름으로 저장한다', async () => {
     const fetchZip = vi.fn(async () => ({ blob, missing: 0 }))
     const save = vi.fn()
-    const zip = useImageZip(fetchZip, save)
+    const zip = useImageZip({ fetchZip, save })
 
     const pending = zip.download('page-1', '내 글')
     expect(zip.downloading.value).toBe(true)
@@ -21,16 +21,19 @@ describe('useImageZip', () => {
   })
 
   it('누락이 있으면 안내를 남긴다', async () => {
-    const zip = useImageZip(async () => ({ blob, missing: 2 }), vi.fn())
+    const zip = useImageZip({ fetchZip: async () => ({ blob, missing: 2 }), save: vi.fn() })
     await zip.download('p', 't')
     expect(zip.notice.value).toContain('2개')
   })
 
   it('실패하면 오류 메시지를 남기고 저장하지 않는다', async () => {
     const save = vi.fn()
-    const zip = useImageZip(async () => {
-      throw new Error('이 페이지에는 이미지가 없습니다.')
-    }, save)
+    const zip = useImageZip({
+      fetchZip: async () => {
+        throw new Error('이 페이지에는 이미지가 없습니다.')
+      },
+      save,
+    })
     await zip.download('p', 't')
     expect(zip.error.value).toBe('이 페이지에는 이미지가 없습니다.')
     expect(save).not.toHaveBeenCalled()
@@ -42,7 +45,7 @@ describe('useImageZip', () => {
     const fetchZip = vi.fn(() => new Promise<{ blob: Blob, missing: number }>((resolve) => {
       finish = () => resolve({ blob, missing: 0 })
     }))
-    const zip = useImageZip(fetchZip, vi.fn())
+    const zip = useImageZip({ fetchZip, save: vi.fn() })
     const first = zip.download('p', 't')
     await zip.download('p', 't')
     finish()
@@ -51,7 +54,7 @@ describe('useImageZip', () => {
   })
 
   it('clear로 안내와 오류를 지운다', async () => {
-    const zip = useImageZip(async () => ({ blob, missing: 1 }), vi.fn())
+    const zip = useImageZip({ fetchZip: async () => ({ blob, missing: 1 }), save: vi.fn() })
     await zip.download('p', 't')
     zip.clear()
     expect(zip.notice.value).toBe('')

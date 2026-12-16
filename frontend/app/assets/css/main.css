@@ -1,7 +1,8 @@
 /*
  * 화면 공통 스타일. nuxt.config.ts의 css로 전역 등록한다.
  * - 색, 모서리, 그림자는 여기 :root 변수로만 정한다. 컴포넌트에는 색 값을 직접 쓰지 않는다.
- * - 버튼, 배지, 배너, 카드는 아래 공통 클래스를 쓴다. 화면 배치 스타일은 각 컴포넌트에 둔다.
+ * - 버튼, 배지, 배너, 카드, 입력창은 아래 공통 클래스를 쓴다. 화면 배치 스타일은 각 컴포넌트에 둔다.
+ * - 규칙 전체는 docs/frontend-conventions.md. 색·모서리 직접 사용은 tests/styleConventions.test.ts가 검사한다.
  * 변환 결과 HTML의 스타일(인라인, StyleTheme)과는 관계없다.
  */
 :root {
@@ -17,6 +18,9 @@
   --accent-hover: #0f6fcf;
   --accent-soft: rgba(35, 131, 226, 0.12);
   --accent-ring: rgba(35, 131, 226, 0.15);
+  /* 강조색 바탕 위의 글자와 표시 */
+  --on-accent: #fff;
+  --on-accent-soft: rgba(255, 255, 255, 0.4);
   --success: #0f7b6c;
   --danger-bg: #fdebec;
   --danger-text: #c4332f;
@@ -26,9 +30,16 @@
   --warn-border: #f1e2b1;
   --orange-bg: #fbecdd;
   --orange-text: #c25e06;
+  /* 카드 */
   --radius: 10px;
-  --radius-sm: 7px;
+  /* 버튼, 입력창, 배너 */
+  --radius-sm: 8px;
+  /* 번호 칩, 키 표시 같은 작은 요소 */
+  --radius-xs: 4px;
+  /* 원, 알약 모양 */
+  --radius-round: 999px;
   --shadow: 0 1px 2px rgba(15, 15, 15, 0.04), 0 2px 8px rgba(15, 15, 15, 0.04);
+  --focus-ring: 0 0 0 3px var(--accent-ring);
 }
 
 * { box-sizing: border-box; }
@@ -60,25 +71,39 @@ body {
 }
 .btn:hover:not(:disabled) { background: var(--hover); }
 .btn:disabled { opacity: 0.45; cursor: default; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-done, .btn-done:hover:not(:disabled) { background: var(--success); border-color: var(--success); }
 .btn-sm { height: 28px; padding: 0 12px; font-size: 13px; }
 
 /* 버튼 안 로딩 표시 */
 .spinner {
-  width: 14px; height: 14px; border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff;
+  width: 14px; height: 14px; border-radius: var(--radius-round);
+  border: 2px solid var(--on-accent-soft); border-top-color: var(--on-accent);
   animation: spin 0.7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* 입력창: input, textarea 공통. 크기와 여백은 쓰는 곳에서 정한다 */
+.input {
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  background: var(--bg); font: inherit; color: inherit; outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.input:focus { background: var(--surface); border-color: var(--accent); box-shadow: var(--focus-ring); }
+
+/* 키보드 키 표시 */
+kbd {
+  display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid var(--border-strong); border-bottom-width: 2px;
+  border-radius: var(--radius-xs); background: var(--surface-muted); font: inherit; font-size: 11px; line-height: 18px; text-align: center;
+}
+
 /* 배너: 오류(.banner-error), 경고·안내(.banner-warn) */
-.banner { margin: 0; padding: 10px 14px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
+.banner { margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.5; }
 .banner-error { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
 .banner-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
 
 /* 배지: 상태 표시용 작은 알약 모양 */
-.badge { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; flex: none; }
+.badge { border-radius: var(--radius-round); padding: 2px 10px; font-size: 12px; font-weight: 600; flex: none; }
 .badge-orange { background: var(--orange-bg); color: var(--orange-text); }
 .badge-yellow { background: var(--warn-bg); color: var(--warn-text); }

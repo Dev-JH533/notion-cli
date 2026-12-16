@@ -49,17 +49,31 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 
 | 위치 | 역할 |
 |---|---|
-| `app.vue` | 화면 전체: 상단 바(URL 입력), 첫 화면 안내(사용 순서, 노션 링크 복사 방법), 경고, 편집기와 미리보기, 복사, 이미지 목록. 화면 배치 스타일만 가진다 |
-| `assets/css/main.css` | 공통 스타일: 색·모서리·그림자 변수(`:root`), 기본 글꼴, `.card`, `.btn`, `.badge`, `.banner`, `.spinner`. `nuxt.config.ts`의 `css`로 전역 등록 |
+| `app.vue` | 화면 전체 배치. 변환 결과와 편집 중인 HTML(draft)을 가지고 아래 컴포넌트에 나눠 준다. 새 변환·되돌리기 확인 창, 창 닫기 경고 |
+| `components/AppTopbar.vue` | 상단 바: 로고, 노션 URL 입력, 변환 버튼 |
+| `components/EmptyGuide.vue` | 변환 전 첫 화면: 사용 순서, 노션 링크 복사 방법 |
+| `components/DocBar.vue` | 결과 상단: 제목, 수정·경고 배지, 되돌리기, 복사 |
+| `components/EditorWorkspace.vue` | 편집기와 미리보기, 너비 조절 막대, 커서 위치 → 미리보기 요소 강조 |
 | `components/HtmlEditor.vue` | CodeMirror 6 HTML 편집기 (v-model) |
+| `components/ImagePanel.vue` | 이미지 목록, zip 받기, Tistory 이미지 넣기. 자기 상태(`useImageZip`, `useImageInsert`)를 가진다 |
+| `assets/css/main.css` | 공통 스타일: 색·모서리·그림자 변수(`:root`), 기본 글꼴, `.card`, `.btn`, `.badge`, `.banner`, `.input`, `.spinner`, `kbd`. `nuxt.config.ts`의 `css`로 전역 등록 |
+| `composables/useConvert.ts` | 변환 요청 상태(요청 중, 오류, 결과) |
 | `composables/useHtmlDraft.ts` | 변환 결과(original)와 수정본(draft), 수정 여부, 되돌리기 |
 | `composables/useDebounced.ts` | 입력이 멈춘 뒤 미리보기에 반영 (250ms) |
+| `composables/useClipboardCopy.ts` | 클립보드 복사, 복사됨 표시, 실패 안내 |
+| `composables/useSplitPane.ts` | 편집기와 미리보기 너비 비율, 끌기·키보드 조절, 비율 기억 |
 | `composables/useImageZip.ts` | 이미지 zip 다운로드 상태(받는 중, 오류, 누락 안내) |
-| `utils/imageZip.ts` | zip 경로와 파일 이름 만들기, zip 요청과 오류 메시지 해석, 브라우저 저장 |
 | `composables/useImageInsert.ts` | 변환 직후 이미지 원본 크기 읽기, Tistory HTML 입력과 이미지 넣기 결과 안내 |
+| `utils/request.ts` | 모든 백엔드 호출의 공통 함수. 연결 실패와 ProblemDetail 오류를 사용자용 메시지로 바꿈 |
+| `utils/convert.ts` | 변환 요청(POST /api/convert) |
+| `utils/imageZip.ts` | zip 경로와 파일 이름 만들기, zip 요청, 브라우저 저장 |
 | `utils/imageInsert.ts` | Tistory 이미지 치환자 꺼내기, 크기 계산, 번호가 같은 박스 자리에 넣기 (decisions/0006) |
 | `utils/htmlSourceMap.ts` | HTML 소스에서 태그별 위치를 찾고, 미리보기용 HTML에 `data-src` 번호를 넣음. 커서 위치 → 미리보기 요소 강조에 사용 |
-| `types/convert.ts` | 백엔드 응답 타입 |
+| `utils/previewScroll.ts` | 강조한 요소가 미리보기 밖에 있을 때 스크롤할 위치 계산 |
+| `utils/splitRatio.ts` | 너비 비율 제한, 마우스 위치 → 비율, 저장값 읽기 |
+| `types/convert.ts` | 백엔드 응답 타입과 오류 타입(`ProblemDetail`) |
+
+작성 관례(컴포넌트와 composable의 경계, 백엔드 호출 방식, import, 스타일)는 `frontend-conventions.md`에 있다.
 
 `data-src` 번호는 미리보기에만 들어가고 복사하는 HTML(draft)에는 들어가지 않는다.
 화면은 한 화면 높이(100vh) 안에 상단 바, 편집기와 미리보기, 이미지 목록이 모두 보이도록 세로 flex로 배치한다. 이미지 목록은 두 줄까지만 보이고 나머지는 목록 안에서 스크롤한다. 폭 900px 이하에서는 세로 한 줄 배치로 바뀌고 페이지가 스크롤된다.
