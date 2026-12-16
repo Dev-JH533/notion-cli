@@ -2,6 +2,7 @@
 import type { ConvertResponse } from '~/types/convert'
 import { useDebounced } from '~/composables/useDebounced'
 import { useHtmlDraft } from '~/composables/useHtmlDraft'
+import { useImageInsert } from '~/composables/useImageInsert'
 import { useImageZip } from '~/composables/useImageZip'
 import { findElementAt, indexHtml, SOURCE_ATTR } from '~/utils/htmlSourceMap'
 
@@ -13,6 +14,7 @@ const copied = ref(false)
 
 const { draft, isModified, load, reset } = useHtmlDraft()
 const imageZip = useImageZip()
+const imageInsert = useImageInsert()
 // 입력할 때마다 미리보기를 다시 그리지 않도록 잠깐 기다렸다 반영한다.
 const previewHtml = useDebounced(draft, 250)
 
@@ -56,6 +58,9 @@ async function convert() {
     })
     result.value = response
     imageZip.clear()
+    imageInsert.clear()
+    // 노션 이미지 URL이 만료되기 전에 원본 크기를 읽어 둔다. 기다리지 않는다.
+    void imageInsert.measure(response.images)
     selection.value = null
     load(response.html)
     previewHtml.flush()
@@ -72,6 +77,14 @@ async function convert() {
 function resetDraft() {
   if (!confirm('수정한 내용을 버리고 변환 결과로 되돌릴까요?')) return
   reset()
+  previewHtml.flush()
+}
+
+function insertUploadedImages() {
+  if (!result.value) return
+  const html = imageInsert.apply(draft.value, result.value.images)
+  if (html === null) return
+  draft.value = html
   previewHtml.flush()
 }
 
@@ -172,7 +185,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
             <span class="step-no">3</span>
             <div>
               <strong>이미지 올리기</strong>
-              <p>이미지 zip을 받아 본문 박스와 같은 번호의 파일을 올립니다.</p>
+              <p>이미지 zip을 받아 번호 순서대로 올리고, Tistory HTML을 붙여넣으면 박스 자리에 넣어 줍니다.</p>
             </div>
           </li>
         </ol>
@@ -298,8 +311,8 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
             <span class="pane-title">이미지 {{ result.images.length }}개</span>
             <span
               class="images-hint"
-              title="zip 안의 파일은 본문 박스와 같은 번호가 붙어 있습니다. zip은 노션 원본 페이지를 다시 조회해 만들므로, 편집기에서 박스를 고쳐도 번호는 바뀌지 않습니다."
-            >본문 박스를 지우고 같은 번호 파일을 올리세요. 편집기에서 박스를 고쳐도 zip 번호는 그대로입니다.</span>
+              title="zip 안의 파일은 본문 박스와 같은 번호가 붙어 있습니다. Tistory는 올린 파일 이름을 남기지 않으므로, 아래 '이미지 넣기'는 올린 순서대로 1번 박스부터 채웁니다."
+            >zip 파일을 번호 순서대로 Tistory에 올린 뒤, HTML 모드 내용을 아래에 붙여넣으세요.</span>
             <button
               class="btn btn-primary btn-sm"
               :disabled="imageZip.downloading.value"
@@ -335,6 +348,51 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave
               >외부</span>
             </li>
           </ol>
+          <form
+            class="image-insert"
+            @submit.prevent="insertUploadedImages"
+          >
+            <textarea
+              v-model="imageInsert.source.value"
+              rows="2"
+              placeholder="Tistory HTML 모드의 내용을 통째로 붙여넣으세요. 이미지 코드만 골라 박스 자리에 넣습니다."
+              aria-label="Tistory HTML"
+            />
+            <label class="image-insert-width">
+              최대 폭
+              <input
+                v-model.number="imageInsert.maxWidth.value"
+                type="number"
+                min="100"
+                step="10"
+              >
+              px
+            </label>
+            <button
+              type="submit"
+              class="btn btn-sm"
+              :disabled="!imageInsert.source.value.trim()"
+            >
+              이미지 넣기
+            </button>
+          </form>
+          <ul
+            v-if="imageInsert.warnings.value.length"
+            class="banner banner-warn insert-warnings"
+          >
+            <li
+              v-for="w in imageInsert.warnings.value"
+              :key="w"
+            >
+              {{ w }}
+            </li>
+          </ul>
+          <p
+            v-if="imageInsert.message.value"
+            class="insert-done"
+          >
+            {{ imageInsert.message.value }}
+          </p>
         </section>
       </template>
     </main>
@@ -463,6 +521,20 @@ kbd {
 }
 .image-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .image-ext { flex: none; color: var(--text-sub); font-size: 11px; }
+.image-insert { display: flex; align-items: center; gap: 8px; }
+.image-insert textarea {
+  flex: 1; min-width: 0; height: 44px; padding: 6px 10px; resize: vertical;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  background: var(--bg); font: inherit; font-size: 12px; color: inherit; outline: none;
+}
+.image-insert textarea:focus { background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.image-insert-width { display: flex; align-items: center; gap: 4px; flex: none; color: var(--text-sub); font-size: 12px; }
+.image-insert-width input {
+  width: 64px; height: 28px; padding: 0 6px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); font: inherit; color: inherit;
+}
+.insert-warnings { padding-left: 32px; }
+.insert-done { margin: 0; color: var(--success); font-size: 12px; }
 
 @media (max-width: 900px) {
   .app { height: auto; min-height: 100vh; }
@@ -475,5 +547,7 @@ kbd {
   .workspace { grid-template-columns: 1fr; }
   .pane .html-editor, .preview { height: 60vh; flex: none; }
   .images-hint { white-space: normal; }
+  .image-insert { flex-wrap: wrap; }
+  .image-insert textarea { flex-basis: 100%; }
 }
 </style>

@@ -56,6 +56,8 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 | `composables/useDebounced.ts` | 입력이 멈춘 뒤 미리보기에 반영 (250ms) |
 | `composables/useImageZip.ts` | 이미지 zip 다운로드 상태(받는 중, 오류, 누락 안내) |
 | `utils/imageZip.ts` | zip 경로와 파일 이름 만들기, zip 요청과 오류 메시지 해석, 브라우저 저장 |
+| `composables/useImageInsert.ts` | 변환 직후 이미지 원본 크기 읽기, Tistory HTML 입력과 이미지 넣기 결과 안내 |
+| `utils/imageInsert.ts` | Tistory 이미지 치환자 꺼내기, 크기 계산, 번호가 같은 박스 자리에 넣기 (decisions/0006) |
 | `utils/htmlSourceMap.ts` | HTML 소스에서 태그별 위치를 찾고, 미리보기용 HTML에 `data-src` 번호를 넣음. 커서 위치 → 미리보기 요소 강조에 사용 |
 | `types/convert.ts` | 백엔드 응답 타입 |
 
