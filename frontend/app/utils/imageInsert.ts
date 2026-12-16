@@ -50,11 +50,15 @@ function cleanCaption(caption: string): string {
     .trim()
 }
 
-/** 2026-12-15 화면에서 보이는 것을 확인한 형식(p 안, width|height 칸)으로 치환자 줄을 만든다. */
+/**
+ * 치환자 줄을 `<p>[##_Image|키|정렬|속성|캡션_##]</p>` 형식으로 만든다.
+ * 속성은 한 칸에 공백으로 이어 쓴다. width와 height를 서로 다른 칸에 넣으면 칸 수가 늘어
+ * 발행 화면에서 캡션과 크기가 사라진다 (2026-12-16 확인, docs/tistory-compat.md).
+ */
 export function imageLine(image: TistoryImage, size: { width: number, height?: number }, caption: string): string {
   const attrs = [`width="${size.width}"`]
   if (size.height !== undefined) attrs.push(`height="${size.height}"`)
-  return `<p>[##_Image|${image.key}|${image.align}|${attrs.join('|')}|${cleanCaption(caption)}_##]</p>`
+  return `<p>[##_Image|${image.key}|${image.align}|${attrs.join(' ')}|${cleanCaption(caption)}_##]</p>`
 }
 
 function escapeRegExp(text: string): string {

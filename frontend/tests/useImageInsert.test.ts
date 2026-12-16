@@ -37,7 +37,7 @@ describe('useImageInsert', () => {
     await insert.measure([ref(1)])
     insert.source.value = token
     const html = insert.apply(box, [ref(1)])
-    expect(html).toBe('<p>[##_Image|kage@a/img.png|alignCenter|width="700"|height="350"|_##]</p>')
+    expect(html).toBe('<p>[##_Image|kage@a/img.png|alignCenter|width="700" height="350"|_##]</p>')
     expect(insert.source.value).toBe('')
     expect(insert.message.value).toContain('1개')
   })

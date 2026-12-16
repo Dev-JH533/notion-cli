@@ -43,7 +43,7 @@ describe('fitSize', () => {
 describe('imageLine', () => {
   it('p로 감싸고 width, height 칸을 px로 쓴다', () => {
     expect(imageLine({ key: 'kage@a/img.png', align: 'alignCenter' }, { width: 700, height: 350 }, ''))
-      .toBe('<p>[##_Image|kage@a/img.png|alignCenter|width="700"|height="350"|_##]</p>')
+      .toBe('<p>[##_Image|kage@a/img.png|alignCenter|width="700" height="350"|_##]</p>')
   })
 
   it('캡션의 칸 구분 문자와 HTML 특수 문자를 바꾼다', () => {
@@ -58,15 +58,15 @@ describe('insertImages', () => {
   it('줄을 나누고 들여쓴 박스(HtmlFormatter 출력)에도 넣는다', () => {
     const html = '<div style="a">\n  <div style="box">\n    <p>📷 [이미지 01] 1.png</p>\n    <p>안내</p>\n  </div>\n</div>\n'
     const result = insertImages(html, token('a'), [ref(1)], sizes, 700)
-    expect(result.html).toBe('<div style="a">\n  <p>[##_Image|kage@a/img.png|alignCenter|width="700"|height="350"|_##]</p>\n</div>\n')
+    expect(result.html).toBe('<div style="a">\n  <p>[##_Image|kage@a/img.png|alignCenter|width="700" height="350"|_##]</p>\n</div>\n')
   })
 
   it('n번째 치환자를 n번 박스 자리에 넣는다', () => {
     const html = `<h2>제목</h2>\n${box(1)}\n<p>중간</p>\n${box(2)}\n`
     const result = insertImages(html, `${token('a')}${token('b')}`, [ref(1), ref(2, '그림 설명')], sizes, 700)
     expect(result.html).toBe('<h2>제목</h2>\n'
-      + '<p>[##_Image|kage@a/img.png|alignCenter|width="700"|height="350"|_##]</p>\n<p>중간</p>\n'
-      + '<p>[##_Image|kage@b/img.png|alignCenter|width="300"|height="200"|그림 설명_##]</p>\n')
+      + '<p>[##_Image|kage@a/img.png|alignCenter|width="700" height="350"|_##]</p>\n<p>중간</p>\n'
+      + '<p>[##_Image|kage@b/img.png|alignCenter|width="300" height="200"|그림 설명_##]</p>\n')
     expect(result.inserted).toEqual([1, 2])
     expect(result.warnings).toEqual([])
   })

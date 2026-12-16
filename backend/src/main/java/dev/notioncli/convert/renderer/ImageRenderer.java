@@ -49,7 +49,7 @@ public final class ImageRenderer implements BlockRenderer {
 	 */
 	static String guide(String fileName) {
 		return fileName + "을(를) 사진 버튼으로 올리세요. 이 문구를 지우고, 생긴 이미지 코드 줄을 <p>와 </p>로 감싸 그 자리에 넣으세요. "
-				+ "코드 끝의 크기는 width=\"700\"|height=\"400\"처럼 픽셀 값으로 적으세요. width=\"100%\"이면 이미지가 보이지 않습니다.";
+				+ "코드의 width=\"100%\"는 width=\"700\" height=\"400\"처럼 한 칸에 공백으로 이어 쓴 픽셀 값으로 바꾸세요. width=\"100%\"이면 이미지가 보이지 않습니다.";
 	}
 
 	private static String paragraph(String style, String text) {
