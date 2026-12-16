@@ -14,7 +14,8 @@
 | 비밀값 차단 hook | `.claude/hooks/guard-secrets.js` | 셸 명령으로 `.env` 파일이나 `NOTION_TOKEN` 값을 읽으려 하면 거부 |
 | 권한 설정 | `.claude/settings.json` | `.env` 읽기/수정 금지, 자주 쓰는 검증 명령은 승인 없이 허용 |
 | golden 테스트 | `backend/.../GoldenFileTest` | 블록 JSON → HTML 출력이 기대값과 같은지 |
-| 아키텍처 테스트 | `backend/.../ArchitectureTest` | 패키지 의존 방향 (`convert`는 순수 Java, `image`는 다른 프로젝트 패키지를 모름, `api`는 `app`을 거침 등) |
+| 아키텍처 테스트 | `backend/.../ArchitectureTest` | 패키지 의존 방향 (`convert`는 순수 Java, `image`는 다른 프로젝트 패키지를 모름, `api`는 `app`을 거침 등)과 백엔드 작성 관례 (컨트롤러·advice 위치, `@ExceptionHandler`는 advice에만, `ResponseStatusException` 금지, 예외는 unchecked, `@Service`는 `app`에만, 필드 주입·`Impl` 금지, renderer 위치와 이름). 규칙 목록은 `docs/backend-conventions.md` 맨 아래 표 |
+| 백엔드 작성 관례 | `docs/backend-conventions.md` | 새 코드 위치, 계층별 책임, 예외 처리, 주입, 추상화, 이름, 테스트 방식. 자동 검사가 없는 규칙도 여기에 적는다 |
 | 문서 일치 테스트 | `backend/.../DocsConsistencyTest` | `block-mapping.md` ✅ 목록과 등록된 renderer가 같은지, 모든 renderer에 golden 케이스가 있는지 |
 | 조회 로직 테스트 | `backend/.../BlockTreeLoaderTest` | 페이지네이션, 하위 블록 재귀, 동기화 블록, 429 재시도, 오류 메시지 |
 | 이미지 zip 테스트 | `backend/.../image/*Test`, `ImageZipServiceTest`, `ConvertControllerTest` | 토큰 없이 다운로드, 만료·오류 처리, zip 항목 순서와 누락 목록, 같은 입력 → 같은 zip, SVG → PNG 변환과 한글 글꼴, 응답 헤더와 404/400 |
@@ -47,6 +48,11 @@
 - 셸 명령에 `.env` 파일 이름(`.env.example`은 제외)이나 `$NOTION_TOKEN` 같은 값 참조가 있으면 거부한다.
 - heredoc 본문(`<<'EOF'` … `EOF`)은 파일에 쓰는 글이라 검사하지 않는다. 문서에 이 이름을 적는 작업은 막히지 않는다.
 - `.env.example`을 `.env`로 복사하는 일도 막힌다. 이 작업은 사용자가 직접 한다.
+
+## 검사가 자동으로 돌지 않는 경우
+
+Stop hook은 Claude Code 세션에서만 실행된다. 사람이 직접 편집하거나 다른 도구로 작업하면 아무것도 자동으로 돌지 않는다.
+이 경우 커밋 전에 `scripts/verify.sh`를 직접 실행한다. git hook이나 CI는 아직 없다.
 
 ## 직접 확인하거나 바꾸는 법
 

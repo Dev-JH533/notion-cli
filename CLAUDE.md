@@ -14,6 +14,7 @@ scripts/   verify.sh
 ```
 
 - 패키지 구성과 의존 방향: `docs/architecture.md`
+- 백엔드 작성 관례(코드 위치, 예외, 주입, 추상화, 이름, 테스트 방식): `docs/backend-conventions.md`
 - 블록별 변환 규칙과 진행 상태: `docs/block-mapping.md`
 - 설계 결정 기록: `docs/decisions/`
 - Tistory에서 유지되는 HTML 확인 결과: `docs/tistory-compat.md`
@@ -66,6 +67,9 @@ scripts/   verify.sh
 14. **사용자가 보는 기능, 설정, 실행 방법, 의존성을 바꾸면 `README.md`도 같이 고친다.** 지원 블록 목록, 사용법 단계,
     기술 스택, 토큰·실행 방법이 실제와 맞는지 확인한다. 내부 리팩터링이나 테스트만 바꾼 경우는 제외한다.
 15. **커밋과 push는 사용자가 요청할 때만 한다.** 메시지는 `docs/commit-convention.md` 형식(`<type>(<scope>): <제목>`)을 따른다.
+16. **백엔드 코드는 `docs/backend-conventions.md`를 따른다.** 예외는 도메인 예외로 던지고 HTTP 상태는 `ApiExceptionHandler`에서만 정한다.
+    서비스(`app`)는 흐름만 잇고 규칙은 `convert`, `notion`, `image`에 둔다. 구현이 하나뿐인 인터페이스는 만들지 않는다.
+    기계로 검사할 수 있는 관례는 `ArchitectureTest`가 검사한다. 관례를 바꾸면 문서와 테스트를 같이 고친다.
 
 ## 코드 스타일
 

@@ -37,10 +37,10 @@ zip을 요청할 때마다 다시 조회하는 이유는 `decisions/0005`에 있
 | `convert.highlight` | 코드 블록 구문 색상 (decisions/0004) | `convert`(Html), `convert.style` |
 | `image` | 이미지 URL 다운로드, SVG → PNG 변환, zip 작성 (decisions/0005) | Spring, JSVG. 다른 프로젝트 패키지는 참조하지 않는다 |
 | `app` | 조회, 변환, 이미지 zip을 잇는 서비스 | `notion`, `convert`, `image` |
-| `api` | REST 컨트롤러, 예외 → HTTP 응답 | `app`, `convert`(DTO). `NotionClient`, `BlockTreeLoader`, `ImageDownloader`는 직접 쓰지 않는다 |
+| `api` | REST 컨트롤러, 예외 → HTTP 응답 | `app`, `convert`(DTO). `notion`, `image`는 HTTP 응답으로 바꿀 예외 클래스만 참조한다 |
 | `devtools` | 개발용 명령 (fixture 저장, 정리) | `notion`. 다른 패키지는 devtools를 참조하지 않는다 |
 
-경계는 `ArchitectureTest`가 검사한다.
+경계는 `ArchitectureTest`가 검사한다. 계층별 책임, 예외 처리, 이름 같은 작성 관례는 `backend-conventions.md`에 있다.
 
 `convert`를 순수하게 두는 이유: 변환 규칙이 이 프로젝트에서 가장 많이 바뀌는 부분이다.
 Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어야 한다.
