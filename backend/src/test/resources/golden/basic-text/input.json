@@ -226,6 +226,42 @@
     }
   },
   {
+    "id": "b10",
+    "type": "paragraph",
+    "has_children": false,
+    "paragraph": {
+      "color": "default",
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "치환자 문법 ",
+          "href": null,
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          }
+        },
+        {
+          "type": "text",
+          "plain_text": "[##_Image|…_##]",
+          "href": null,
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": true,
+            "color": "default"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "b8",
     "type": "child_database",
     "has_children": false,

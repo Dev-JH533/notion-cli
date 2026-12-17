@@ -170,5 +170,20 @@
         }
       ]
     }
+  },
+  {
+    "id": "c9",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "plain text",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "[##_Image|kage@…/img.png|alignCenter|width=\"700\" height=\"350\"|캡션_##]"
+        }
+      ]
+    }
   }
 ]
