@@ -40,7 +40,8 @@
 
 문단, 제목(h1~h3), 구분선, 글머리 기호 목록, 번호 목록, 할 일 목록, 토글, 콜아웃, 표, 인용, 코드 블록, 북마크(링크 카드), 동기화 블록, 이미지(자리표시)를 변환합니다.
 글 안의 노션 페이지 mention은 노션 링크를 빼고 페이지 제목 글자만 남깁니다.
-코드 블록에는 언어 이름만 넣습니다. 발행 글의 구문 색상은 Tistory 스킨의 highlight.js가 그 언어에 맞게 칠합니다. 앱 미리보기에서는 색이 없습니다.
+코드 블록에는 언어 이름만 넣습니다. 발행 글의 구문 색상은 블로그에 있는 highlight.js가 그 언어에 맞게 칠합니다. highlight.js는 Tistory 플러그인이나 스킨에 들어 있을 수 있습니다. 둘 다 없으면 코드는 색 없이 보입니다. 앱 미리보기에서는 색이 없습니다.
+Mermaid 코드 블록은 `<code class="language-mermaid">`로 내보냅니다. 다이어그램으로 보려면 Tistory 스킨에 mermaid.js를 추가해야 합니다. 추가하지 않으면 코드 글자로 보입니다. 방법은 [사용법 4](#4-mermaid-다이어그램-표시-스킨-설정)에 있습니다.
 지원하지 않는 블록은 화면에 경고로 표시합니다. 블록별 상태는 [`docs/block-mapping.md`](docs/block-mapping.md)에 있습니다.
 
 ## 시작하기
@@ -194,6 +195,46 @@ cd frontend && npm install && npm run dev   # http://localhost:3000
 
 zip에서 빠진 이미지가 있으면 그 뒤 번호가 하나씩 어긋납니다. 이 경우는 경고로 잡지 못하므로, 빠진 번호의 박스를 편집기에서 먼저 지우지 말고 직접 처리합니다.
 직접 넣으려면 박스 안 안내 문구 자리에 이미지 줄을 `<p>`로 감싸 넣고, `width="100%"`를 `width="700" height="400"`처럼 한 칸에 공백으로 이어 쓴 픽셀 값으로 바꿉니다.
+
+### 4. Mermaid 다이어그램 표시 (스킨 설정)
+
+노션의 Mermaid 코드 블록을 다이어그램으로 보려면 Tistory 스킨에 mermaid.js를 한 번 추가해야 합니다.
+추가하지 않으면 Mermaid 블록은 코드 글자로 보입니다.
+
+1. Tistory 블로그 관리 → 꾸미기 → 스킨 편집 → html 편집을 엽니다.
+2. HTML 탭에서 `</body>` 바로 앞에 아래 스크립트를 넣고 적용합니다.
+
+```html
+<!-- CUSTOM: Mermaid 다이어그램 지원 -->
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+
+  const renderMermaid = () => {
+    document.querySelectorAll("pre code.language-mermaid").forEach((code) => {
+      const pre = code.closest("pre");
+      const div = document.createElement("div");
+      div.className = "mermaid";
+      // highlight.js가 감싼 <span>이 있어도 textContent로 원본 코드만 꺼낸다
+      div.textContent = code.textContent;
+      pre.replaceWith(div);
+    });
+
+    const isDark = document.documentElement.classList.contains("dark");
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: isDark ? "dark" : "default",
+      securityLevel: "loose",
+    });
+    mermaid.run({ querySelector: ".mermaid:not([data-processed=\"true\"])" });
+  };
+
+  window.addEventListener("load", renderMermaid);
+</script>
+```
+
+- 스크립트는 `pre code.language-mermaid`를 찾아 다이어그램으로 바꿉니다. 변환기는 Mermaid 블록을 이 class로 내보냅니다.
+- 다크 모드는 `<html>`의 `dark` class로 판단합니다. 스킨이 다크 모드를 다른 방식으로 표시하면 이 줄을 스킨에 맞게 고칩니다.
+- `securityLevel: "loose"`는 다이어그램 안의 HTML과 클릭 이벤트를 허용합니다. 필요 없으면 `"strict"`로 바꿔도 됩니다.
 
 ## 개발
 

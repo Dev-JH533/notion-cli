@@ -25,6 +25,7 @@
 | 글자색/배경색 `<span style>` | 미확인 | | 문단 안 글자색. 코드 블록 안의 span은 아래 항목 참고 |
 | 코드 블록 `<pre>` 안의 구문 색상 `<span style>` | 깨짐 | 2026-12-17 | 진행기 2편 발행 글의 페이지 소스. typescript 블록의 색상 span이 모두 사라지고 글자만 남음. `<pre>` 안 `<code>`의 `style`도 사라짐. Tistory가 `<pre>`에 `class="reasonml"`, `coq`, `clean` 같은 언어 이름을 붙임(자동 감지로 추정, 언어가 틀림). 1편의 html 블록에는 `class="xml"` |
 | `<pre class="typescript">` 등 언어 class 지정 | 확인됨(HTML) | 2026-12-17 | 색상 span은 빼고 언어 이름만 넣음(`HljsLanguage`, decisions/0004). 테스트 글(jh7722.tistory.com/258)의 페이지 소스에서 22개 블록 모두 넣은 class 그대로 유지(`cpp`, `csharp`, `xml`, `dockerfile`, `plaintext` 포함). 사용자 화면에서 언어별 색상 확인. 이 글에서는 `<code>`의 `style`도 남음 |
+| `<code class="language-mermaid">` | 확인됨(화면) | 2026-12-17 | Mermaid 코드 블록. 사용자 확인. 스킨에 mermaid.js 스크립트(README 사용법 4)를 넣으면 다이어그램으로 표시됨. 스크립트가 없으면 코드 글자로 보임 |
 | 이모지 | 확인됨(HTML) | 2026-12-16 | 진행기 1편 발행 글의 페이지 소스. 콜아웃 아이콘 📚, 🖼️ 유지. 화면 표시는 미확인 |
 | `display:inline-block` `<span>` 상자 | 확인됨(화면) | 2026-12-15 | 할 일 체크 상자. 빈 span을 지우지 않도록 `&nbsp;`를 넣음 |
 | 콜아웃 박스 `<div>` 배경색, `border-radius` | 확인됨(HTML) | 2026-12-16 | 진행기 1편 발행 글의 페이지 소스. 화면 표시는 미확인 |
