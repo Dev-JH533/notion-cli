@@ -114,7 +114,7 @@ DB를 도입하게 되면 먼저 `decisions/`에 결정 기록을 쓴다. 그때
 | 서비스 | Spring 없이 테스트용 생성자로 대역을 넣음 | `ImageZipServiceTest` |
 | HTTP 클라이언트 | `MockRestServiceServer`를 묶은 `RestClient.Builder` | `BlockTreeLoaderTest`, `ImageDownloaderTest` |
 | 변환 규칙 | golden 케이스(`golden/<케이스>/input.json`) | `GoldenFileTest` |
-| 순수 함수 | 일반 JUnit | `PageIdParserTest`, `SyntaxHighlighterTest` |
+| 순수 함수 | 일반 JUnit | `PageIdParserTest` |
 
 테스트 메서드 이름은 기대하는 동작을 영어 문장으로 쓴다. 예: `pageWithoutImagesIs404`.
 

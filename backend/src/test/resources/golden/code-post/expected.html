@@ -3,7 +3,7 @@
 <p>Claude Code의 <strong>기본 시스템 프롬프트를 그대로 두고, 그 끝에 지시문을 덧붙이는</strong> CLI 옵션이다.</p>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
   <div style="font-size:12px;color:#787774;margin-bottom:6px;">bash</div>
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">claude --append-system-prompt <span style="color:#669900;">&quot;모든 답변은 한국어로 하고, 코드에는 타입 힌트를 꼭 붙여줘&quot;</span></code></pre>
+  <pre class="bash" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">claude --append-system-prompt &quot;모든 답변은 한국어로 하고, 코드에는 타입 힌트를 꼭 붙여줘&quot;</code></pre>
 </div>
 <p><strong>특징</strong></p>
 <ul style="list-style-type:disc;padding-left:1.7em;margin:0.5em 0;">
@@ -43,7 +43,7 @@
 </ul>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
   <div style="font-size:12px;color:#787774;margin-bottom:6px;">bash</div>
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">claude -p <span style="color:#669900;">&quot;이 diff 리뷰해줘&quot;</span> --append-system-prompt <span style="color:#669900;">&quot;보안 이슈만 지적해줘&quot;</span></code></pre>
+  <pre class="bash" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">claude -p &quot;이 diff 리뷰해줘&quot; --append-system-prompt &quot;보안 이슈만 지적해줘&quot;</code></pre>
 </div>
 <ul style="list-style-type:disc;padding-left:1.7em;margin:0.5em 0;">
   <li>같은 지시를 매번 쓴다면 이 옵션 대신 <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">CLAUDE.md</code>에 적어 두는 편이 편하다. <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">CLAUDE.md</code>는 프로젝트나 사용자 단위로 매 세션 자동으로 불러와진다.</li>
@@ -70,10 +70,10 @@
 <p>LLM API(Claude API 등)를 호출할 때 시스템 프롬프트는 앱의 코드가 정해서 보낸다.</p>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
   <div style="font-size:12px;color:#787774;margin-bottom:6px;">python</div>
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">client.messages.<span style="color:#DD4A68;">create</span>(
-    model=<span style="color:#669900;">&quot;claude-sonnet-5-5&quot;</span>,
-    system=<span style="color:#669900;">&quot;너는 고객지원 상담원이다. ...&quot;</span>,   <span style="color:#708090;"># ← 개발자가 정함</span>
-    messages=[{<span style="color:#669900;">&quot;role&quot;</span>: <span style="color:#669900;">&quot;user&quot;</span>, <span style="color:#669900;">&quot;content&quot;</span>: <span style="color:#669900;">&quot;환불하고 싶어요&quot;</span>}]  <span style="color:#708090;"># ← 사용자 입력</span>
+  <pre class="python" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">client.messages.create(
+    model=&quot;claude-sonnet-5-5&quot;,
+    system=&quot;너는 고객지원 상담원이다. ...&quot;,   # ← 개발자가 정함
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;환불하고 싶어요&quot;}]  # ← 사용자 입력
 )</code></pre>
 </div>
 <p>최종 사용자는 보통 <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">messages</code> 쪽만 채울 수 있고 <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">system</code>에는 손댈 수 없다. 사용자가 시스템 프롬프트에 무언가를 추가하게 하려면 개발자가 그런 기능을 따로 만들어야 한다.</p>
@@ -173,7 +173,7 @@
 </ul>
 <p>모노레포의 <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">backend/services/payment/</code>에서 Claude를 실행한 경우:</p>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">backend/CLAUDE.md            ← 전사 공통 규칙 (먼저)
+  <pre class="plaintext" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">backend/CLAUDE.md            ← 전사 공통 규칙 (먼저)
   └ services/CLAUDE.md       ← 마이크로서비스 패턴
       └ payment/CLAUDE.md    ← 결제 도메인 특화 (마지막, 가장 가까운 룰)</code></pre>
 </div>
@@ -186,10 +186,10 @@
 </ul>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
   <div style="font-size:12px;color:#787774;margin-bottom:6px;">json</div>
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
-  <span style="color:#990055;">&quot;claudeMdExcludes&quot;</span>: [
-    <span style="color:#669900;">&quot;**/services/auth/CLAUDE.md&quot;</span>,
-    <span style="color:#669900;">&quot;**/services/notification/CLAUDE.md&quot;</span>
+  <pre class="json" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
+  &quot;claudeMdExcludes&quot;: [
+    &quot;**/services/auth/CLAUDE.md&quot;,
+    &quot;**/services/notification/CLAUDE.md&quot;
   ]
 }</code></pre>
 </div>
@@ -368,7 +368,7 @@
 <p>메인테이너끼리 남길 메모는 블록 단위 HTML 주석으로 적는다. 이 블록은 Claude 컨텍스트에 들어가기 전에 잘려 나가서 토큰을 쓰지 않는다.</p>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
   <div style="font-size:12px;color:#787774;margin-bottom:6px;">markdown</div>
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">&lt;!-- 이 파트는 다음 분기에 정리 예정 --&gt;
+  <pre class="markdown" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">&lt;!-- 이 파트는 다음 분기에 정리 예정 --&gt;
 &lt;!-- 2026-Q2: payment 도메인 룰 분리 검토 --&gt;</code></pre>
 </div>
 <p>적기 좋은 내용:</p>
@@ -428,7 +428,7 @@
 <p><strong>주의</strong>: Managed는 회사 IT가 보안 정책을 강제하는 층이다. 사용자도, CLI 인자도 덮어쓸 수 없다.</p>
 <h4>2. 우선순위</h4>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">1. Managed   ← 회사 IT 정책. 무조건 최상위
+  <pre class="plaintext" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">1. Managed   ← 회사 IT 정책. 무조건 최상위
 2. CLI 인자  ← 임시 세션 오버라이드 (--permission-mode plan 등)
 3. Local     ← 이 레포의 내 머신
 4. Project   ← 팀 공유
@@ -449,26 +449,26 @@
 <p>빌드와 테스트는 자동 허용, 비밀 파일과 네트워크 명령은 차단, 위험한 건 묻고 진행.</p>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
   <div style="font-size:12px;color:#787774;margin-bottom:6px;">json</div>
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
-  <span style="color:#990055;">&quot;$schema&quot;</span>: <span style="color:#669900;">&quot;https://json.schemastore.org/claude-code-settings.json&quot;</span>,
-  <span style="color:#990055;">&quot;permissions&quot;</span>: {
-    <span style="color:#990055;">&quot;allow&quot;</span>: [
-      <span style="color:#669900;">&quot;Bash(npm run lint)&quot;</span>,
-      <span style="color:#669900;">&quot;Bash(npm run test *)&quot;</span>,
-      <span style="color:#669900;">&quot;Bash(git diff *)&quot;</span>,
-      <span style="color:#669900;">&quot;Bash(git status)&quot;</span>,
-      <span style="color:#669900;">&quot;Read(./docs/**)&quot;</span>
+  <pre class="json" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
+  &quot;$schema&quot;: &quot;https://json.schemastore.org/claude-code-settings.json&quot;,
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [
+      &quot;Bash(npm run lint)&quot;,
+      &quot;Bash(npm run test *)&quot;,
+      &quot;Bash(git diff *)&quot;,
+      &quot;Bash(git status)&quot;,
+      &quot;Read(./docs/**)&quot;
     ],
-    <span style="color:#990055;">&quot;deny&quot;</span>: [
-      <span style="color:#669900;">&quot;Bash(curl *)&quot;</span>,
-      <span style="color:#669900;">&quot;Bash(wget *)&quot;</span>,
-      <span style="color:#669900;">&quot;Read(./.env)&quot;</span>,
-      <span style="color:#669900;">&quot;Read(./.env.*)&quot;</span>,
-      <span style="color:#669900;">&quot;Read(./secrets/**)&quot;</span>
+    &quot;deny&quot;: [
+      &quot;Bash(curl *)&quot;,
+      &quot;Bash(wget *)&quot;,
+      &quot;Read(./.env)&quot;,
+      &quot;Read(./.env.*)&quot;,
+      &quot;Read(./secrets/**)&quot;
     ],
-    <span style="color:#990055;">&quot;ask&quot;</span>: [
-      <span style="color:#669900;">&quot;Bash(git push *)&quot;</span>,
-      <span style="color:#669900;">&quot;Bash(npm publish *)&quot;</span>
+    &quot;ask&quot;: [
+      &quot;Bash(git push *)&quot;,
+      &quot;Bash(npm publish *)&quot;
     ]
   }
 }</code></pre>
@@ -524,19 +524,19 @@
 <h4>6. User settings: 어디서든 따라오는 개인 설정</h4>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
   <div style="font-size:12px;color:#787774;margin-bottom:6px;">json</div>
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
-  <span style="color:#990055;">&quot;$schema&quot;</span>: <span style="color:#669900;">&quot;https://json.schemastore.org/claude-code-settings.json&quot;</span>,
-  <span style="color:#990055;">&quot;permissions&quot;</span>: {
-    <span style="color:#990055;">&quot;defaultMode&quot;</span>: <span style="color:#669900;">&quot;acceptEdits&quot;</span>,
-    <span style="color:#990055;">&quot;allow&quot;</span>: [
-      <span style="color:#669900;">&quot;Bash(ls *)&quot;</span>,
-      <span style="color:#669900;">&quot;Bash(pwd)&quot;</span>,
-      <span style="color:#669900;">&quot;Bash(git log *)&quot;</span>,
-      <span style="color:#669900;">&quot;Read(~/dotfiles/**)&quot;</span>
+  <pre class="json" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">{
+  &quot;$schema&quot;: &quot;https://json.schemastore.org/claude-code-settings.json&quot;,
+  &quot;permissions&quot;: {
+    &quot;defaultMode&quot;: &quot;acceptEdits&quot;,
+    &quot;allow&quot;: [
+      &quot;Bash(ls *)&quot;,
+      &quot;Bash(pwd)&quot;,
+      &quot;Bash(git log *)&quot;,
+      &quot;Read(~/dotfiles/**)&quot;
     ],
-    <span style="color:#990055;">&quot;additionalDirectories&quot;</span>: [
-      <span style="color:#669900;">&quot;~/notes/&quot;</span>,
-      <span style="color:#669900;">&quot;~/scratch/&quot;</span>
+    &quot;additionalDirectories&quot;: [
+      &quot;~/notes/&quot;,
+      &quot;~/scratch/&quot;
     ]
   }
 }</code></pre>
@@ -581,7 +581,7 @@
 <blockquote style="border-left:3px solid #37352F;padding:0.2em 0 0.2em 0.9em;margin:1em 0;">&quot;더 좁고 구체적인 쪽이 이긴다&quot; 의미가 전역 설정을 기본으로 사용하되, 특정 범위에서 재정의(Override)한 설정이 있다면 해당 값을 사용한다는 개념으로 이해해도 될까?</blockquote>
 <p>그렇게 이해하면 된다. User 설정을 기본으로 깔고, Project나 Local에서 같은 키를 다시 정하면 그 값을 쓴다. CSS나 Spring <code style="background:rgba(135,131,120,0.15);color:#EB5757;border-radius:4px;padding:0.2em 0.4em;font-size:85%;">application.yml</code> 프로파일 오버라이드와 같은 개념이다.</p>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">User:    &quot;defaultMode&quot;: &quot;acceptEdits&quot;
+  <pre class="plaintext" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">User:    &quot;defaultMode&quot;: &quot;acceptEdits&quot;
 Project: &quot;defaultMode&quot;: &quot;plan&quot;
 → 이 프로젝트에서는 plan 모드로 시작</code></pre>
 </div>
@@ -800,7 +800,7 @@ Project: &quot;defaultMode&quot;: &quot;plan&quot;
 <h4>5. 압축이 실패할 때: thrashing</h4>
 <p>큰 파일이나 도구 실행 결과가 압축 직후 컨텍스트를 다시 채우는 상태다. 요약은 성공했지만 같은 큰 내용이 바로 다시 들어온다. 이런 일이 몇 번 반복되면 Claude Code는 auto-compaction을 멈추고 아래 오류를 보여 준다. 몇 번에서 멈추는지는 문서에 나와 있지 않다.</p>
 <div style="background:#F7F6F3;border-radius:4px;padding:12px 16px;margin:1em 0;">
-  <pre style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">Autocompact is thrashing: the context refilled to the limit...</code></pre>
+  <pre class="plaintext" style="margin:0;padding:0;border:0;background:transparent;overflow-x:auto;white-space:pre;line-height:1.5;font-size:85%;color:#37352F;font-family:SFMono-Regular,Menlo,Consolas,monospace;"><code style="background:transparent;padding:0;color:inherit;font-size:inherit;font-family:inherit;">Autocompact is thrashing: the context refilled to the limit...</code></pre>
 </div>
 <p><strong>자주 생기는 경우</strong></p>
 <ul style="list-style-type:disc;padding-left:1.7em;margin:0.5em 0;">

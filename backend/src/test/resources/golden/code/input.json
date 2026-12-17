@@ -185,5 +185,35 @@
         }
       ]
     }
+  },
+  {
+    "id": "c10",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "typescript",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "const ordered = [...images].sort((a, b) => a.index - b.index)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c11",
+    "type": "code",
+    "has_children": false,
+    "code": {
+      "language": "mermaid",
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "graph LR\n  A --> B"
+        }
+      ]
+    }
   }
 ]

@@ -6,7 +6,7 @@ import dev.notioncli.convert.BlockRenderer;
 import dev.notioncli.convert.Html;
 import dev.notioncli.convert.RenderContext;
 import dev.notioncli.convert.RichTextRenderer;
-import dev.notioncli.convert.highlight.SyntaxHighlighter;
+import dev.notioncli.convert.highlight.HljsLanguage;
 import dev.notioncli.convert.style.StyleTheme;
 import dev.notioncli.notion.model.Block;
 
@@ -15,8 +15,9 @@ import dev.notioncli.notion.model.Block;
  *
  * <p>
  * 코드는 글자 서식 없이 텍스트로만 옮긴다. 줄바꿈과 공백은 {@code <pre>}가 그대로 보여 준다. 언어 이름은 상자 위쪽에 작게 표시하고,
- * "plain text"면 표시하지 않는다. Java, JavaScript/TypeScript, JSON, Python, SQL, Bash는
- * {@link SyntaxHighlighter}로 색을 입힌다.
+ * "plain text"면 표시하지 않는다. 구문 색상은 직접 입히지 않는다. {@code <pre>}에 highlight.js 언어
+ * 이름({@link HljsLanguage})을 class로 넣어 Tistory 스킨의 highlight.js가 맞는 언어로 칠하게
+ * 한다(docs/decisions/0004).
  */
 public final class CodeRenderer implements BlockRenderer {
 
@@ -38,12 +39,14 @@ public final class CodeRenderer implements BlockRenderer {
 				.append(Html.escape(language))
 				.append("</div>");
 		}
-		sb.append("<pre")
+		sb.append("<pre class=\"")
+			.append(HljsLanguage.of(language))
+			.append("\"")
 			.append(Html.styleAttr(StyleTheme.CODE_PRE))
 			.append("><code")
 			.append(Html.styleAttr(StyleTheme.CODE_TEXT))
 			.append(">")
-			.append(SyntaxHighlighter.highlight(RichTextRenderer.plain(block.richText()), language))
+			.append(Html.escape(RichTextRenderer.plain(block.richText())))
 			.append("</code></pre>");
 		if (!block.caption().isEmpty()) {
 			sb.append("<div")

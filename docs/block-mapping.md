@@ -17,7 +17,7 @@
 | `toggle` | `<details><summary>` | ✅ | 토글 제목과 같은 형식. 글자색은 `<summary>`에. 하위 블록은 `<details>` 안 |
 | `quote` | `<blockquote>` | ✅ | 왼쪽 세로선 인라인 스타일. 하위 블록은 인용 안 |
 | `callout` | 아이콘 + 배경색 `<div>` | ✅ | 아이콘은 이모지만 표시(파일·외부 아이콘은 생략). default 색은 회색 배경, 글자색이면 테두리 + 글자색. 하위 블록은 박스 안 |
-| `code` | 회색 상자 `<div>` + `<pre><code>` | ✅ | 언어 이름을 위에 표시(plain text는 생략). 캡션은 아래. Java, JavaScript/TypeScript, JSON, Python, SQL, Bash는 구문 색상 강조(decisions/0004). 코드 안 글자 서식은 무시 |
+| `code` | 회색 상자 `<div>` + `<pre><code>` | ✅ | 언어 이름을 위에 표시(plain text는 생략). 캡션은 아래. 구문 색상은 직접 입히지 않고 `<pre class>`에 highlight.js 언어 이름을 넣음(대응 없으면 `plaintext`). 색은 Tistory 스킨의 highlight.js가 칠함(decisions/0004). 코드 안 글자 서식은 무시 |
 | `table` | `<table>` | ✅ | `table_row`는 표 안에서 함께 처리. 머리 행/열은 `<th>`. 가로 스크롤 div로 감쌈. 병합 셀은 경고 후 병합 없이 변환 |
 | `column_list`, `column` | flex `<div>` | ⬜ | 모바일 줄바꿈 |
 | `bookmark`, `link_preview` | 링크 카드 `<a>` | ✅ | 테두리 박스에 🔗 + URL 링크 + 캡션. 링크는 새 탭으로 열림(`target="_blank"`). API가 주는 URL과 캡션만 쓰고 사이트 제목은 가져오지 않음. URL이 없으면 경고 후 건너뜀 |
