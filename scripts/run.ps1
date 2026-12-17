@@ -13,7 +13,8 @@ $BackendPort = 8080
 $FrontendPort = 3000
 $FrontendUrl = "http://localhost:$FrontendPort"
 $MinJava = 21
-$MinNode = 20
+# Nuxt 4.7의 engines 범위(^22.22.3 || ^24.15.0 || >=26)를 따른다. 23, 25 같은 홀수 버전은 범위 밖이다.
+$NodeRequirement = '22.22.3 이상(22), 24.15.0 이상(24), 26 이상'
 $WaitSeconds = 120
 # 2번으로 실행한 프로세스의 명령줄에 넣는 표식. 3번은 이 표식이 있는 프로세스만 종료한다.
 $RoleMark = 'NOTION_CLI_ROLE'
@@ -114,16 +115,26 @@ function Test-Java {
   else { Write-Fail "Java ${major} 버전은 낮습니다. JDK $MinJava 이상이 필요합니다." }
 }
 
+function Test-NodeVersionSupported([version]$v) {
+  switch ($v.Major) {
+    22 { return $v -ge [version]'22.22.3' }
+    24 { return $v -ge [version]'24.15.0' }
+    default { return $v.Major -ge 26 }
+  }
+}
+
 function Test-Node {
   if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-    Write-Fail "node를 찾을 수 없습니다. Node.js $MinNode 이상을 설치하세요."
+    Write-Fail "node를 찾을 수 없습니다. Node.js $NodeRequirement 버전을 설치하세요."
     return
   }
   $version = (& node -v) -join ''
-  $major = 0
-  if ($version -match '^v(\d+)') { $major = [int]$Matches[1] }
-  if ($major -ge $MinNode) { Write-Ok "Node.js $version" }
-  else { Write-Fail "Node.js $version 버전은 낮습니다. $MinNode 이상이 필요합니다." }
+  if ($version -notmatch '^v(\d+\.\d+\.\d+)') {
+    Write-Fail "node 버전을 알 수 없습니다: $version"
+    return
+  }
+  if (Test-NodeVersionSupported ([version]$Matches[1])) { Write-Ok "Node.js $version" }
+  else { Write-Fail "Node.js $version 버전은 쓸 수 없습니다. $NodeRequirement 버전이 필요합니다." }
   if (Get-Command npm -ErrorAction SilentlyContinue) { Write-Ok 'npm 있음' }
   else { Write-Fail 'npm을 찾을 수 없습니다.' }
 }
