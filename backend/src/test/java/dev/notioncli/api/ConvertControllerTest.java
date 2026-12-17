@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import dev.notioncli.app.ConvertService;
 import dev.notioncli.app.ImageZipService;
 import dev.notioncli.app.NoImagesException;
+import dev.notioncli.notion.NotionApiException;
 
 @WebMvcTest(ConvertController.class)
 class ConvertControllerTest {
@@ -59,6 +60,16 @@ class ConvertControllerTest {
 			.willThrow(new IllegalArgumentException("URL에서 노션 페이지 ID를 찾지 못했습니다: nope"));
 
 		this.mvc.perform(get("/api/pages/{id}/images.zip", "nope")).andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void notionConnectionFailureIs502WithDetail() throws Exception {
+		given(this.imageZipService.create(PAGE_ID))
+			.willThrow(new NotionApiException(0, "Notion에 연결하지 못했습니다. 인터넷 연결을 확인하세요."));
+
+		this.mvc.perform(get("/api/pages/{id}/images.zip", PAGE_ID))
+			.andExpect(status().isBadGateway())
+			.andExpect(jsonPath("$.detail").value("Notion에 연결하지 못했습니다. 인터넷 연결을 확인하세요."));
 	}
 
 }

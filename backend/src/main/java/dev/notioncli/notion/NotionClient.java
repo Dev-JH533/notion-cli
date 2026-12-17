@@ -9,9 +9,11 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.util.UriBuilder;
 
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -20,11 +22,18 @@ import tools.jackson.databind.json.JsonMapper;
  *
  * <p>
  * 429(rate limit) 응답은 Retry-After만큼 기다린 뒤 최대 {@value #MAX_RETRIES}번 다시 시도한다.
+ *
+ * <p>
+ * 실패는 모두 {@link NotionApiException}으로 바꾼다. 오류 응답은 Notion이 준 상태 코드를, 연결 실패와 응답 해석 실패는 0을
+ * status로 쓴다. 메시지는 화면에 그대로 뜨므로 Notion 응답 원문을 넣지 않는다(docs/backend-conventions.md 예외 처리
+ * 3번).
  */
 @Component
 public class NotionClient {
 
 	static final int MAX_RETRIES = 3;
+
+	private static final String UNREADABLE_RESPONSE = "Notion 응답을 읽지 못했습니다. 잠시 뒤 다시 시도하세요.";
 
 	private final NotionProperties properties;
 
@@ -76,21 +85,38 @@ public class NotionClient {
 			throw new NotionApiException(0, "NOTION_TOKEN이 설정되지 않았습니다. 루트 .env.example을 참고하세요.");
 		}
 		for (int attempt = 0;; attempt++) {
+			String body;
 			try {
-				String body = restClient.get()
+				body = restClient.get()
 					.uri(uriFunction)
 					.header(HttpHeaders.AUTHORIZATION, "Bearer " + properties.token())
 					.retrieve()
 					.body(String.class);
-				return jsonMapper.readTree(body);
 			}
 			catch (RestClientResponseException e) {
 				if (e.getStatusCode().isSameCodeAs(HttpStatusCode.valueOf(429)) && attempt < MAX_RETRIES) {
 					sleep(retryAfter(e));
 					continue;
 				}
-				throw new NotionApiException(e.getStatusCode().value(), describe(e));
+				throw new NotionApiException(e.getStatusCode().value(), describe(e.getStatusCode().value()));
 			}
+			catch (RestClientException e) {
+				// 연결 거부, 시간 초과, DNS 실패처럼 응답을 받지 못한 경우
+				throw new NotionApiException(0, "Notion에 연결하지 못했습니다. 인터넷 연결을 확인하세요.");
+			}
+			return parse(body);
+		}
+	}
+
+	private JsonNode parse(String body) {
+		if (body == null || body.isBlank()) {
+			throw new NotionApiException(0, UNREADABLE_RESPONSE);
+		}
+		try {
+			return jsonMapper.readTree(body);
+		}
+		catch (JacksonException e) {
+			throw new NotionApiException(0, UNREADABLE_RESPONSE);
 		}
 	}
 
@@ -104,11 +130,14 @@ public class NotionClient {
 		}
 	}
 
-	private static String describe(RestClientResponseException e) {
-		return switch (e.getStatusCode().value()) {
+	private static String describe(int status) {
+		return switch (status) {
 			case 401 -> "Notion 토큰이 올바르지 않습니다.";
+			case 403 -> "integration에 이 페이지를 읽을 권한이 없습니다. 연결 설정의 콘텐츠 읽기 권한을 확인하세요.";
 			case 404 -> "페이지를 찾지 못했습니다. 페이지가 integration에 공유되어 있는지 확인하세요.";
-			default -> "Notion API 오류 " + e.getStatusCode().value() + ": " + e.getResponseBodyAsString();
+			case 429 -> "Notion 요청이 너무 많아 거절되었습니다. 잠시 뒤 다시 시도하세요.";
+			default -> (status >= 500) ? "Notion 서버에 문제가 있습니다 (HTTP " + status + "). 잠시 뒤 다시 시도하세요."
+					: "Notion API가 요청을 거절했습니다 (HTTP " + status + ").";
 		};
 	}
 

@@ -20,7 +20,7 @@
 | 화면 스타일 검사 | `frontend/tests/styleConventions.test.ts` | 컴포넌트와 `main.css` 클래스가 색, 모서리, 그림자 값을 직접 쓰지 않고 `:root` 변수를 쓰는지, 컴포넌트 `<style>`이 `scoped`인지 |
 | 백엔드 작성 관례 | `docs/backend-conventions.md` | 새 코드 위치, 계층별 책임, 예외 처리, 주입, 추상화, 이름, 테스트 방식. 자동 검사가 없는 규칙도 여기에 적는다 |
 | 문서 일치 테스트 | `backend/.../DocsConsistencyTest` | `block-mapping.md` ✅ 목록과 등록된 renderer가 같은지, 모든 renderer에 golden 케이스가 있는지 |
-| 조회 로직 테스트 | `backend/.../BlockTreeLoaderTest` | 페이지네이션, 하위 블록 재귀, 동기화 블록, 429 재시도, 오류 메시지 |
+| 조회 로직 테스트 | `backend/.../BlockTreeLoaderTest` | 페이지네이션, 하위 블록 재귀, 동기화 블록, 429 재시도, 오류 메시지(응답 원문을 넣지 않음), 연결 실패와 응답 해석 실패 |
 | 이미지 zip 테스트 | `backend/.../image/*Test`, `ImageZipServiceTest`, `ConvertControllerTest` | 토큰 없이 다운로드, 만료·오류 처리, zip 항목 순서와 누락 목록, 같은 입력 → 같은 zip, SVG → PNG 변환과 한글 글꼴, 응답 헤더와 404/400 |
 | fixture 정리 테스트 | `backend/.../FixtureSanitizerTest` | 작성자, ID, 만료 URL이 지워지는지 |
 | 프런트 로직 테스트 | `frontend/tests/` (Vitest) | 변환 요청과 오류 메시지, 편집 상태(수정됨, 되돌리기), 미리보기 지연 반영, 소스 위치 ↔ 미리보기 요소 연결과 스크롤 위치, 클립보드 복사, 너비 조절, 이미지 zip 받기(파일 이름, 오류 메시지, 중복 요청), 이미지 넣기 |

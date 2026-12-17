@@ -1,13 +1,16 @@
 package dev.notioncli.notion;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withException;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
+import java.net.ConnectException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -136,6 +139,41 @@ class BlockTreeLoaderTest {
 
 		assertEquals(404, e.status());
 		assertTrue(e.getMessage().contains("공유"), e.getMessage());
+	}
+
+	@Test
+	void serverErrorMessageDoesNotExposeResponseBody() {
+		this.server.expect(requestTo(children("root", null)))
+			.andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR).body("{\"message\":\"internal secret detail\"}")
+				.contentType(MediaType.APPLICATION_JSON));
+
+		NotionApiException e = assertThrows(NotionApiException.class, () -> this.loader.load("root"));
+
+		assertEquals(500, e.status());
+		assertTrue(e.getMessage().contains("HTTP 500"), e.getMessage());
+		assertFalse(e.getMessage().contains("secret"), e.getMessage());
+	}
+
+	@Test
+	void connectionFailureBecomesNotionApiException() {
+		this.server.expect(requestTo(children("root", null)))
+			.andRespond(withException(new ConnectException("Connection refused")));
+
+		NotionApiException e = assertThrows(NotionApiException.class, () -> this.loader.load("root"));
+
+		assertEquals(0, e.status());
+		assertTrue(e.getMessage().contains("연결하지 못했습니다"), e.getMessage());
+	}
+
+	@Test
+	void unreadableResponseBecomesNotionApiException() {
+		this.server.expect(requestTo(children("root", null)))
+			.andRespond(withSuccess("<html>not json", MediaType.TEXT_HTML));
+
+		NotionApiException e = assertThrows(NotionApiException.class, () -> this.loader.load("root"));
+
+		assertEquals(0, e.status());
+		assertTrue(e.getMessage().contains("응답을 읽지 못했습니다"), e.getMessage());
 	}
 
 	@Test

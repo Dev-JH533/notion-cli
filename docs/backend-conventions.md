@@ -59,7 +59,7 @@
 | `IllegalArgumentException` | 400 | 입력 URL 형식 오류 (`PageIdParser`) |
 | `NoImagesException` | 404 | zip을 요청했는데 이미지가 없음 |
 | `NotionApiException` 401, 404 | 같은 코드 | 토큰 오류, 페이지 미공유 |
-| `NotionApiException` 그 밖 | 502 | Notion 장애, 연결 실패, 토큰 미설정 |
+| `NotionApiException` 그 밖 | 502 | Notion 장애, 연결 실패, 응답 해석 실패, 토큰 미설정 |
 
 ### 아직 맞추지 못한 부분
 
