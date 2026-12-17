@@ -8,12 +8,16 @@
 
 ![HTML 편집기와 미리보기](docs/images/editor-preview.png)
 
+<br>
+
 ## 만든 이유
 
 - Tistory 글쓰기 Open API는 2024년 2월에 종료되어 자동 게시가 되지 않습니다. 그래서 변환한 HTML을 사람이 복사해 붙여넣는 방식을 씁니다.
 - Tistory 스킨 CSS에 기대지 않도록 스타일은 모두 인라인으로 넣습니다.
 - 노션 이미지 주소는 1시간 뒤 만료됩니다. 그래서 본문에는 번호가 적힌 자리표시 박스를 넣고, 이미지 파일은 같은 번호를 붙여 zip으로 내려받습니다.
 - Tistory에 이미지를 올린 뒤 HTML을 다시 붙여넣으면, 올린 순서대로 이미지 줄을 박스 자리에 넣어 줍니다.
+
+<br>
 
 ## 주요 기능
 
@@ -24,6 +28,8 @@
 | 경고 | 변환하지 못한 블록이나 내용이 빈 동기화 블록을 화면에 알립니다. |
 | 이미지 zip | 본문 박스와 같은 번호를 붙인 이미지 파일을 zip으로 받습니다. SVG는 PNG로 바꿉니다. |
 | 이미지 넣기 | Tistory에 올린 뒤 생긴 이미지 줄을 올린 순서대로 박스 자리에 넣습니다. 크기는 원본 비율에 맞춰 픽셀 값으로 정합니다. |
+
+<br>
 
 ## 기술 스택
 
@@ -36,6 +42,8 @@
 | 코드 품질 | spring-javaformat, ESLint(@nuxt/eslint), vue-tsc |
 | AI 개발 도구 | Claude Code (CLAUDE.md, hook으로 자동 검증) |
 
+<br>
+
 ## 지원하는 노션 블록
 
 문단, 제목(h1~h3), 구분선, 글머리 기호 목록, 번호 목록, 할 일 목록, 토글, 콜아웃, 표, 인용, 코드 블록, 북마크(링크 카드), 동기화 블록, 이미지(자리표시)를 변환합니다.
@@ -43,6 +51,8 @@
 코드 블록에는 언어 이름만 넣습니다. 발행 글의 구문 색상은 블로그에 있는 highlight.js가 그 언어에 맞게 칠합니다. highlight.js는 Tistory 플러그인이나 스킨에 들어 있을 수 있습니다. 둘 다 없으면 코드는 색 없이 보입니다. 앱 미리보기에서는 색이 없습니다.
 Mermaid 코드 블록은 `<code class="language-mermaid">`로 내보냅니다. 다이어그램으로 보려면 Tistory 스킨에 mermaid.js를 추가해야 합니다. 추가하지 않으면 코드 글자로 보입니다. 방법은 [사용법 4](#4-mermaid-다이어그램-표시-스킨-설정)에 있습니다.
 지원하지 않는 블록은 화면에 경고로 표시합니다. 블록별 상태는 [`docs/block-mapping.md`](docs/block-mapping.md)에 있습니다.
+
+<br>
 
 ## 시작하기
 
@@ -121,6 +131,8 @@ Windows에서는 저장소 루트의 `run.bat`을 실행하고 번호를 고릅�
 cd backend && ./gradlew bootRun     # http://localhost:8080
 cd frontend && npm install && npm run dev   # http://localhost:3000
 ```
+
+<br>
 
 ## 사용법
 
@@ -235,6 +247,8 @@ zip에서 빠진 이미지가 있으면 그 뒤 번호가 하나씩 어긋납니
 - 스크립트는 `pre code.language-mermaid`를 찾아 다이어그램으로 바꿉니다. 변환기는 Mermaid 블록을 이 class로 내보냅니다.
 - 다크 모드는 `<html>`의 `dark` class로 판단합니다. 스킨이 다크 모드를 다른 방식으로 표시하면 이 줄을 스킨에 맞게 고칩니다.
 - `securityLevel: "loose"`는 다이어그램 안의 HTML과 클릭 이벤트를 허용합니다. 필요 없으면 `"strict"`로 바꿔도 됩니다.
+
+<br>
 
 ## 개발
 
