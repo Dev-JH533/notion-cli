@@ -23,7 +23,7 @@
 | 조회 로직 테스트 | `backend/.../BlockTreeLoaderTest` | 페이지네이션, 하위 블록 재귀, 동기화 블록, 429 재시도, 오류 메시지(응답 원문을 넣지 않음), 연결 실패와 응답 해석 실패 |
 | 이미지 zip 테스트 | `backend/.../image/*Test`, `ImageZipServiceTest`, `ConvertControllerTest` | 토큰 없이 다운로드, 만료·오류 처리, zip 항목 순서와 누락 목록, 같은 입력 → 같은 zip, SVG → PNG 변환과 한글 글꼴, 응답 헤더와 404/400 |
 | fixture 정리 테스트 | `backend/.../FixtureSanitizerTest` | 작성자, ID, 만료 URL이 지워지는지 |
-| 프런트 로직 테스트 | `frontend/tests/` (Vitest) | 변환 요청과 오류 메시지, 편집 상태(수정됨, 되돌리기), 미리보기 지연 반영, 소스 위치 ↔ 미리보기 요소 연결과 스크롤 위치, 클립보드 복사, 너비 조절, 이미지 zip 받기(파일 이름, 오류 메시지, 중복 요청), 이미지 넣기 |
+| 프런트 로직 테스트 | `frontend/tests/` (Vitest) | 변환 요청과 오류 메시지, 편집 상태(수정됨, 되돌리기), 미리보기 지연 반영, 소스 위치 ↔ 미리보기 요소 연결(입력 중·드래그 선택이면 무시)과 스크롤 위치, 창 닫기 경고, 클립보드 복사, 너비 조절, 이미지 zip 받기(파일 이름, 오류 메시지, 중복 요청), 이미지 넣기 |
 | hook 판정 테스트 | `.claude/hooks/guard-secrets.test.js` | 차단 hook이 막을 것만 막는지 |
 | fixture 도구 | `./gradlew captureFixture` | 실제 노션 페이지를 정리된 golden 입력으로 저장 |
 | 포맷/린트 | spring-javaformat, ESLint | 코드 스타일을 도구가 강제. 경고도 실패로 처리 |

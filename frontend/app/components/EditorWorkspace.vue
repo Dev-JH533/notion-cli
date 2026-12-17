@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { usePreviewSync } from '~/composables/usePreviewSync'
 import { useSplitPane } from '~/composables/useSplitPane'
-import { findElementAt, indexHtml, SOURCE_ATTR, sourceStartOf } from '~/utils/htmlSourceMap'
+import { SOURCE_ATTR } from '~/utils/htmlSourceMap'
 import { scrollTopToReveal } from '~/utils/previewScroll'
 
 /** HTML 편집기와 미리보기. 편집기 커서가 있는 요소를 미리보기에서 강조하고, 미리보기를 클릭하면 편집기의 해당 위치로 간다. */
@@ -13,14 +14,8 @@ const props = defineProps<{
 // 편집기와 미리보기 사이 막대를 끌어 너비를 조절한다.
 const { container, ratio, dragging, columns, startDrag, nudge, reset } = useSplitPane()
 
-// 편집기 커서 위치 → 미리보기 요소 강조
-const selection = ref<{ from: number, to: number } | null>(null)
-const sourceIndex = computed(() => indexHtml(props.previewHtml))
-// 입력 중에는 소스와 미리보기가 잠시 다르므로, 미리보기가 따라잡은 뒤에만 위치를 계산한다.
-const activeId = computed(() => {
-  if (!selection.value || draft.value !== props.previewHtml) return null
-  return findElementAt(sourceIndex.value, selection.value.from, selection.value.to)?.id ?? null
-})
+// 편집기 커서 위치 ↔ 미리보기 요소. 언제 강조하고 언제 무시할지는 usePreviewSync가 정한다.
+const { selection, sourceIndex, activeId, sourceStartForClick } = usePreviewSync(draft, () => props.previewHtml)
 const previewEl = ref<HTMLElement | null>(null)
 
 function highlight(id: number | null) {
@@ -45,9 +40,7 @@ function onPreviewClick(event: MouseEvent) {
   if (!target || !previewEl.value?.contains(target)) return
   // 미리보기 안의 링크로 이동하지 않는다.
   if (target.closest('a')) event.preventDefault()
-  // 글자를 드래그해 선택한 경우와, 입력 중이라 미리보기가 소스와 다른 경우는 위치가 맞지 않으므로 무시한다.
-  if (!window.getSelection()?.isCollapsed || draft.value !== props.previewHtml) return
-  const pos = sourceStartOf(sourceIndex.value, target.getAttribute(SOURCE_ATTR))
+  const pos = sourceStartForClick(target.getAttribute(SOURCE_ATTR), window.getSelection()?.isCollapsed ?? true)
   if (pos !== null) editor.value?.revealAt(pos)
 }
 </script>

@@ -50,11 +50,11 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 
 | 위치 | 역할 |
 |---|---|
-| `app.vue` | 화면 전체 배치. 변환 결과와 편집 중인 HTML(draft)을 가지고 아래 컴포넌트에 나눠 준다. 새 변환·되돌리기 확인 창, 창 닫기 경고 |
+| `app.vue` | 화면 전체 배치. 변환 결과와 편집 중인 HTML(draft)을 가지고 아래 컴포넌트에 나눠 준다. 새 변환·되돌리기 확인 창, 창 닫기 경고(`useLeaveGuard`) |
 | `components/AppTopbar.vue` | 상단 바: 로고, 노션 URL 입력, 변환 버튼 |
 | `components/EmptyGuide.vue` | 변환 전 첫 화면: 사용 순서, 노션 링크 복사 방법 |
 | `components/DocBar.vue` | 결과 상단: 제목, 수정·경고 배지, 되돌리기, 복사 |
-| `components/EditorWorkspace.vue` | 편집기와 미리보기, 너비 조절 막대, 커서 위치 → 미리보기 요소 강조, 미리보기 클릭 → 편집기 커서 이동 |
+| `components/EditorWorkspace.vue` | 편집기와 미리보기, 너비 조절 막대, 커서 위치 → 미리보기 요소 강조, 미리보기 클릭 → 편집기 커서 이동. 판단은 `usePreviewSync`, 컴포넌트는 DOM 찾기와 스크롤만 |
 | `components/HtmlEditor.vue` | CodeMirror 6 HTML 편집기 (v-model). 커서 위치를 알리고(`selection`), `revealAt(pos)`로 커서를 옮김 |
 | `components/ImagePanel.vue` | 이미지 목록, zip 받기, Tistory 이미지 넣기. 자기 상태(`useImageZip`, `useImageInsert`)를 가진다 |
 | `assets/css/main.css` | 공통 스타일: 색·모서리·그림자 변수(`:root`), 기본 글꼴, `.card`, `.btn`, `.badge`, `.banner`, `.input`, `.spinner`, `kbd`. `nuxt.config.ts`의 `css`로 전역 등록 |
@@ -63,6 +63,8 @@ Notion API나 Spring 없이 JSON fixture만으로 빠르게 검증할 수 있어
 | `composables/useDebounced.ts` | 입력이 멈춘 뒤 미리보기에 반영 (250ms) |
 | `composables/useClipboardCopy.ts` | 클립보드 복사, 복사됨 표시, 실패 안내 |
 | `composables/useSplitPane.ts` | 편집기와 미리보기 너비 비율, 끌기·키보드 조절, 비율 기억 |
+| `composables/usePreviewSync.ts` | 편집기 커서 → 강조할 미리보기 요소, 미리보기 클릭 → 옮길 커서 위치. 입력 중이거나 글자를 드래그한 경우는 무시 |
+| `composables/useLeaveGuard.ts` | 수정한 상태에서 탭을 닫거나 새로고침하면 브라우저 확인 창(`beforeunload`) |
 | `composables/useImageZip.ts` | 이미지 zip 다운로드 상태(받는 중, 오류, 누락 안내) |
 | `composables/useImageInsert.ts` | 변환 직후 이미지 원본 크기 읽기, Tistory HTML 입력과 이미지 넣기 결과 안내 |
 | `utils/request.ts` | 모든 백엔드 호출의 공통 함수. 연결 실패와 ProblemDetail 오류를 사용자용 메시지로 바꿈 |

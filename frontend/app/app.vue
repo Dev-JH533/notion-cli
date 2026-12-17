@@ -3,6 +3,7 @@ import { useClipboardCopy } from '~/composables/useClipboardCopy'
 import { useConvert } from '~/composables/useConvert'
 import { useDebounced } from '~/composables/useDebounced'
 import { useHtmlDraft } from '~/composables/useHtmlDraft'
+import { useLeaveGuard } from '~/composables/useLeaveGuard'
 
 /** 화면 전체: 영역을 배치하고, 변환 결과와 편집 중인 HTML을 영역들에 나눠 준다. */
 const pageUrl = ref('')
@@ -33,11 +34,7 @@ function replaceDraft(html: string) {
 }
 
 // 수정한 상태에서 탭을 닫거나 새로고침하면 브라우저가 확인 창을 띄운다.
-function warnBeforeLeave(event: BeforeUnloadEvent) {
-  if (isModified.value) event.preventDefault()
-}
-onMounted(() => window.addEventListener('beforeunload', warnBeforeLeave))
-onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeLeave))
+useLeaveGuard(() => isModified.value)
 </script>
 
 <template>
