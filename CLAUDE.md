@@ -9,7 +9,7 @@ Tistory 글쓰기 API는 2024-02 종료되어 자동 게시는 하지 않는다.
 backend/   Spring Boot 4, Java 21, Gradle   → Notion 조회 + HTML 변환 (포트 8080)
 frontend/  Nuxt 4 (SPA)                     → URL 입력, 미리보기, 복사 (/api 는 8080으로 프록시)
 docs/      설계 문서. 작업 전 관련 문서를 먼저 읽는다
-scripts/   verify.sh
+scripts/   verify.sh(전체 검증), run.ps1(루트 run.bat이 부르는 Windows 실행기)
 .claude/   hook과 권한 설정. 동작 설명은 docs/harness.md
 ```
 
@@ -32,7 +32,7 @@ scripts/   verify.sh
 | 프런트 린트 고치기 | `cd frontend && npm run lint:fix` |
 | 프런트 테스트 | `cd frontend && npm test` |
 | golden 기대값 재생성 | `cd backend && ./gradlew test -Pgolden.update=true` |
-| 실제 페이지를 fixture로 저장 | `cd backend && ./gradlew captureFixture -Purl=<URL> -Pcase=<케이스> [-PmaskText=true]` |
+| 실제 페이지를 fixture로 저장 | `cd backend && ./gradlew captureFixture -Purl=<URL> -Pcase=<케이스> [-PmaskText=true] [-Pforce=true]` (`-Pforce`: 있는 케이스 덮어쓰기) |
 | 백엔드 실행 | `cd backend && ./gradlew bootRun` |
 | 프런트 실행 | `cd frontend && npm run dev` |
 

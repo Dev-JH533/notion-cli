@@ -38,7 +38,7 @@
 | 백엔드 | Java 21, Spring Boot 4.2, Gradle(Kotlin DSL), RestClient, Jackson 3, JSVG(SVG → PNG 변환) |
 | 프런트엔드 | Nuxt 4(SPA), Vue 3.5, TypeScript, CodeMirror 6 |
 | 외부 API | Notion API (`Notion-Version: 2025-09-03`) |
-| 테스트 | JUnit 5, ArchUnit, Golden 파일 테스트, Vitest |
+| 테스트 | JUnit 6, ArchUnit, Golden 파일 테스트, Vitest |
 | 코드 품질 | spring-javaformat, ESLint(@nuxt/eslint), vue-tsc |
 | AI 개발 도구 | Claude Code (CLAUDE.md, hook으로 자동 검증) |
 

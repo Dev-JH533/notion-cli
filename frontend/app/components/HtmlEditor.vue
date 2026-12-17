@@ -44,6 +44,7 @@ function revealAt(pos: number) {
   view.dispatch({ selection: { anchor }, effects: EditorView.scrollIntoView(anchor, { y: 'center' }) })
   view.focus()
 }
+// defineExpose 예외. 이유는 docs/frontend-conventions.md의 컴포넌트 절에 있다.
 defineExpose({ revealAt })
 
 onBeforeUnmount(() => view?.destroy())

@@ -22,6 +22,9 @@
 - 컴포넌트에는 화면 연결만 둔다. 조건 판단, 계산, 요청, 타이머는 composable이나 utils로 뺀다.
   컴포넌트 안에 남겨도 되는 것: 이벤트를 composable 함수에 넘기기, `confirm()` 같은 브라우저 확인 창, DOM 클래스 붙이기와 스크롤처럼 화면 요소를 직접 만지는 몇 줄.
 - 부모와는 props, `defineModel`(v-model), emit으로만 주고받는다. `defineExpose`로 내부 함수를 꺼내 쓰지 않는다.
+  - 예외: `HtmlEditor`의 `revealAt(pos)`. 미리보기를 클릭할 때 한 번 커서를 옮기고 스크롤하는 명령이라 상태로 표현하기 어렵다.
+    prop으로 위치를 넘기면 같은 위치를 다시 클릭했을 때 값이 바뀌지 않아 동작하지 않는다. 그래서 `EditorWorkspace`가 template ref로 이 함수만 부른다.
+    `defineExpose`는 이렇게 DOM이나 CodeMirror에 한 번 내리는 명령에만 쓴다. 새로 꺼내는 함수가 생기면 이 예외 목록에 추가한다.
 - 영역 하나가 자기 상태를 가지면 그 composable을 그 컴포넌트 안에서 부른다. 예: 이미지 zip 상태는 `ImagePanel`이 가진다.
   여러 영역이 같이 쓰는 상태(변환 결과, 편집 중인 HTML)만 `app.vue`가 가진다.
 - 상태 관리 라이브러리(Pinia)와 Nuxt `useState`는 쓰지 않는다. 화면이 하나라서 props와 composable로 충분하다.

@@ -24,7 +24,7 @@
 | `video`, `embed` | YouTube는 `<iframe>`, 나머지 링크 | ⬜ | |
 | `equation` | `<code>` 텍스트 | ⬜ | 수식 렌더링 방식 미정 |
 | `synced_block` | 원본 children 렌더링 | ✅ | 감싸는 태그 없이 하위 블록만 출력. 사본의 원본 조회는 `BlockTreeLoader`가 처리함. 내용이 비면 경고 |
-| `child_page`, `child_database` | 제목 텍스트 + 경고 | ⛔ | |
+| `child_page`, `child_database` | 출력 없음 | ⛔ | 다른 미구현 블록처럼 "지원하지 않는 블록" 경고를 남기고 건너뜀. 하위 페이지 제목도 넣지 않음 |
 
 미구현 블록은 지금 `HtmlConverter`가 건너뛰고 경고를 남긴다.
 

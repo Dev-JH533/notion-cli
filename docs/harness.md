@@ -8,7 +8,7 @@
 
 | 장치 | 위치 | 하는 일 |
 |---|---|---|
-| CLAUDE.md | 루트 | Claude가 세션 시작 때 읽는 작업 안내서. 명령, 규칙, 문서 위치. 기능·설정을 바꾸면 README도 고치는 규칙(자동 검사 없음), 화면 스타일은 `main.css` 변수와 공통 클래스를 쓰는 규칙 포함 |
+| CLAUDE.md | 루트 | Claude가 세션 시작 때 읽는 작업 안내서. 구조, 명령, 작업 규칙, 문서 위치. 규칙 중 일부(README 같이 고치기, 커밋 시점)는 자동 검사가 없다 |
 | 전체 검증 | `scripts/verify.sh` | 아래 검사를 한 번에 실행. 하나라도 실패하면 실패 |
 | Stop hook | `.claude/hooks/verify-on-stop.sh` | Claude가 작업을 끝내려 할 때 verify 실행. 실패하면 종료를 막고 실패 내용을 돌려줌 |
 | 비밀값 차단 hook | `.claude/hooks/guard-secrets.js` | 셸 명령으로 `.env` 파일이나 `NOTION_TOKEN` 값을 읽으려 하면 거부 |
@@ -67,7 +67,7 @@ Stop hook은 Claude Code 세션에서만 실행된다. 사람이 직접 편집�
 
 ```
 cd backend
-./gradlew captureFixture -Purl=<노션 페이지 URL> -Pcase=<케이스 이름>   # 본문 가리기: -PmaskText=true
+./gradlew captureFixture -Purl=<노션 페이지 URL> -Pcase=<케이스 이름>   # 본문 가리기: -PmaskText=true, 있는 케이스 덮어쓰기: -Pforce=true
 ./gradlew test        # 기대값 파일이 없으면 만들고 한 번 실패한다 (검토하라는 뜻)
 ./gradlew test        # 검토 후 다시 실행하면 통과
 ```
